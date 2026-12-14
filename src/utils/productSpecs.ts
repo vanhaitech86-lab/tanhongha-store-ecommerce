@@ -58,29 +58,29 @@ export function getProductTooltipMeta(product: Product): ProductTooltipMeta {
     product.categoryId === 'vat-tu-may-in' ||
     product.categoryId === 'vat-tu-may-photo'
   ) {
-    warranty = `12 Tháng chính hãng ${brand || 'NSX'} · Miễn phí giao & lắp đặt Hà Nội`;
+    warranty = `12 Tháng chính hãng ${brand || 'NSX'} · Bảo hành ủy quyền Tân Hồng Hà`;
   } else if (product.categoryId === 'cho-thue') {
-    warranty = 'Bảo trì tận nơi suốt thời gian thuê · Miễn phí mực in & vật tư';
+    warranty = 'Bảo trì toàn phần suốt thời gian thuê · Miễn phí mực in & vật tư';
   } else if (product.categoryId === 'linh-kien' || product.categoryId === 'man-hinh') {
-    warranty = `36 Tháng chính hãng ${brand} · Bảo hành 1 đổi 1 theo quy định hãng`;
+    warranty = `36 Tháng chính hãng ${brand} · Bảo hành theo tiêu chuẩn hãng`;
   }
 
   const cleanTitle = product.name.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
   const detailSummary = product.specSummary
-    ? `${cleanTitle}: ${product.specSummary}. Sản phẩm phân phối chính hãng tại ${COMPANY.shortName} với đầy đủ chứng từ CO/CQ và hóa đơn VAT.`
+    ? `${cleanTitle}: ${product.specSummary}. Phân phối chính hãng bởi Tập đoàn Tân Hồng Hà (${COMPANY.shortName}) với đầy đủ CO/CQ và hóa đơn VAT.`
     : specChips.length > 0
-      ? `${cleanTitle} trang bị ${specChips.slice(0, 4).join(', ')}, vận hành bền bỉ, đáp ứng tối ưu nhu cầu công việc và giải trí.`
-      : `${cleanTitle} phân phối chính hãng tại ${COMPANY.shortName} với hiệu năng ổn định, độ bền cao và đầy đủ chứng từ xuất xứ.`;
+      ? `${cleanTitle} trang bị ${specChips.slice(0, 4).join(', ')}, vận hành bền bỉ, đáp ứng tối ưu nhu cầu doanh nghiệp và văn phòng.`
+      : `${cleanTitle} phân phối chính hãng tại ${COMPANY.groupName} với hiệu năng ổn định, độ bền cao và dịch vụ kỹ thuật tận tâm.`;
 
   const defaultPromos: string[] = [];
   if (product.categoryId === 'laptop-gaming' || product.categoryId === 'laptop-van-phong' || product.categoryId === 'apple') {
-    defaultPromos.push('Tặng Balo Laptop Quảng Lợi + Chuột không dây & Lót chuột');
+    defaultPromos.push(`Ưu đãi doanh nghiệp & tặng phụ kiện chính hãng từ ${COMPANY.groupName}`);
   } else if (product.categoryId === 'pc-gaming' || product.categoryId === 'pc-ai' || product.categoryId === 'pc-van-phong') {
-    defaultPromos.push('Tặng Bộ Bàn phím + Chuột & Miễn phí cài đặt, test máy 24h');
+    defaultPromos.push('Tặng Combo Bàn phím + Chuột & Miễn phí cài đặt, test hệ thống');
   } else if (product.categoryId === 'thiet-bi-van-phong') {
-    defaultPromos.push('Miễn phí giao hàng, lắp đặt & hướng dẫn sử dụng nội thành Hà Nội');
+    defaultPromos.push('Khảo sát, giao hàng & lắp đặt tận nơi tại Hà Nội – Đà Nẵng – TP.HCM');
   } else {
-    defaultPromos.push('Ưu đãi giá đại lý tốt nhất · Hỗ trợ lắp đặt & tư vấn kỹ thuật');
+    defaultPromos.push('Ưu đãi giá đại lý & dự án tốt nhất · Hỗ trợ lắp đặt toàn quốc');
   }
 
   defaultPromos.push('Hỗ trợ trả góp 0% · Đổi mới trong 15 ngày đầu nếu có lỗi NSX');
@@ -147,8 +147,8 @@ export function getDetailedProductContent(product: Product): ProductDetailConten
 
   const rights = [
     'Hàng chính hãng 100%, đầy đủ chứng nhận xuất xứ & chất lượng (CO/CQ)',
-    `Bảo hành ${warrantyMonths} theo tiêu chuẩn nhà sản xuất, bảo trì dài hạn`,
-    'Miễn phí vận chuyển, lắp đặt và hướng dẫn vận hành nội thành Hà Nội',
+    `Bảo hành ủy quyền ${warrantyMonths} theo tiêu chuẩn NSX, bảo trì tận nơi toàn quốc`,
+    'Hỗ trợ giao hàng & cài đặt bởi hơn 50 kỹ sư Tân Hồng Hà tại Hà Nội · Đà Nẵng · TP.HCM',
   ];
 
   const promos =
@@ -156,23 +156,23 @@ export function getDetailedProductContent(product: Product): ProductDetailConten
       ? product.promos
       : isPhotocopy || isPrinter
         ? [
-            'Giảm ngay 3-5% vật tư mực in chính hãng khi mua kèm máy',
-            'Miễn phí giao hàng, lắp đặt & cài đặt in/scan mạng nội thành Hà Nội',
-            'Tặng gói bảo trì định kỳ & hỗ trợ kỹ thuật tận nơi trong 12 tháng',
-            'Đầy đủ CO/CQ chứng nhận xuất xứ, chất lượng & hóa đơn GTGT (VAT)',
+            'Giảm ngay 5% vật tư mực in chính hãng khi mua kèm thiết bị',
+            'Miễn phí khảo sát, lắp đặt & cài đặt in/scan mạng tận nơi',
+            'Cung cấp gói bảo trì định kỳ, bảo trì khẩn cấp & thiết bị thay thế',
+            'Đầy đủ CO/CQ, chứng từ xuất xứ & hóa đơn GTGT (VAT)',
           ]
         : meta.promos;
 
   const introParagraphs = isOffice
     ? [
-        `${cleanTitle} là giải pháp thiết bị văn phòng chuyên nghiệp được phân phối chính hãng bởi Tổng đại lý Quảng Lợi. Sản phẩm nổi bật với ${summaryText}, giúp tối ưu hóa quy trình xử lý công việc hàng ngày nhanh chóng và tiết kiệm chi phí vận hành.`,
-        `Với thiết kế hiện đại, độ ổn định cao cùng khả năng kết nối linh hoạt trong môi trường mạng doanh nghiệp, ${cleanTitle} đáp ứng xuất sắc nhu cầu của văn phòng công ty, cơ quan Nhà nước, trường học và hộ kinh doanh.`,
-        `Khi mua hàng tại Công ty TNHH Thương mại và Dịch vụ Quảng Lợi (thành lập từ 2002), quý khách được cam kết sản phẩm chính hãng 100%, đầy đủ chứng từ CO/CQ, hóa đơn VAT và chế độ hỗ trợ kỹ thuật tận nơi nhanh chóng.`,
+        `${cleanTitle} là giải pháp thiết bị văn phòng chuyên nghiệp được phân phối chính thức bởi Tập đoàn Đầu tư Tân Hồng Hà (${COMPANY.shortName}). Sản phẩm nổi bật với ${summaryText}, giúp doanh nghiệp tối ưu hóa hiệu suất và chi phí vận hành.`,
+        `Với thiết kế hiện đại, độ bền cao cùng khả năng kết nối mạng linh hoạt, ${cleanTitle} đáp ứng xuất sắc nhu cầu của văn phòng doanh nghiệp, cơ quan Nhà nước, trường học, ngân hàng và tổ chức lớn.`,
+        `Hơn 30 năm kinh nghiệm từ 1996 (Top 500 FAST500 · Giải thưởng Sao Sáng ngành Máy Văn Phòng), Tân Hồng Hà cam kết hàng chính hãng 100%, đầy đủ CO/CQ, hóa đơn VAT và dịch vụ kỹ thuật tận tâm trên 64 tỉnh thành.`,
       ]
     : [
-        `${cleanTitle} mang đến hiệu năng mạnh mẽ và thiết kế tinh tế, tích hợp các thông số nổi bật: ${summaryText}. Đây là lựa chọn lý tưởng cho nhu cầu học tập, làm việc chuyên nghiệp, thiết kế đồ họa và giải trí mượt mà.`,
-        `Toàn bộ linh kiện và cấu hình được kiểm định nghiêm ngặt theo tiêu chuẩn nhà sản xuất ${product.brand}, đảm bảo độ bền vượt trội, tản nhiệt tối ưu và khả năng nâng cấp linh hoạt lâu dài.`,
-        `Sản phẩm được phân phối chính thức tại Tổng đại lý Quảng Lợi với chế độ bảo hành ${warrantyMonths}, đổi mới 15 ngày đầu, hỗ trợ trả góp 0% và giao lắp miễn phí nội thành Hà Nội.`,
+        `${cleanTitle} mang đến hiệu năng mạnh mẽ và độ ổn định vượt trội, tích hợp các thông số nổi bật: ${summaryText}. Đây là lựa chọn lý tưởng cho doanh nghiệp, chuyên gia, kỹ sư CNTT và người dùng hiện đại.`,
+        `Toàn bộ cấu hình được kiểm định nghiêm ngặt theo tiêu chuẩn nhà sản xuất ${product.brand}, đảm bảo khả năng vận hành bền bỉ và bảo mật dữ liệu lâu dài.`,
+        `Sản phẩm được phân phối chính thức bởi ${COMPANY.titleCaseName} (Hotline 1900 96 96 35) với chế độ bảo hành ${warrantyMonths}, trả góp 0% và hỗ trợ kỹ thuật tại 3 trụ sở Hà Nội, Đà Nẵng, TP.HCM.`,
       ];
 
   // Build detailed spec table rows tailored to the product

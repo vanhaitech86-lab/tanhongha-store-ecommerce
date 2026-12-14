@@ -112,12 +112,12 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="topbar-marquee">
                 <div className="topbar-marquee-track">
                   <span className="topbar-marquee-item">
-                    <strong>Quảng Lợi Store</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Hotline 24/7:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Miễn phí giao &amp; lắp đặt nội thành Hà Nội · Tổng đại lý chính hãng từ 2002
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Tổng đài:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · KD/Zalo: <strong>{COMPANY.salesHotline}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
                   </span>
                   <span className="topbar-marquee-item" aria-hidden="true">
-                    <strong>Quảng Lợi Store</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Hotline 24/7:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Miễn phí giao &amp; lắp đặt nội thành Hà Nội · Tổng đại lý chính hãng từ 2002
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Tổng đài:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · KD/Zalo: <strong>{COMPANY.salesHotline}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
                   </span>
                 </div>
               </div>
@@ -169,11 +169,11 @@ export const Header: React.FC<HeaderProps> = ({
               title={COMPANY.name}
             >
               <div className="brand-logo-badge">
-                <img src={COMPANY.logo} alt="Logo Quảng Lợi" />
+                <img src={COMPANY.logo} alt="Logo Tân Hồng Hà Group" />
               </div>
               <div className="brand-wordmark">
                 <span className="brand-wordmark-title">{COMPANY.shortName}</span>
-                <span className="brand-wordmark-sub">Tổng đại lý chính hãng</span>
+                <span className="brand-wordmark-sub">Máy Văn Phòng Hàng Đầu VN</span>
               </div>
             </button>
 
@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <input
                   type="text"
                   className="header-search-input"
-                  placeholder="Tìm kiếm sản phẩm (VD: laptop, RTX 5060, máy in Canon...)"
+                  placeholder="Tìm kiếm sản phẩm (VD: Dell Latitude 7450, HP ProBook, máy photocopy FujiFilm, HP LaserJet...)"
                   value={searchQuery}
                   onFocus={() => setShowSuggestions(true)}
                   onChange={(e) => {
@@ -313,12 +313,12 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 className="quick-nav-item"
-                onClick={() => onSelectCategory('laptop-gaming', 'ASUS')}
+                onClick={() => onSelectCategory('thiet-bi-van-phong')}
               >
                 <span className="quick-nav-ico">
                   <Cpu size={13} />
                 </span>
-                Quảng Lợi Store
+                Tân Hồng Hà Group
               </button>
               <button
                 type="button"
@@ -376,11 +376,11 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() =>
                   onOpenModal({
                     type: 'policy',
-                    title: 'Chính sách bán hàng Quảng Lợi',
+                    title: 'Chính sách bán hàng Tân Hồng Hà',
                     body: [
-                      'Cam kết 100% sản phẩm chính hãng, nguyên tem, đầy đủ CO/CQ và hóa đơn VAT.',
-                      'Đổi mới 15 ngày đầu tiên nếu lỗi từ nhà sản xuất; miễn phí giao và lắp đặt nội thành Hà Nội.',
-                      'Hỗ trợ trả góp 0% và chiết khấu dự án lên tới 15% cho cơ quan, doanh nghiệp.',
+                      'Cam kết 100% sản phẩm chính hãng từ Fujifilm, Fuji Xerox, HP, Dell, Canon, Panasonic, Olivetti với đầy đủ CO/CQ và hóa đơn VAT.',
+                      'Hệ thống phân phối & bảo hành ủy quyền tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và hỗ trợ tận nơi 64 tỉnh thành.',
+                      'Tổng đài tư vấn 1900 96 96 35 · Kinh doanh/Zalo: 0562 646 634 · Chiết khấu ưu đãi riêng cho doanh nghiệp & dự án.',
                     ],
                   })
                 }
@@ -457,7 +457,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onGoHome}
             >
               <div className="brand-logo-badge" style={{ width: 36, height: 36, padding: 4 }}>
-                <img src={COMPANY.logo} alt="Quảng Lợi" />
+                <img src={COMPANY.logo} alt="Tân Hồng Hà" />
               </div>
               <span
                 className="sticky-brand-name"

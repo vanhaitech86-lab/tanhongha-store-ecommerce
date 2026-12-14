@@ -286,7 +286,7 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'briefcase',
     megaMenu: [
       {
-        title: 'PC Văn Phòng Quảng Lợi',
+        title: 'PC Văn Phòng Tân Hồng Hà',
         links: [
           { label: 'PC Văn Phòng EVO Office Core i3' },
           { label: 'PC Văn Phòng EVO Office Core i5' },
@@ -459,12 +459,12 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'sparkles',
     megaMenu: [
       {
-        title: 'Hệ Sinh Thái AI Powered by ASUS',
+        title: 'Hệ Sinh Thái AI Powered by ASUS & HP',
         isNew: true,
         links: [
           { label: 'Copilot+ PC & AI Agent Workstation', isNew: true },
-          { label: 'Asus Ascent GX10 AI Supercomputer', isNew: true },
-          { label: 'Giải Pháp Quảng Lợi AI Office' },
+          { label: 'HP EliteBook Ultra & ProBook AI', isNew: true },
+          { label: 'Giải Pháp CNTT Tân Hồng Hà' },
         ],
       },
     ],
@@ -537,54 +537,50 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'printer',
     megaMenu: [
       {
-        title: 'Máy Photocopy (93 mẫu)',
+        title: 'Máy Photocopy Chính Hãng',
         isNew: true,
         links: [
           { label: 'Tất cả Máy Photocopy', catId: 'may-photocopy', isNew: true },
+          { label: 'Máy photocopy FujiFilm Apeos', catId: 'may-photocopy', query: 'Fujifilm' },
+          { label: 'Máy photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
+          { label: 'Máy photocopy HP Managed MFP', catId: 'may-photocopy', query: 'HP' },
           { label: 'Máy photocopy Canon', catId: 'may-photocopy', query: 'Canon' },
-          { label: 'Máy photocopy Ricoh', catId: 'may-photocopy', query: 'Ricoh' },
-          { label: 'Máy photocopy Fujifilm', catId: 'may-photocopy', query: 'Fujifilm' },
-          { label: 'Máy photocopy Konica Minolta', catId: 'may-photocopy', query: 'Konica Minolta' },
-          { label: 'Máy photocopy Sharp', catId: 'may-photocopy', query: 'Sharp' },
-          { label: 'Máy photocopy Xerox', catId: 'may-photocopy', query: 'Xerox' },
+          { label: 'Máy photocopy Ricoh / Sharp', catId: 'may-photocopy', query: 'Ricoh' },
         ],
       },
       {
-        title: 'Máy In (61 mẫu)',
+        title: 'Máy In Doanh Nghiệp & Văn Phòng',
         links: [
           { label: 'Tất cả Máy In', catId: 'may-in', isNew: true },
-          { label: 'Máy in Canon', catId: 'may-in', query: 'Canon' },
-          { label: 'Máy in HP', catId: 'may-in', query: 'HP' },
-          { label: 'Máy in Epson', catId: 'may-in', query: 'Epson' },
+          { label: 'Máy in HP LaserJet / MFP', catId: 'may-in', query: 'HP' },
+          { label: 'Máy in Canon Chính Hãng', catId: 'may-in', query: 'Canon' },
           { label: 'Máy in sổ Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti' },
         ],
       },
       {
-        title: 'Máy Scan & Máy Hủy Tài Liệu',
+        title: 'Máy Scan, Hủy Tài Liệu & Đếm Tiền',
         links: [
-          { label: 'Máy scan tài liệu (14 mẫu)', catId: 'may-scan' },
-          { label: 'Máy scan Canon / Epson / HP', catId: 'may-scan', query: 'Canon' },
-          { label: 'Máy hủy tài liệu (6 mẫu)', catId: 'may-huy' },
-          { label: 'Máy hủy tài liệu New United', catId: 'may-huy', query: 'New United' },
+          { label: 'Máy scan tài liệu Fujitsu / HP / Canon', catId: 'may-scan' },
+          { label: 'Máy hủy tài liệu HP / EBA / Bonsaii', catId: 'may-huy' },
+          { label: 'Máy đếm tiền chuyên dụng Ngân hàng', catId: 'thiet-bi-van-phong', query: 'đếm tiền' },
         ],
       },
       {
-        title: 'Máy Quét Mã Vạch (10 mẫu)',
+        title: 'Máy Quét Mã Vạch & Ngoại Vi',
         links: [
           { label: 'Tất cả Máy quét mã vạch', catId: 'ma-vach' },
-          { label: 'Máy quét mã vạch có dây Newland', catId: 'ma-vach', query: 'có dây' },
-          { label: 'Máy quét mã vạch Bluetooth không dây', catId: 'ma-vach', query: 'không dây' },
-          { label: 'Máy quét mã vạch để bàn FR20 / FR27', catId: 'ma-vach', query: 'để bàn' },
+          { label: 'Máy in mã vạch & thiết bị ngoại vi', catId: 'ma-vach' },
+          { label: 'Máy tính khoa học & văn phòng', catId: 'thiet-bi-van-phong' },
         ],
       },
       {
-        title: 'Vật Tư, Linh Kiện & Cho Thuê',
+        title: 'Vật Tư, Cho Thuê & Bảo Trì Toàn Phần',
         isNew: true,
         links: [
+          { label: 'Mực in & Linh kiện Xerox, Panasonic, Katun', catId: 'vat-tu-may-photo' },
           { label: 'Vật tư - Linh kiện Máy in', catId: 'vat-tu-may-in' },
-          { label: 'Vật tư - Linh kiện Máy photo', catId: 'vat-tu-may-photo' },
-          { label: 'Cho thuê máy photocopy (Từ 650K)', catId: 'cho-thue', isNew: true },
-          { label: 'Bộ lưu điện UPS Santak & Phần mềm', catId: 'thiet-bi-van-phong', query: 'Santak' },
+          { label: 'Cho thuê máy photocopy màu & đen trắng', catId: 'cho-thue', isNew: true },
+          { label: 'Dịch vụ bảo trì toàn phần & sửa chữa tận nơi', catId: 'dich-vu', isNew: true },
         ],
       },
     ],
@@ -717,12 +713,12 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'wrench',
     megaMenu: [
       {
-        title: 'Dịch Vụ Kỹ Thuật Quảng Lợi',
+        title: 'Dịch Vụ Kỹ Thuật Tận Tâm THH',
         links: [
-          { label: 'Cho Thuê Máy Photocopy Trọn Gói (Từ 650K)', catId: 'cho-thue', isNew: true },
-          { label: 'Vật Tư - Linh Kiện Máy Photocopy', catId: 'vat-tu-may-photo' },
-          { label: 'Vật Tư - Linh Kiện Máy In', catId: 'vat-tu-may-in' },
-          { label: 'Bảo Trì Máy Tính & Đổ Mực Tận Nơi Hà Nội', catId: 'dich-vu' },
+          { label: 'Cho Thuê Máy Photocopy Màu & Đen Trắng', catId: 'cho-thue', isNew: true },
+          { label: 'Dịch Vụ Bảo Trì Toàn Phần & Khẩn Cấp', catId: 'dich-vu', isNew: true },
+          { label: 'Vật Tư - Linh Kiện Xerox, Panasonic, Katun', catId: 'vat-tu-may-photo' },
+          { label: 'Bảo Hành Ủy Quyền (Hà Nội · Đà Nẵng · TP.HCM)', catId: 'dich-vu' },
         ],
       },
     ],
@@ -825,25 +821,25 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
 ];
 
 export const POPULAR_SEARCH_TAGS = [
-  'Lenovo LOQ',
-  'G Pro X Superlight 2 DEX',
-  'Aula F75',
-  'laptop acer',
-  'laptop hp',
-  'CPU',
-  'RTX 5060',
-  'Máy in Canon',
-  'MacBook Air M5',
-  'PC Gaming',
-  'Màn hình OLED',
-  'ASUS Zenbook',
+  'Dell Latitude 7450',
+  'HP ProBook 440 G11',
+  'HP EliteBook Ultra',
+  'Máy photocopy FujiFilm',
+  'Fuji Xerox S2520',
+  'HP LaserJet Pro 4003dn',
+  'HP MFP M236dw',
+  'Máy in Canon LBP 2900',
+  'Olivetti PR2 Plus',
+  'Cho thuê máy photocopy',
+  'Máy hủy tài liệu HP',
+  'Bảo trì toàn phần THH',
 ];
 
 export const BESTSELLER_TABS = [
-  { id: 'pc-gaming', label: 'PC GAMING' },
-  { id: 'laptop-gaming', label: 'LAPTOP GAMING' },
+  { id: 'may-in-canon', label: 'MÁY IN & PHOTOCOPY' },
+  { id: 'laptop-gaming', label: 'LAPTOP & AI PC' },
+  { id: 'pc-gaming', label: 'PC & WORKSTATION' },
   { id: 'macbook-apple', label: 'MACBOOK APPLE' },
-  { id: 'may-in-canon', label: 'MÁY IN CANON' },
   { id: 'man-hinh-may-tinh', label: 'MÀN HÌNH MÁY TÍNH' },
   { id: 'man-hinh-gaming', label: 'MÀN HÌNH GAMING' },
 ];

@@ -1,20 +1,21 @@
 :root {
-  /* Quang Loi Brand Palette */
-  --ql-red: #DA251D;
-  --ql-red-dark: #9F1212;
-  --ql-red-mid: #C81E17;
-  --ql-red-bright: #E52B22;
-  --ql-red-light: #FDECEA;
-  --ql-red-glow: rgba(218, 37, 29, 0.22);
-  --ql-yellow: #FDE047;
+  /* Tan Hong Ha Group (THH) Brand Palette */
+  --ql-red: #B60000;
+  --ql-red-dark: #820000;
+  --ql-red-mid: #9E0000;
+  --ql-red-bright: #D10A0A;
+  --ql-red-light: #FEF2F2;
+  --ql-red-glow: rgba(182, 0, 0, 0.22);
+  --ql-yellow: #FFEF00;
   --ql-gold: #F59E0B;
   --ql-amber: #FF8C00;
   --ql-ink: #0F172A;
+  --ql-navy: #0C2F6C;
   --ql-text: #334155;
   --ql-muted: #64748B;
   --ql-line: #E2E8F0;
   --ql-line-soft: #F1F5F9;
-  --ql-bg: #F3F5F8;
+  --ql-bg: #F7F7F7;
   --ql-white: #FFFFFF;
   --ql-green: #16A34A;
   --ql-green-soft: #DCFCE7;
@@ -74,7 +75,7 @@ img {
 .top-promo-banner {
   position: relative;
   height: 44px;
-  background: linear-gradient(90deg, #0F172A 0%, #7F1D1D 28%, #DA251D 55%, #9F1212 80%, #0F172A 100%);
+  background: linear-gradient(90deg, #0F172A 0%, #7F1D1D 28%, #B60000 55%, #820000 80%, #0F172A 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -140,7 +141,7 @@ img {
 
 /* ==================== HEADER ==================== */
 .site-header {
-  background: linear-gradient(180deg, #B91C1C 0%, #DA251D 52%, #C81E17 100%);
+  background: linear-gradient(180deg, #9E0000 0%, #B60000 52%, #9E0000 100%);
   color: #fff;
   position: relative;
   box-shadow: 0 4px 18px rgba(159, 18, 18, 0.25);
@@ -655,7 +656,7 @@ img {
   left: 0;
   right: 0;
   height: 56px;
-  background: linear-gradient(90deg, #9F1212 0%, #DA251D 50%, #9F1212 100%);
+  background: linear-gradient(90deg, #820000 0%, #B60000 50%, #820000 100%);
   color: #fff;
   z-index: 120;
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
@@ -997,7 +998,7 @@ img {
   margin-top: 26px;
   margin-bottom: 24px;
   border-radius: 8px;
-  background: linear-gradient(180deg, #9F1212 0%, #DA251D 18%, #F59E0B 18.1%, #FF8C00 100%);
+  background: linear-gradient(180deg, #820000 0%, #B60000 18%, #F59E0B 18.1%, #FF8C00 100%);
   padding: 12px;
   box-shadow: 0 8px 24px rgba(159, 18, 18, 0.18);
 }
@@ -1007,7 +1008,7 @@ img {
   max-width: 92%;
   height: 46px;
   margin: -28px auto 8px;
-  background: linear-gradient(90deg, #B45309 0%, #FDE047 22%, #FEF08A 50%, #FDE047 78%, #B45309 100%);
+  background: linear-gradient(90deg, #B45309 0%, #FFEF00 22%, #FEF08A 50%, #FFEF00 78%, #B45309 100%);
   clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
   display: flex;
   align-items: center;
@@ -1221,7 +1222,7 @@ img {
 .deal-buy-btn {
   width: 100%;
   height: 36px;
-  background: linear-gradient(180deg, #E52B22 0%, #C81E17 100%);
+  background: linear-gradient(180deg, #D10A0A 0%, #9E0000 100%);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -1262,7 +1263,7 @@ img {
 .bestsale-header {
   display: flex;
   align-items: center;
-  background: linear-gradient(90deg, #9F1212 0%, #DA251D 45%, #B91C1C 100%);
+  background: linear-gradient(90deg, #820000 0%, #B60000 45%, #9E0000 100%);
   color: #fff;
   height: 44px;
   padding: 0 16px;
@@ -1354,7 +1355,7 @@ img {
   align-items: center;
   height: 42px;
   padding: 0 34px 0 18px;
-  background: linear-gradient(90deg, #9F1212 0%, #DA251D 100%);
+  background: linear-gradient(90deg, #820000 0%, #B60000 100%);
   color: #fff;
   font-size: 15.5px;
   font-weight: 900;
@@ -1698,7 +1699,7 @@ img {
 }
 
 .php-header {
-  background: linear-gradient(120deg, #DA251D 0%, #9F1212 42%, #1E1B4B 100%);
+  background: linear-gradient(120deg, #B60000 0%, #820000 42%, #1E1B4B 100%);
   color: #fff;
   padding: 10px 14px;
   font-size: 13.5px;
@@ -2123,7 +2124,7 @@ img {
 }
 
 .showroom-card-head {
-  background: linear-gradient(90deg, #9F1212 0%, #DA251D 100%);
+  background: linear-gradient(90deg, #820000 0%, #B60000 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -2299,7 +2300,7 @@ img {
   width: 266px;
   border-radius: 8px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0F172A 0%, #9F1212 60%, #DA251D 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #820000 60%, #B60000 100%);
   color: #fff;
   padding: 12px 14px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
@@ -2358,7 +2359,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #9F1212 0%, #DA251D 100%);
+  background: linear-gradient(135deg, #820000 0%, #B60000 100%);
   color: #fff;
   border: 2px solid #fff;
   border-radius: 999px;
@@ -2457,7 +2458,7 @@ img {
 }
 
 .modal-head {
-  background: linear-gradient(90deg, #9F1212 0%, #DA251D 100%);
+  background: linear-gradient(90deg, #820000 0%, #B60000 100%);
   color: #fff;
   padding: 13px 18px;
   display: flex;
@@ -2608,8 +2609,8 @@ img {
 }
 
 .pd-media-tab.active {
-  background: #B91C1C;
-  border-color: #B91C1C;
+  background: #9E0000;
+  border-color: #9E0000;
   color: #fff;
 }
 
@@ -2644,7 +2645,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #DA251D;
+  background: #B60000;
   color: #fff;
   padding: 8px 16px;
   border-radius: 6px;
@@ -2779,7 +2780,7 @@ img {
 .pd-sale-price {
   font-size: 24px;
   font-weight: 900;
-  color: #B91C1C;
+  color: #9E0000;
   line-height: 1.15;
 }
 
@@ -2810,7 +2811,7 @@ img {
   padding: 0 20px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(180deg, #E52B22 0%, #B91C1C 100%);
+  background: linear-gradient(180deg, #D10A0A 0%, #9E0000 100%);
   color: #fff;
   font-size: 13.5px;
   font-weight: 800;
@@ -2883,7 +2884,7 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #B91C1C;
+  color: #9E0000;
   font-size: 12px;
   font-weight: 900;
   margin-bottom: 8px;
@@ -2907,14 +2908,14 @@ img {
 }
 
 .pd-promos-card {
-  border: 1.5px solid #B91C1C;
+  border: 1.5px solid #9E0000;
   border-radius: 8px;
   overflow: hidden;
   background: #fff;
 }
 
 .pd-promos-head {
-  background: #B91C1C;
+  background: #9E0000;
   color: #fff;
   padding: 8px 13px;
   display: flex;
@@ -3024,7 +3025,7 @@ img {
   height: 19px;
   border-radius: 50%;
   background: #FFF1F2;
-  color: #DA251D;
+  color: #B60000;
   font-weight: 900;
   font-size: 11px;
   display: inline-flex;
@@ -3098,7 +3099,7 @@ img {
   gap: 6px;
   padding: 12px 16px 0;
   background: #F8FAFC;
-  border-bottom: 2px solid #B91C1C;
+  border-bottom: 2px solid #9E0000;
 }
 
 .pd-tab-btn {
@@ -3116,8 +3117,8 @@ img {
 }
 
 .pd-tab-btn.active {
-  background: #B91C1C;
-  border-color: #B91C1C;
+  background: #9E0000;
+  border-color: #9E0000;
   color: #fff;
 }
 
@@ -3221,7 +3222,7 @@ img {
 }
 
 .mobile-cat-drawer-head {
-  background: linear-gradient(90deg, #9F1212, #DA251D);
+  background: linear-gradient(90deg, #820000, #B60000);
   color: #fff;
   padding: 12px 14px;
   display: flex;
@@ -3271,7 +3272,7 @@ img {
   color: #0F172A;
   border-radius: 8px;
   padding: 8px 12px;
-  border: 2px solid #FDE047;
+  border: 2px solid #FFEF00;
   display: flex;
   align-items: center;
   justify-content: space-between;

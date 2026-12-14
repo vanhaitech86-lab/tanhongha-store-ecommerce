@@ -36,7 +36,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
       onNotify('Vui lòng nhập địa chỉ email hợp lệ.');
       return;
     }
-    onNotify(`Đã đăng ký nhận bản tin khuyến mại Quảng Lợi cho ${newsletterEmail}!`);
+    onNotify(`Đã đăng ký nhận bản tin khuyến mại Tân Hồng Hà Group cho ${newsletterEmail}!`);
     setNewsletterEmail('');
   };
 
@@ -62,7 +62,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 rel="noopener noreferrer"
                 className="social-circle-link"
                 style={{ background: '#1877F2' }}
-                title="Fanpage Facebook Quảng Lợi"
+                title="Fanpage Facebook Tân Hồng Hà"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
@@ -74,7 +74,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 rel="noopener noreferrer"
                 className="social-circle-link"
                 style={{ background: '#0068FF' }}
-                title="Zalo OA Quảng Lợi"
+                title="Zalo Kinh doanh Tân Hồng Hà"
               >
                 Zalo
               </a>
@@ -84,7 +84,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 rel="noopener noreferrer"
                 className="social-circle-link"
                 style={{ background: '#FF0000' }}
-                title="Kênh YouTube Quảng Lợi"
+                title="Tin tức Tân Hồng Hà Group"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
@@ -95,8 +95,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-circle-link"
-                style={{ background: '#DA251D' }}
-                title="Bản đồ Trụ sở Quảng Lợi"
+                style={{ background: '#B60000' }}
+                title="Bản đồ Trụ sở Tân Hồng Hà"
               >
                 <MapPin size={17} />
               </a>
@@ -147,9 +147,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           <div className="news-2-cols">
             <div className="news-col-card">
               <h4 className="news-col-title">
-                <span>TIN KHUYẾN MẠI MỚI</span>
+                <span>TIN KHUYẾN MẠI &amp; SỰ KIỆN</span>
                 <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ql-muted)' }}>
-                  QUẢNG LỢI NEWS
+                  TÂN HỒNG HÀ GROUP
                 </span>
               </h4>
               {PROMO_NEWS.map((art) => (
@@ -164,7 +164,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                     alt={art.title}
                     className="news-item-thumb"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = './images/products/gaming-laptop.jpg';
+                      (e.currentTarget as HTMLImageElement).src = './images/tanhongha/hp-probook-440-g11.jpg';
                     }}
                   />
                   <div>
@@ -179,9 +179,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
 
             <div className="news-col-card">
               <h4 className="news-col-title">
-                <span>TIN NỔI BẬT TRONG NGÀY</span>
+                <span>TIN NỔI BẬT TẬP ĐOÀN</span>
                 <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ql-muted)' }}>
-                  CÔNG NGHỆ &amp; DOANH NGHIỆP
+                  HOẠT ĐỘNG &amp; GIẢI PHÁP
                 </span>
               </h4>
               {FEATURED_NEWS.map((art) => (
@@ -196,7 +196,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                     alt={art.title}
                     className="news-item-thumb"
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = './images/products/pc-gaming.jpg';
+                      (e.currentTarget as HTMLImageElement).src = './images/tanhongha/fujifilm-apeos-5570.jpg';
                     }}
                   />
                   <div>
@@ -220,8 +220,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <Truck size={22} />
             </div>
             <div className="guarantee-text">
-              <strong>CHÍNH SÁCH GIAO HÀNG</strong>
-              <span>Miễn phí giao &amp; lắp đặt nội thành Hà Nội</span>
+              <strong>PHÂN PHỐI 64 TỈNH THÀNH</strong>
+              <span>Hà Nội · Đà Nẵng · TP.HCM · 2.000+ đại lý</span>
             </div>
           </div>
           <div className="guarantee-item">
@@ -229,8 +229,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <RefreshCw size={22} />
             </div>
             <div className="guarantee-text">
-              <strong>ĐỔI MỚI 15 NGÀY ĐẦU</strong>
-              <span>Áp dụng sản phẩm chính hãng nguyên tem</span>
+              <strong>BẢO HÀNH ỦY QUYỀN</strong>
+              <span>50+ kỹ sư chứng nhận Fujifilm · HP · Canon</span>
             </div>
           </div>
           <div className="guarantee-item">
@@ -238,8 +238,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <CreditCard size={22} />
             </div>
             <div className="guarantee-text">
-              <strong>THANH TOÁN TIỆN LỢI</strong>
-              <span>Tiền mặt, VietQR, CK ngân hàng, trả góp 0%</span>
+              <strong>ĐẦY ĐỦ CO/CQ &amp; VAT</strong>
+              <span>Hỗ trợ trả góp 0% · Dự án doanh nghiệp B2B</span>
             </div>
           </div>
           <div className="guarantee-item">
@@ -247,8 +247,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <Headphones size={22} />
             </div>
             <div className="guarantee-text">
-              <strong>HỖ TRỢ NHIỆT TÌNH</strong>
-              <span>Hotline tư vấn kỹ thuật 24/7: {COMPANY.primaryHotline}</span>
+              <strong>DỊCH VỤ TẬN TÂM 24/7</strong>
+              <span>Tổng đài toàn quốc: {COMPANY.primaryHotline}</span>
             </div>
           </div>
         </div>
@@ -328,9 +328,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => onOpenModal({ type: 'about' })}
+                  onClick={() => openPolicy('Giới thiệu về Tân Hồng Hà')}
                 >
-                  Giới thiệu về Quảng Lợi
+                  Giới thiệu về Tân Hồng Hà
                 </button>
               </li>
               <li>
@@ -341,16 +341,16 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                     document.getElementById('news-block')?.scrollIntoView({ behavior: 'smooth' })
                   }
                 >
-                  Tin tức
+                  Tin tức &amp; Sự kiện
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => openPolicy('Tuyển dụng tại Quảng Lợi')}
+                  onClick={() => openPolicy('Quan hệ cổ đông & Tuyển dụng')}
                 >
-                  Tuyển dụng
+                  Quan hệ cổ đông &amp; Tuyển dụng
                 </button>
               </li>
               <li>
@@ -380,8 +380,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               />
               <img
                 src={COMPANY.logo}
-                alt="Quảng Lợi"
-                style={{ height: 42, width: 'auto' }}
+                alt="Tân Hồng Hà Group"
+                style={{ height: 46, width: 'auto' }}
               />
             </div>
           </div>
@@ -457,37 +457,31 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
             <h4 className="footer-col-title">TỔNG ĐÀI HỖ TRỢ</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div className="footer-hotline-line">
-                <Phone size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
+                <Phone size={13} color="#B60000" style={{ marginTop: 2, flexShrink: 0 }} />
                 <span>
-                  Hotline tư vấn 24/7: <strong>{COMPANY.hotlines[0]}</strong>
+                  Tổng đài toàn quốc: <strong>{COMPANY.primaryHotline}</strong>
                 </span>
               </div>
               <div className="footer-hotline-line">
-                <Phone size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
+                <Phone size={13} color="#B60000" style={{ marginTop: 2, flexShrink: 0 }} />
                 <span>
-                  Kinh doanh &amp; Dự án: <strong>{COMPANY.hotlines[1]}</strong>
+                  Kinh doanh &amp; Zalo B2B: <strong>{COMPANY.salesHotline}</strong>
                 </span>
               </div>
               <div className="footer-hotline-line">
-                <Phone size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
+                <Phone size={13} color="#B60000" style={{ marginTop: 2, flexShrink: 0 }} />
                 <span>
-                  Hỗ trợ kỹ thuật: <strong>{COMPANY.hotlines[2]}</strong>
+                  Hà Nội / Đà Nẵng / HCM: <strong>{COMPANY.landlines.join(' · ')}</strong>
                 </span>
               </div>
               <div className="footer-hotline-line">
-                <Phone size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
-                <span>
-                  Điện thoại VP: <strong>{COMPANY.landlines.join(' · ')}</strong>
-                </span>
-              </div>
-              <div className="footer-hotline-line">
-                <Mail size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
+                <Mail size={13} color="#B60000" style={{ marginTop: 2, flexShrink: 0 }} />
                 <span>
                   Email: <strong>{COMPANY.email}</strong>
                 </span>
               </div>
               <div className="footer-hotline-line">
-                <MapPin size={13} color="#DA251D" style={{ marginTop: 2, flexShrink: 0 }} />
+                <MapPin size={13} color="#B60000" style={{ marginTop: 2, flexShrink: 0 }} />
                 <span>
                   Website: <strong>{COMPANY.website}</strong>
                 </span>
@@ -505,12 +499,12 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               {COMPANY.name}
             </div>
             <div>
-              Mã số thuế: <strong>{COMPANY.mst}</strong> · Giấy chứng nhận ĐKDN số{' '}
-              <strong>{COMPANY.gpkd}</strong> cấp ngày {COMPANY.foundedDate} · Phương châm:{' '}
-              <span style={{ color: '#FDE047' }}>{COMPANY.motto}</span>
+              Mã số thuế: <strong>{COMPANY.mst}</strong> · Loại hình:{' '}
+              <strong>{COMPANY.gpkd}</strong> ({COMPANY.foundedDate}) · Phương châm:{' '}
+              <span style={{ color: '#FFEF00' }}>{COMPANY.motto}</span>
             </div>
             <div>
-              Địa chỉ: {COMPANY.fullAddress} · Điện thoại: {COMPANY.landlines[0]} · Email:{' '}
+              Trụ sở chính: {COMPANY.fullAddress} · Điện thoại: {COMPANY.landlines[0]} · Email:{' '}
               {COMPANY.email}
             </div>
             <div style={{ marginTop: 4, color: '#94A3B8' }}>{COMPANY.copyright}</div>

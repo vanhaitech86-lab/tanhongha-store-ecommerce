@@ -59,7 +59,7 @@ export const PaymentBadges: React.FC<PaymentBadgesProps> = ({
       <button
         type="button"
         className="payment-pill"
-        title="Techcombank CN Nam Hà Nội · STK: 103 21 36 36 76 013"
+        title="Chuyển khoản doanh nghiệp Techcombank · Liên hệ 1900 96 96 35"
         onClick={() => onOpenModal?.({ type: 'showrooms' })}
       >
         <svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true">
@@ -83,7 +83,7 @@ export const PaymentBadges: React.FC<PaymentBadgesProps> = ({
       <button
         type="button"
         className="payment-pill"
-        title="Vietcombank Sở giao dịch · STK: 0011004305358"
+        title="Chuyển khoản doanh nghiệp Vietcombank · Liên hệ 1900 96 96 35"
         onClick={() => onOpenModal?.({ type: 'showrooms' })}
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

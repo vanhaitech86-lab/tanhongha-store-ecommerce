@@ -10,80 +10,77 @@ import {
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { COMPANY } from '../data/company';
-import { ActiveModal } from '../types';
 import { CategoryIcon } from './CategoryIcon';
 
 interface HeroSectionProps {
   onSelectCategory: (catId: string, subQuery?: string) => void;
-  onOpenModal: (modal: ActiveModal) => void;
 }
 
 const HERO_SLIDES = [
   {
-    id: 'holiday',
-    badge: 'TỪ NGÀY 02/11/2026 ĐẾN HẾT NGÀY 31/12/2026',
-    titleLine1: 'MÙA LỄ HỘI',
-    titleLine2: 'QUÀ GẤP BỘI',
-    bg: 'radial-gradient(circle at 80% 30%, rgba(253, 224, 71, 0.22), transparent 50%), linear-gradient(125deg, #0F172A 0%, #7F1D1D 48%, #DA251D 100%)',
+    id: 'thh-group',
+    badge: 'TẬP ĐOÀN ĐẦU TƯ TÂN HỒNG HÀ (THH) · HƠN 30 NĂM UY TÍN TỪ 1996',
+    titleLine1: 'TÂN HỒNG HÀ GROUP',
+    titleLine2: 'CHUNG TAY DỰNG XÂY ĐẲNG CẤP',
+    bg: 'radial-gradient(circle at 80% 30%, rgba(255, 239, 0, 0.2), transparent 50%), linear-gradient(125deg, #0C2F6C 0%, #820000 48%, #B60000 100%)',
     perks: [
-      { label: 'TẶNG MÓC KHÓA & BỘ VỆ SINH', sub: 'Toàn bộ đơn hàng tại Quảng Lợi', value: 'QUÀ TẶNG' },
-      { label: 'TẶNG BALO LAPTOP QUẢNG LỢI', sub: 'Đơn hàng từ 8 TRIỆU trở lên', value: 'Trị giá 450K' },
-      { label: 'BÌNH GIỮ NHIỆT CAO CẤP', sub: 'Đơn hàng từ 12 TRIỆU trở lên', value: 'Trị giá 350K' },
-      { label: 'TẶNG COMBO QUÀ CÔNG NGHỆ', sub: 'Đơn hàng từ 20 TRIỆU trở lên', value: 'Trị giá 800K' },
+      { label: 'MÁY VĂN PHÒNG HÀNG ĐẦU VN', sub: 'Fujifilm · Fuji Xerox · HP · Canon · Olivetti', value: 'TỪ 1996' },
+      { label: 'HỆ THỐNG PHÂN PHỐI 3 MIỀN', sub: 'Hà Nội · Đà Nẵng · TP. Hồ Chí Minh', value: '64 TỈNH' },
+      { label: '50+ KỸ SƯ CHỨNG NHẬN HÃNG', sub: 'Bảo hành ủy quyền & bảo trì tận nơi', value: 'TẬN TÂM' },
+      { label: 'TOP 500 FAST500 · SAO SÁNG', sub: '2.000+ đại lý & 10.000+ KH dịch vụ', value: '1900 96 96 35' },
     ],
-    ctaLabel: 'Khám phá ưu đãi ngay',
-    actionCat: 'laptop-van-phong',
-  },
-  {
-    id: 'ai-workstation',
-    badge: 'TỔNG ĐẠI LÝ CHÍNH HÃNG TỪ 2002 · ĐẦY ĐỦ CO/CQ & VAT',
-    titleLine1: 'HẠ TẦNG AI LOCAL',
-    titleLine2: 'BỨT PHÁ HIỆU NĂNG',
-    bg: 'radial-gradient(circle at 75% 40%, rgba(56, 189, 248, 0.25), transparent 55%), linear-gradient(125deg, #0F172A 0%, #1E293B 52%, #9F1212 100%)',
-    perks: [
-      { label: 'NVIDIA RTX 5090 / GB10', sub: 'Sẵn sàng chạy LLM Local & Render 3D', value: 'MỚI 2026' },
-      { label: 'RAM DDR5 LÊN TỚI 128GB', sub: 'Bảo hành chính hãng tận nơi', value: '36 THÁNG' },
-      { label: 'TƯ VẤN DOANH NGHIỆP B2B', sub: 'Chiết khấu dự án & hóa đơn VAT', value: '0913 524 260' },
-      { label: 'MIỄN PHÍ GIAO LẮP HÀ NỘI', sub: 'Kỹ thuật viên hỗ trợ 24/7', value: 'MIỄN PHÍ' },
-    ],
-    ctaLabel: 'Xem PC AI & Workstation',
-    actionCat: 'pc-ai',
-  },
-  {
-    id: 'office-print',
-    badge: 'CHẤT LƯỢNG DỊCH VỤ - ĐẠO ĐỨC KINH DOANH',
-    titleLine1: 'THIẾT BỊ VĂN PHÒNG',
-    titleLine2: 'CANON · RICOH · BROTHER',
-    bg: 'radial-gradient(circle at 78% 35%, rgba(253, 224, 71, 0.2), transparent 52%), linear-gradient(125deg, #7F1D1D 0%, #DA251D 52%, #0F172A 100%)',
-    perks: [
-      { label: 'MÁY PHOTOCOPY ĐA NĂNG', sub: 'Ricoh · Fujifilm · Canon chính hãng', value: 'GIÁ ĐẠI LÝ' },
-      { label: 'MÁY IN & MÁY SCAN TỐC ĐỘ CAO', sub: 'In đảo mặt tự động, kết nối mạng', value: 'SẴN HÀNG' },
-      { label: 'DỊCH VỤ CHO THUÊ & BẢO TRÌ', sub: 'Thay mực & linh kiện tận nơi', value: 'TRỌN GÓI' },
-      { label: 'BẢO HÀNH CHÍNH HÃNG', sub: 'Cam kết 100% thiết bị mới nguyên seal', value: '12–24 THÁNG' },
-    ],
-    ctaLabel: 'Xem Thiết Bị Văn Phòng',
+    ctaLabel: 'Khám phá Thiết bị Văn phòng',
     actionCat: 'thiet-bi-van-phong',
   },
   {
-    id: 'gaming-pc',
-    badge: 'BUILD PC GAMING QUẢNG LỢI EVO SERIES',
-    titleLine1: 'PC GAMING RTX 50',
-    titleLine2: 'GIẢM TỚI 30 TRIỆU',
-    bg: 'radial-gradient(circle at 75% 40%, rgba(218, 37, 29, 0.45), transparent 60%), linear-gradient(125deg, #090D16 0%, #1E293B 55%, #9F1212 100%)',
+    id: 'office-print',
+    badge: 'NHÀ PHÂN PHỐI CHÍNH THỨC FUJIFILM · FUJI XEROX · HP · OLIVETTI',
+    titleLine1: 'MÁY PHOTOCOPY & IN',
+    titleLine2: 'GIẢI PHÁP DOANH NGHIỆP',
+    bg: 'radial-gradient(circle at 78% 35%, rgba(255, 239, 0, 0.2), transparent 52%), linear-gradient(125deg, #820000 0%, #B60000 52%, #0C2F6C 100%)',
     perks: [
-      { label: 'RTX 5050 / 5060 / 5060 Ti', sub: 'Cấu hình tối ưu FPS Esports & AAA', value: 'CHÍNH HÃNG' },
-      { label: 'TẶNG COMBO PHÍM CHUỘT', sub: 'Kèm bộ tản nhiệt RGB cao cấp', value: 'MIỄN PHÍ' },
-      { label: 'LẮP RÁP CHUYÊN NGHIỆP', sub: 'Đi dây gọn đẹp, test stress 24h', value: 'CHUẨN HÃNG' },
-      { label: 'TRẢ GÓP 0% LÃI SUẤT', sub: 'Thủ tục nhanh gọn trong 10 phút', value: 'TRẢ GÓP 0%' },
+      { label: 'HP MANAGED E731DN / E826DN', sub: 'In/Copy/Scan A3 bảo mật doanh nghiệp', value: 'CHÍNH HÃNG' },
+      { label: 'FUJIFILM APEOS & S2520 CPS', sub: 'Tốc độ 25–55 bản/phút, DADF + Duplex', value: 'SẴN HÀNG' },
+      { label: 'MÁY IN LASER & OLIVETTI PR2+', sub: 'HP 4003dn · M236dw · Canon LBP 2900', value: 'GIÁ ĐẠI LÝ' },
+      { label: 'ĐẦY ĐỦ CHỨNG TỪ CO/CQ & VAT', sub: 'Chiết khấu cao cho cơ quan & dự án', value: '0562 646 634' },
     ],
-    ctaLabel: 'Xem ngay PC Gaming',
-    actionCat: 'pc-gaming',
+    ctaLabel: 'Xem Máy Photocopy & Máy In',
+    actionCat: 'may-photocopy',
+  },
+  {
+    id: 'laptop-ai',
+    badge: 'GIẢI PHÁP CÔNG NGHỆ THÔNG TIN · AI PC DOANH NGHIỆP 2026',
+    titleLine1: 'DELL LATITUDE & HP',
+    titleLine2: 'ELITEBOOK · PROBOOK AI',
+    bg: 'radial-gradient(circle at 75% 40%, rgba(56, 189, 248, 0.22), transparent 55%), linear-gradient(125deg, #0C2F6C 0%, #1E293B 50%, #B60000 100%)',
+    perks: [
+      { label: 'DELL LATITUDE 7450 ULTRA 7', sub: 'RAM 32GB · SSD 512GB · BH 3 năm', value: 'DOANH NHÂN' },
+      { label: 'HP ELITEBOOK ULTRA & 640 G11', sub: 'Copilot+ AI 45 TOPS · MIL-STD-810H', value: 'MỚI 2026' },
+      { label: 'HP PROBOOK 440 G11 & 240 G10', sub: 'Trang bị đồng bộ cho nhân sự, kế toán', value: 'CO/CQ + VAT' },
+      { label: 'TƯ VẤN DỰ ÁN CNTT TOÀN QUỐC', sub: 'Cài đặt, đồng bộ hệ thống theo yêu cầu', value: '1900 96 96 35' },
+    ],
+    ctaLabel: 'Xem ngay Laptop Doanh Nghiệp',
+    actionCat: 'laptop-van-phong',
+  },
+  {
+    id: 'service-rental',
+    badge: 'TRIẾT LÝ PHỤC VỤ: DỊCH VỤ TẬN TÂM · KHÁCH HÀNG LÀ CUỘC SỐNG',
+    titleLine1: 'CHO THUÊ & BẢO TRÌ',
+    titleLine2: 'MÁY VĂN PHÒNG TOÀN PHẦN',
+    bg: 'radial-gradient(circle at 75% 40%, rgba(182, 0, 0, 0.45), transparent 60%), linear-gradient(125deg, #090D16 0%, #0C2F6C 52%, #820000 100%)',
+    perks: [
+      { label: 'CHO THUÊ MÁY PHOTOCOPY MÀU', sub: 'Phục vụ Đại sứ quán, FDI, doanh nghiệp', value: 'TRỌN GÓI' },
+      { label: 'BẢO TRÌ TOÀN PHẦN & KHẨN CẤP', sub: 'Có sẵn thiết bị thay thế khi xử lý', value: 'SIÊU TỐC' },
+      { label: 'VẬT TƯ MỰC & LINH KIỆN HÃNG', sub: 'FujiFilm · Xerox · Panasonic · Katun', value: 'GIẢM 5%' },
+      { label: 'TRUNG THỰC - TAY NGHỀ GIỎI', sub: 'Đội ngũ 50+ kỹ sư chứng nhận chính hãng', value: 'SỐ 1 VN' },
+    ],
+    ctaLabel: 'Xem Dịch Vụ Cho Thuê & Bảo Trì',
+    actionCat: 'cho-thue',
   },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectCategory,
-  onOpenModal,
 }) => {
   const [hoveredCatId, setHoveredCatId] = useState<string | null>(null);
   const [slideIdx, setSlideIdx] = useState(0);
@@ -193,13 +190,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         background: '#fff',
                         padding: '4px 10px',
                         borderRadius: 999,
-                        color: '#DA251D',
+                        color: '#B60000',
                         fontWeight: 900,
                         fontSize: 11,
                       }}
                     >
-                      <img src={COMPANY.logo} alt="" style={{ width: 18, height: 18 }} />
-                      QUẢNG LỢI
+                      <img src={COMPANY.logo} alt="Tân Hồng Hà" style={{ width: 18, height: 18, objectFit: 'contain' }} />
+                      {COMPANY.groupName}
                     </div>
                   </div>
 
@@ -218,7 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         className="hero-perk-card"
                       >
                         <div>
-                          <div style={{ fontSize: 10.5, fontWeight: 800, color: '#9F1212' }}>
+                          <div style={{ fontSize: 10.5, fontWeight: 800, color: '#820000' }}>
                             {pk.label}
                           </div>
                           <div style={{ fontSize: 11, color: '#475569', marginTop: 1 }}>
@@ -227,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
                         <span
                           style={{
-                            background: '#DA251D',
+                            background: '#B60000',
                             color: '#fff',
                             fontWeight: 900,
                             fontSize: 10.5,
@@ -247,8 +244,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       type="button"
                       onClick={() => onSelectCategory(slide.actionCat)}
                       style={{
-                        background: '#FDE047',
-                        color: '#9F1212',
+                        background: '#FFEF00',
+                        color: '#820000',
                         border: 'none',
                         padding: '7px 20px',
                         borderRadius: 999,
@@ -303,7 +300,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 type="button"
                 className="hero-side-promo"
                 style={{
-                  background: 'linear-gradient(135deg, #9F1212 0%, #DA251D 55%, #0F172A 100%)',
+                  background: 'linear-gradient(135deg, #820000 0%, #B60000 55%, #0C2F6C 100%)',
                 }}
                 onClick={() => onSelectCategory('laptop-van-phong')}
               >
@@ -311,8 +308,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <span
                     style={{
                       display: 'inline-block',
-                      background: '#FDE047',
-                      color: '#9F1212',
+                      background: '#FFEF00',
+                      color: '#820000',
                       fontSize: 10,
                       fontWeight: 900,
                       padding: '2px 7px',
@@ -322,28 +319,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   >
                     CHÍNH HÃNG 100%
                   </span>
-                  <div style={{ fontSize: 22, fontWeight: 900, color: '#FDE047', lineHeight: 1.05 }}>
-                    LAPTOP
+                  <div style={{ fontSize: 20, fontWeight: 900, color: '#FFEF00', lineHeight: 1.05 }}>
+                    LAPTOP HP &amp; DELL
                   </div>
                   <div style={{ fontSize: 12, color: '#fff', marginTop: 4 }}>Giá chỉ từ</div>
                   <div
                     style={{
                       marginTop: 4,
                       background: '#fff',
-                      color: '#DA251D',
+                      color: '#B60000',
                       fontWeight: 900,
-                      fontSize: 16,
+                      fontSize: 15,
                       padding: '3px 10px',
                       borderRadius: 999,
                       display: 'inline-block',
                     }}
                   >
-                    12.990K
+                    19.500K
                   </div>
                 </div>
                 <img
-                  src="./images/products/gaming-laptop.jpg"
-                  alt="Laptop chính hãng"
+                  src="./images/tanhongha/dell-latitude-7450.jpg"
+                  alt="Laptop doanh nghiệp Tân Hồng Hà"
                   style={{
                     width: 112,
                     height: 112,
@@ -359,16 +356,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 type="button"
                 className="hero-side-promo"
                 style={{
-                  background: 'linear-gradient(135deg, #0F172A 0%, #7F1D1D 60%, #DA251D 100%)',
+                  background: 'linear-gradient(135deg, #0C2F6C 0%, #820000 60%, #B60000 100%)',
                 }}
-                onClick={() => onOpenModal({ type: 'pc-builder' })}
+                onClick={() => onSelectCategory('may-photocopy')}
               >
                 <div>
                   <span
                     style={{
                       display: 'inline-block',
-                      background: '#FDE047',
-                      color: '#0F172A',
+                      background: '#FFEF00',
+                      color: '#0C2F6C',
                       fontSize: 10,
                       fontWeight: 900,
                       padding: '2px 7px',
@@ -376,30 +373,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       marginBottom: 6,
                     }}
                   >
-                    TẶNG BÀN PHÍM CHUỘT
+                    FUJIFILM · HP · XEROX
                   </span>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: '#fff', lineHeight: 1.05 }}>
-                    BUILD PC
+                  <div style={{ fontSize: 19, fontWeight: 900, color: '#fff', lineHeight: 1.05 }}>
+                    PHOTOCOPY A3
                   </div>
-                  <div style={{ fontSize: 12, color: '#FDE047', marginTop: 4 }}>Giảm tới</div>
+                  <div style={{ fontSize: 12, color: '#FFEF00', marginTop: 4 }}>Mua mới &amp; Cho thuê</div>
                   <div
                     style={{
                       marginTop: 4,
-                      background: '#FDE047',
-                      color: '#9F1212',
+                      background: '#FFEF00',
+                      color: '#820000',
                       fontWeight: 900,
-                      fontSize: 15,
+                      fontSize: 13.5,
                       padding: '3px 10px',
                       borderRadius: 999,
                       display: 'inline-block',
                     }}
                   >
-                    30 TRIỆU
+                    GIÁ ĐẠI LÝ B2B
                   </div>
                 </div>
                 <img
-                  src="./images/products/pc-gaming.jpg"
-                  alt="Build PC Gaming"
+                  src="./images/tanhongha/fujifilm-apeos-5570.jpg"
+                  alt="Máy Photocopy FujiFilm Apeos"
                   style={{
                     width: 112,
                     height: 112,
@@ -419,15 +416,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               type="button"
               className="hero-bottom-card"
               style={{
-                background: 'linear-gradient(135deg, #9F1212 0%, #DA251D 70%, #F59E0B 100%)',
+                background: 'linear-gradient(135deg, #820000 0%, #B60000 70%, #0C2F6C 100%)',
               }}
-              onClick={() => onSelectCategory('phan-mem')}
+              onClick={() => onSelectCategory('may-in')}
             >
               <div>
                 <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15 }}>
-                  PHẦN MỀM
+                  MÁY IN &amp; SCAN
                   <br />
-                  BẢN QUYỀN
+                  HP · CANON · OLIVETTI
                 </div>
                 <div
                   style={{
@@ -436,7 +433,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     alignItems: 'center',
                     gap: 4,
                     background: '#fff',
-                    color: '#DA251D',
+                    color: '#B60000',
                     fontWeight: 900,
                     fontSize: 13,
                     padding: '3px 10px',
@@ -444,32 +441,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   }}
                 >
                   <ShieldCheck size={14} />
-                  GIẢM TỚI 50%
+                  CHỈ TỪ 3.050K
                 </div>
               </div>
-              <Gift size={42} color="#FDE047" />
+              <Gift size={42} color="#FFEF00" />
             </button>
 
             <button
               type="button"
               className="hero-bottom-card"
               style={{
-                background: 'linear-gradient(135deg, #0F172A 0%, #9F1212 65%, #DA251D 100%)',
+                background: 'linear-gradient(135deg, #0C2F6C 0%, #820000 65%, #B60000 100%)',
               }}
               onClick={() => onSelectCategory('pc-dong-bo')}
             >
               <div>
-                <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15, color: '#FDE047' }}>
-                  PC ĐỒNG BỘ
+                <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15, color: '#FFEF00' }}>
+                  PC ĐỒNG BỘ &amp; SERVER
                 </div>
                 <div style={{ fontSize: 11.5, color: '#fff', marginTop: 2 }}>
-                  HP · Dell · Asus · Quảng Lợi
+                  HP · Dell · Tân Hồng Hà Group
                 </div>
                 <div
                   style={{
                     marginTop: 6,
                     background: '#fff',
-                    color: '#9F1212',
+                    color: '#820000',
                     fontWeight: 900,
                     fontSize: 14,
                     padding: '3px 10px',
@@ -480,29 +477,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   CHỈ TỪ 6.830K
                 </div>
               </div>
-              <CheckCircle2 size={40} color="#FDE047" />
+              <CheckCircle2 size={40} color="#FFEF00" />
             </button>
 
             <button
               type="button"
               className="hero-bottom-card"
               style={{
-                background: 'linear-gradient(135deg, #B91C1C 0%, #DA251D 55%, #0F172A 100%)',
+                background: 'linear-gradient(135deg, #B60000 0%, #820000 55%, #0C2F6C 100%)',
               }}
-              onClick={() => onSelectCategory('man-hinh')}
+              onClick={() => onSelectCategory('cho-thue')}
             >
               <div>
                 <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15 }}>
-                  MÀN HÌNH
+                  DỊCH VỤ TẬN TÂM
                 </div>
-                <div style={{ fontSize: 11.5, color: '#FDE047', marginTop: 2 }}>
-                  IPS · 144Hz–260Hz · 4K
+                <div style={{ fontSize: 11.5, color: '#FFEF00', marginTop: 2 }}>
+                  Cho thuê · Bảo trì toàn phần · Mực in
                 </div>
                 <div
                   style={{
                     marginTop: 6,
-                    background: '#FDE047',
-                    color: '#9F1212',
+                    background: '#FFEF00',
+                    color: '#820000',
                     fontWeight: 900,
                     fontSize: 14,
                     padding: '3px 10px',
@@ -510,7 +507,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     display: 'inline-block',
                   }}
                 >
-                  CHỈ TỪ 1.979K
+                  64 TỈNH THÀNH
                 </div>
               </div>
               <Truck size={40} color="#fff" />

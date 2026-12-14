@@ -15,17 +15,17 @@ const LOCAL_PHOTO_FALLBACK: Partial<Record<FallbackImageKind, string>> = {
 
 function renderVectorFallback(kind: FallbackImageKind, label: string) {
   const palettes: Record<FallbackImageKind, { bg: string; accent: string; title: string }> = {
-    laptop: { bg: '#FFF5F5', accent: '#DA251D', title: 'LAPTOP CHÍNH HÃNG' },
-    pc: { bg: '#FEF2F2', accent: '#9F1212', title: 'PC QUẢNG LỢI' },
-    monitor: { bg: '#F8FAFC', accent: '#0F172A', title: 'MÀN HÌNH LED/IPS' },
-    gpu: { bg: '#FFF1F2', accent: '#DA251D', title: 'CARD ĐỒ HỌA RTX' },
-    component: { bg: '#F8FAFC', accent: '#DA251D', title: 'LINH KIỆN CHÍNH HÃNG' },
+    laptop: { bg: '#FFF5F5', accent: '#B60000', title: 'LAPTOP CHÍNH HÃNG' },
+    pc: { bg: '#FEF2F2', accent: '#820000', title: 'PC TÂN HỒNG HÀ' },
+    monitor: { bg: '#F8FAFC', accent: '#0C2F6C', title: 'MÀN HÌNH LED/IPS' },
+    gpu: { bg: '#FFF1F2', accent: '#B60000', title: 'CARD ĐỒ HỌA RTX' },
+    component: { bg: '#F8FAFC', accent: '#B60000', title: 'LINH KIỆN CHÍNH HÃNG' },
     apple: { bg: '#F8FAFC', accent: '#334155', title: 'APPLE CHÍNH HÃNG' },
-    gear: { bg: '#FFF5F5', accent: '#DA251D', title: 'GAMING GEAR' },
-    printer: { bg: '#FEF2F2', accent: '#DA251D', title: 'THIẾT BỊ VĂN PHÒNG' },
-    storage: { bg: '#F8FAFC', accent: '#9F1212', title: 'LƯU TRỮ DỮ LIỆU' },
-    cooling: { bg: '#F8FAFC', accent: '#DA251D', title: 'TẢN NHIỆT PC' },
-    network: { bg: '#F8FAFC', accent: '#0F172A', title: 'THIẾT BỊ MẠNG' },
+    gear: { bg: '#FFF5F5', accent: '#B60000', title: 'GAMING GEAR' },
+    printer: { bg: '#FEF2F2', accent: '#B60000', title: 'THIẾT BỊ VĂN PHÒNG' },
+    storage: { bg: '#F8FAFC', accent: '#820000', title: 'LƯU TRỮ DỮ LIỆU' },
+    cooling: { bg: '#F8FAFC', accent: '#B60000', title: 'TẢN NHIỆT PC' },
+    network: { bg: '#F8FAFC', accent: '#0C2F6C', title: 'THIẾT BỊ MẠNG' },
   };
   const pal = palettes[kind];
 
@@ -38,7 +38,7 @@ function renderVectorFallback(kind: FallbackImageKind, label: string) {
       <div className="pfa-badge" style={{ background: pal.accent }}>
         {pal.title}
       </div>
-      <div className="pfa-icon">QUẢNG LỢI</div>
+      <div className="pfa-icon">TÂN HỒNG HÀ GROUP</div>
     </div>
   );
 }

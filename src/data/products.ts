@@ -1,5 +1,5 @@
 import { Product } from '../types';
-import { QUANGLOI_PRODUCTS } from './quangloiProducts';
+import { TANHONGHA_PRODUCTS } from './tanhonghaProducts';
 
 const BASE_PRODUCTS: Product[] = [
   // ===================== FLASH SALE ITEMS =====================
@@ -32,9 +32,9 @@ const BASE_PRODUCTS: Product[] = [
     ],
     bestsellerTabs: ['laptop-gaming'],
     promos: [
-      'Tặng Balo Laptop Quảng Lợi chính hãng trị giá 590.000đ',
+      'Tặng Balo Laptop Tân Hồng Hà chính hãng',
       'Tặng Chuột không dây cao cấp + Tấm lót chuột',
-      'Giảm thêm 500.000đ cho khách hàng Doanh nghiệp & Học sinh - Sinh viên',
+      'Giảm thêm cho khách hàng Doanh nghiệp & Dự án CNTT',
     ],
   },
   {
@@ -67,7 +67,7 @@ const BASE_PRODUCTS: Product[] = [
     bestsellerTabs: ['laptop-gaming'],
     promos: [
       'Tặng Balo TUF Gaming + Chuột Gaming không dây',
-      'Miễn phí vệ sinh & tra keo tản nhiệt trọn đời tại Quảng Lợi',
+      'Miễn phí vệ sinh & bảo trì hệ thống tại Tân Hồng Hà',
     ],
   },
   {
@@ -154,10 +154,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'fs-6',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 5060 8GB (Intel Core i5 14400F | RAM 16GB | SSD 512GB | QLPC0482)',
-    sku: 'PCQL0482',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 5060 8GB (Intel Core i5 14400F | RAM 16GB | SSD 512GB | THHPC0482)',
+    sku: 'PCTHH0482',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 26260000,
     oldPrice: 29000000,
     discount: 10,
@@ -487,10 +487,10 @@ const BASE_PRODUCTS: Product[] = [
   // ===================== PC GAMING =====================
   {
     id: 'pcg-1',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 5050 8GB / Intel Core i5 12400F / RAM 16GB / SSD 512GB / PCQLPF02',
-    sku: 'PCQL0339',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 5050 8GB / Intel Core i5 12400F / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0339',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 21230000,
     oldPrice: 26350000,
     discount: 20,
@@ -503,10 +503,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pcg-2',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 5050 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB / PCQLPF04',
-    sku: 'PCQL0481',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 5050 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0481',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 22560000,
     oldPrice: 25000000,
     discount: 10,
@@ -519,10 +519,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pcg-3',
-    name: 'PC GAMING QUẢNG LỢI EVO GM ADVANCED GTX 1660S 6GB / AMD Ryzen 5 5500 / RAM 16GB / SSD 512GB / PCQLAD07',
-    sku: 'PCQL0058',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM ADVANCED GTX 1660S 6GB / AMD Ryzen 5 5500 / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0058',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 15599000,
     oldPrice: 17000000,
     discount: 9,
@@ -534,10 +534,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pcg-4',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 5060 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB / PCQLPF05',
-    sku: 'PCQL0482',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 5060 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0482B',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 26260000,
     oldPrice: 29000000,
     discount: 10,
@@ -551,10 +551,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pcg-5',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 5060 Ti 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB / PCQLPF06',
-    sku: 'PCQL0483',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 5060 Ti 8GB / Intel Core i5 14400F / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0483',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 30160000,
     oldPrice: 32000000,
     discount: 6,
@@ -567,10 +567,10 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pcg-6',
-    name: 'PC GAMING QUẢNG LỢI EVO GM PERFORMANCE RTX 3060 12GB / Intel Core i5 13400F / RAM 16GB / SSD 512GB / PCQLPF03',
-    sku: 'PCQL0480',
+    name: 'PC GAMING TÂN HỒNG HÀ EVO GM PERFORMANCE RTX 3060 12GB / Intel Core i5 13400F / RAM 16GB / SSD 512GB',
+    sku: 'PCTHH0480',
     categoryId: 'pc-gaming',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 23150000,
     oldPrice: 26000000,
     discount: 11,
@@ -584,11 +584,11 @@ const BASE_PRODUCTS: Product[] = [
   // ===================== PC VĂN PHÒNG =====================
   {
     id: 'pco-1',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office PRO O206 / Intel Core i5 14400F / RAM 8GB / SSD 512GB / GT730 / WINDOWS 11 PRO',
-    sku: 'PCQL0453',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office PRO O206 / Intel Core i5 14400F / RAM 8GB / SSD 512GB / WINDOWS 11 PRO',
+    sku: 'PCTHH0453',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính văn phòng',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 14430000,
     img: 'https://anphat.com.vn/media/product/250_56204_evo_office_pro_o206.png',
     fallbackKind: 'pc',
@@ -598,11 +598,11 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pco-2',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office O125 / AMD Ryzen 3 3200G / RAM 8GB / SSD 256GB / Free DOS',
-    sku: 'PCQL0023',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office O125 / AMD Ryzen 3 3200G / RAM 8GB / SSD 256GB / Free DOS',
+    sku: 'PCTHH0023',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính văn phòng',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 6830000,
     oldPrice: 10299000,
     discount: 34,
@@ -614,11 +614,11 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pco-3',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office O113 / AMD RYZEN 5 3400G / RAM 8GB / SSD 512GB / Free DOS',
-    sku: 'PCQL0291',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office O113 / AMD RYZEN 5 3400G / RAM 8GB / SSD 512GB / Free DOS',
+    sku: 'PCTHH0291',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính văn phòng',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 8100000,
     oldPrice: 11500000,
     discount: 30,
@@ -630,11 +630,11 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pco-4',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office O108 / AMD Ryzen 3 3200G / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
-    sku: 'PCQL0445',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office O108 / AMD Ryzen 3 3200G / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
+    sku: 'PCTHH0445',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính văn phòng',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 8990000,
     oldPrice: 12200000,
     discount: 27,
@@ -646,11 +646,11 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pco-5',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office O114 / AMD RYZEN 5 3400G / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
-    sku: 'PCQL0448',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office O114 / AMD RYZEN 5 3400G / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
+    sku: 'PCTHH0448',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính văn phòng',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 9800000,
     oldPrice: 10999000,
     discount: 11,
@@ -662,11 +662,11 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'pco-6',
-    name: 'PC Văn Phòng QUẢNG LỢI EVO Office O118 / Intel Core I3 12100 / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
-    sku: 'PCQL0151',
+    name: 'PC Văn Phòng TÂN HỒNG HÀ EVO Office O118 / Intel Core I3 12100 / RAM 8GB / SSD 512GB / WINDOWS 11 HOME',
+    sku: 'PCTHH0151',
     categoryId: 'pc-van-phong',
     subCategory: 'Máy tính đồng bộ',
-    brand: 'QUẢNG LỢI',
+    brand: 'TÂN HỒNG HÀ',
     price: 10590000,
     oldPrice: 14076000,
     discount: 25,
@@ -1273,19 +1273,17 @@ const BASE_PRODUCTS: Product[] = [
   },
   {
     id: 'vp-7',
-    name: 'Máy photocopy đa năng Ricoh MP 2014AD (Copy/In/Scan A3 - Chính hãng Quảng Lợi)',
-    sku: 'PHRI2014',
+    name: 'Máy photocopy FujiFilm Apeos 5570 Đa năng A3 (55 bản/phút | DADF 130 tờ | SSD 128GB | NFC)',
+    sku: 'THHFF5570',
     categoryId: 'thiet-bi-van-phong',
-    subCategory: 'Ricoh',
-    brand: 'Ricoh',
-    price: 28500000,
-    oldPrice: 32500000,
-    discount: 13,
-    img: 'https://vanhaitech86-lab.github.io/quangloi-ecommerce/img/products/ricoh-mp-2014ad.jpg',
+    subCategory: 'Máy Photocopy',
+    brand: 'Fujifilm',
+    price: 0,
+    img: './images/tanhongha/fujifilm-apeos-5570.jpg',
     fallbackKind: 'printer',
     stock: 'Còn hàng',
     rating: 5,
-    reviews: 9,
+    reviews: 16,
     isNew: true,
     bestsellerTabs: ['may-in-canon'],
   },
@@ -1562,11 +1560,11 @@ const BASE_PRODUCTS: Product[] = [
   },
 ];
 
-// Merge base An Phat catalog with all 219 products from quangloi-ecommerce (avoiding duplicate SKUs)
-const existingSkus = new Set(BASE_PRODUCTS.map((p) => p.sku));
+// Put Tân Hồng Hà's real flagship catalog first, followed by supplementary hardware items
+const existingSkus = new Set(TANHONGHA_PRODUCTS.map((p) => p.sku));
 export const PRODUCTS: Product[] = [
-  ...BASE_PRODUCTS,
-  ...QUANGLOI_PRODUCTS.filter((p) => !existingSkus.has(p.sku)),
+  ...TANHONGHA_PRODUCTS,
+  ...BASE_PRODUCTS.filter((p) => !existingSkus.has(p.sku)),
 ];
 
 export function formatVND(amount: number): string {

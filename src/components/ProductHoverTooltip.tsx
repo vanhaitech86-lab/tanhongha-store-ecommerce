@@ -91,7 +91,7 @@ export const ProductHoverTooltip: React.FC<ProductHoverTooltipProps> = ({
           <strong>Mô tả:</strong> {meta.description}
         </div>
 
-        <div className="php-promo-title">Khuyến mại &amp; Ưu đãi Quảng Lợi:</div>
+        <div className="php-promo-title">Khuyến mại &amp; Ưu đãi Tân Hồng Hà:</div>
         <ul className="php-promo-list">
           {meta.promos.map((pr) => (
             <li key={pr}>

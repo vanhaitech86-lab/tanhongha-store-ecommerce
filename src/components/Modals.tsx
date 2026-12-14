@@ -103,11 +103,11 @@ export const Modals: React.FC<ModalsProps> = ({
             {modal.type === 'product' && 'Chi tiết sản phẩm'}
             {modal.type === 'cart' && `Giỏ hàng của bạn (${cart.length} sản phẩm)`}
             {modal.type === 'compare' && `So sánh sản phẩm (${compareProducts.length})`}
-            {modal.type === 'pc-builder' && 'Xây dựng Cấu hình PC Chuyên Nghiệp - Quảng Lợi'}
+            {modal.type === 'pc-builder' && 'Xây dựng Cấu hình PC Chuyên Nghiệp - Tân Hồng Hà Group'}
             {modal.type === 'auth' &&
-              (modal.mode === 'login' ? 'Đăng nhập Tài khoản Quảng Lợi' : 'Đăng ký Thành viên Quảng Lợi')}
-            {modal.type === 'warranty' && 'Tra cứu Bảo hành Chính hãng Quảng Lợi'}
-            {modal.type === 'showrooms' && 'Hệ thống Trụ sở, Phòng kinh doanh & Tài khoản Quảng Lợi'}
+              (modal.mode === 'login' ? 'Đăng nhập Tài khoản Tân Hồng Hà' : 'Đăng ký Thành viên Tân Hồng Hà')}
+            {modal.type === 'warranty' && 'Tra cứu Bảo hành Ủy quyền Chính hãng Tân Hồng Hà'}
+            {modal.type === 'showrooms' && 'Hệ thống Trụ sở Bắc - Trung - Nam & Phòng ban Tân Hồng Hà'}
             {modal.type === 'about' && `Giới thiệu ${COMPANY.titleCaseName}`}
             {modal.type === 'policy' && modal.title}
             {modal.type === 'article' && modal.article.title}
@@ -193,15 +193,15 @@ export const Modals: React.FC<ModalsProps> = ({
                   }}
                 >
                   <div style={{ fontWeight: 800, fontSize: 12.5, color: 'var(--ql-red-dark)', marginBottom: 6 }}>
-                    ƯU ĐÃI &amp; CAM KẾT TẠI QUẢNG LỢI:
+                    ƯU ĐÃI &amp; CAM KẾT TẠI TÂN HỒNG HÀ GROUP:
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.6 }}>
                     {(modal.product.promos && modal.product.promos.length > 0
                       ? modal.product.promos
                       : [
                           'Cam kết hàng chính hãng 100%, nguyên seal từ nhà sản xuất',
-                          'Miễn phí giao hàng & lắp đặt nội thành Hà Nội',
-                          'Hỗ trợ đổi mới 15 ngày đầu tiên & trả góp 0%',
+                          'Hỗ trợ giao hàng, khảo sát & lắp đặt qua 3 trụ sở Hà Nội · Đà Nẵng · TP.HCM',
+                          'Bảo hành ủy quyền chính hãng 12–36 tháng & trả góp 0%',
                         ]
                     ).map((pr) => (
                       <li key={pr}>{pr}</li>
@@ -297,7 +297,7 @@ export const Modals: React.FC<ModalsProps> = ({
                 <div style={{ textAlign: 'center', padding: '32px 12px' }}>
                   <ShoppingBag size={42} color="#CBD5E1" />
                   <p style={{ color: 'var(--ql-muted)', marginTop: 10 }}>
-                    Giỏ hàng của bạn đang trống. Hãy chọn sản phẩm công nghệ chính hãng từ Quảng Lợi!
+                    Giỏ hàng của bạn đang trống. Hãy chọn thiết bị văn phòng &amp; công nghệ chính hãng từ Tân Hồng Hà Group!
                   </p>
                 </div>
               ) : (
@@ -381,7 +381,7 @@ export const Modals: React.FC<ModalsProps> = ({
                         return;
                       }
                       onNotify(
-                        `Đặt hàng thành công! Quảng Lợi sẽ liên hệ số ${customerPhone} trong 15 phút.`,
+                        `Đặt hàng thành công! Tân Hồng Hà Group sẽ liên hệ số ${customerPhone} trong 15 phút.`,
                       );
                       onClearCart();
                       onClose();
@@ -427,7 +427,7 @@ export const Modals: React.FC<ModalsProps> = ({
                           checked={payMethod === 'bank'}
                           onChange={() => setPayMethod('bank')}
                         />
-                        Chuyển khoản Ngân hàng / VietQR Quảng Lợi
+                        Chuyển khoản Doanh nghiệp / VietQR Tân Hồng Hà
                       </label>
                       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                         <input
@@ -457,7 +457,7 @@ export const Modals: React.FC<ModalsProps> = ({
                               className="copy-stk-btn"
                               onClick={() => {
                                 navigator.clipboard?.writeText(b.accountNumber.replace(/\s+/g, ''));
-                                onNotify(`Đã copy STK ${b.name}`);
+                                onNotify(`Đã copy thông tin ${b.name}`);
                               }}
                             >
                               <Copy size={10} /> Copy
@@ -502,10 +502,10 @@ export const Modals: React.FC<ModalsProps> = ({
                   gap: 8,
                 }}
               >
-                <Cpu size={18} color="#DA251D" />
+                <Cpu size={18} color="#B60000" />
                 <span>
                   Chọn linh kiện để dự toán cấu hình PC tại <strong>{COMPANY.titleCaseName}</strong>.
-                  Hỗ trợ lắp ráp &amp; test 24h miễn phí!
+                  Hỗ trợ lắp ráp &amp; kiểm thử hệ thống miễn phí!
                 </span>
               </div>
 
@@ -694,8 +694,8 @@ export const Modals: React.FC<ModalsProps> = ({
                 e.preventDefault();
                 onNotify(
                   modal.mode === 'login'
-                    ? 'Đăng nhập tài khoản Quảng Lợi thành công!'
-                    : 'Đăng ký thành viên Quảng Lợi thành công!',
+                    ? 'Đăng nhập tài khoản Tân Hồng Hà thành công!'
+                    : 'Đăng ký thành viên Tân Hồng Hà thành công!',
                 );
                 onClose();
               }}
@@ -773,9 +773,9 @@ export const Modals: React.FC<ModalsProps> = ({
           {modal.type === 'warranty' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ql-text)' }}>
-                <ShieldCheck size={20} color="#DA251D" />
+                <ShieldCheck size={20} color="#B60000" />
                 <span>
-                  Nhập Mã Serial, Mã sản phẩm (VD: <strong>NBAS1699</strong>) hoặc Số điện thoại mua hàng để kiểm tra thời hạn bảo hành tại Quảng Lợi.
+                  Nhập Mã Serial, Mã sản phẩm (VD: <strong>THH-DL7450</strong>) hoặc Số điện thoại mua hàng để kiểm tra thời hạn bảo hành ủy quyền tại Tân Hồng Hà Group.
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
@@ -794,8 +794,8 @@ export const Modals: React.FC<ModalsProps> = ({
                     const match = PRODUCTS.find((p) => p.sku.toUpperCase() === q);
                     setWarrantyResult(
                       match
-                        ? `Sản phẩm "${match.name}" (Mã ${match.sku}) — Bảo hành chính hãng 12–36 tháng tại Quảng Lợi (${COMPANY.address}). Hotline kỹ thuật: ${COMPANY.primaryHotline}.`
-                        : `Mã "${q}" hợp lệ trong hệ thống bảo hành Quảng Lợi. Vui lòng gọi ${COMPANY.primaryHotline} để được kiểm tra tem và hỗ trợ tận nơi.`,
+                        ? `Sản phẩm "${match.name}" (Mã ${match.sku}) — Bảo hành ủy quyền chính hãng 12–36 tháng tại Tân Hồng Hà (${COMPANY.address}). Tổng đài kỹ thuật: ${COMPANY.primaryHotline}.`
+                        : `Mã "${q}" hợp lệ trong hệ thống bảo hành Tân Hồng Hà Group. Vui lòng gọi ${COMPANY.primaryHotline} để được kiểm tra và hỗ trợ kỹ thuật tận nơi.`,
                     );
                   }}
                   style={{
@@ -834,7 +834,7 @@ export const Modals: React.FC<ModalsProps> = ({
               key={modal.product?.id || 'generic-quote'}
               onSubmit={(e) => {
                 e.preventDefault();
-                onNotify('Đã gửi yêu cầu báo giá tới Phòng Kinh Doanh Quảng Lợi! Sẽ phản hồi trong 15 phút.');
+                onNotify('Đã gửi yêu cầu báo giá tới Phòng Kinh Doanh Tân Hồng Hà! Sẽ phản hồi trong 15 phút.');
                 onClose();
               }}
               style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
@@ -871,7 +871,8 @@ export const Modals: React.FC<ModalsProps> = ({
               )}
               <p style={{ margin: 0, color: 'var(--ql-text)' }}>
                 Cung cấp thiết bị số lượng lớn cho cơ quan, trường học, doanh nghiệp với đầy đủ{' '}
-                <strong>CO/CQ &amp; Hóa đơn VAT</strong>. Hotline B2B: <strong>0941 238 384</strong>.
+                <strong>CO/CQ &amp; Hóa đơn VAT</strong>. Tổng đài: <strong>{COMPANY.primaryHotline}</strong> · Zalo B2B:{' '}
+                <strong>{COMPANY.salesHotline}</strong>.
               </p>
               <input
                 type="text"
@@ -923,15 +924,15 @@ export const Modals: React.FC<ModalsProps> = ({
                   </div>
                   <div className="showroom-card-body">
                     <div className="showroom-row">
-                      <MapPin size={13} color="#DA251D" />
+                      <MapPin size={13} color="#B60000" />
                       <span>{d.address}</span>
                     </div>
                     <div className="showroom-row">
-                      <Phone size={13} color="#DA251D" />
+                      <Phone size={13} color="#B60000" />
                       <strong>{d.phone}</strong>
                     </div>
                     <div className="showroom-row">
-                      <Mail size={13} color="#DA251D" />
+                      <Mail size={13} color="#B60000" />
                       <span>{d.email}</span>
                     </div>
                   </div>
@@ -944,24 +945,24 @@ export const Modals: React.FC<ModalsProps> = ({
           {modal.type === 'about' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, lineHeight: 1.65 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <img src={COMPANY.logo} alt="Quảng Lợi" style={{ height: 64 }} />
+                <img src={COMPANY.logo} alt="Tân Hồng Hà Group" style={{ height: 64 }} />
                 <div>
                   <h4 style={{ margin: 0, fontSize: 16, fontWeight: 900, color: 'var(--ql-red)' }}>
                     {COMPANY.name}
                   </h4>
                   <div style={{ fontWeight: 700, color: 'var(--ql-ink)' }}>{COMPANY.motto}</div>
                   <div style={{ fontSize: 12, color: 'var(--ql-muted)' }}>
-                    Thành lập: {COMPANY.foundedDate} · MST: {COMPANY.mst} · GPKD: {COMPANY.gpkd}
+                    Hoạt động: {COMPANY.foundedDate} · MST: {COMPANY.mst} · {COMPANY.gpkd}
                   </div>
                 </div>
               </div>
               <p style={{ margin: 0 }}>
-                Với hơn 24 năm uy tín từ năm 2002, Quảng Lợi là tổng đại lý chính hãng chuyên cung cấp máy tính, laptop, PC Gaming, PC Workstation, thiết bị văn phòng, máy in, máy photocopy và giải pháp hạ tầng CNTT cho khách hàng cá nhân, cơ quan Nhà nước và doanh nghiệp toàn quốc.
+                Tân Hồng Hà Group (THH) là nhà phân phối chính thức các sản phẩm thiết bị văn phòng và CNTT mang nhãn hiệu Fujifilm, Fuji Xerox, HP, Dell, Canon, Panasonic, Olivetti, EBA, Fujitsu… với hơn 500 nhân sự, 2.000+ đại lý và 10.000+ khách hàng dịch vụ tại 64 tỉnh thành.
               </p>
               <div style={{ background: '#F8FAFC', padding: 12, borderRadius: 6, border: '1px solid var(--ql-line)' }}>
-                <div><strong>Trụ sở:</strong> {COMPANY.fullAddress}</div>
-                <div><strong>Hotline 24/7:</strong> {COMPANY.hotlines.join(' · ')}</div>
-                <div><strong>Điện thoại VP:</strong> {COMPANY.landlines.join(' · ')}</div>
+                <div><strong>Trụ sở Hà Nội:</strong> {COMPANY.fullAddress}</div>
+                <div><strong>Tổng đài &amp; KD:</strong> {COMPANY.hotlines.join(' · ')}</div>
+                <div><strong>Hà Nội / Đà Nẵng / HCM:</strong> {COMPANY.landlines.join(' · ')}</div>
                 <div><strong>Email:</strong> {COMPANY.email} · <strong>Website:</strong> {COMPANY.website}</div>
               </div>
             </div>
@@ -982,7 +983,7 @@ export const Modals: React.FC<ModalsProps> = ({
           {modal.type === 'article' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, lineHeight: 1.65 }}>
               <div style={{ fontSize: 12, color: 'var(--ql-muted)' }}>
-                Ngày đăng: {modal.article.date} · Tác giả: Ban Biên Tập Quảng Lợi
+                Ngày đăng: {modal.article.date} · Tác giả: Ban Truyền thông Tân Hồng Hà Group
               </div>
               <p style={{ fontWeight: 600, margin: 0 }}>{modal.article.summary}</p>
               {modal.article.content.map((p) => (

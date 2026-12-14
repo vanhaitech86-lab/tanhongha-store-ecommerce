@@ -35,15 +35,15 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
         p.categoryId.toLowerCase().includes(lower),
     ).slice(0, 2);
 
-    let reply = `Cảm ơn bạn! Để nhận báo giá ưu đãi nhất hoặc xuất hóa đơn VAT, bạn có thể gọi trực tiếp Hotline 24/7 ${COMPANY.primaryHotline} hoặc nhắn Zalo Quảng Lợi.`;
+    let reply = `Cảm ơn bạn! Để nhận báo giá ưu đãi nhất hoặc xuất hóa đơn VAT, bạn có thể gọi trực tiếp Tổng đài ${COMPANY.primaryHotline} hoặc nhắn Zalo ${COMPANY.salesHotline} (${COMPANY.groupName}).`;
     if (matched.length > 0) {
-      reply = `Quảng Lợi gợi ý cho bạn:\n• ${matched[0].name} — ${formatVND(matched[0].price)}\n${
+      reply = `${COMPANY.shortName} gợi ý cho bạn:\n• ${matched[0].name} — ${formatVND(matched[0].price)}\n${
         matched[1] ? `• ${matched[1].name} — ${formatVND(matched[1].price)}` : ''
-      }\nLiên hệ ${COMPANY.primaryHotline} để đặt hàng ngay!`;
-    } else if (lower.includes('địa chỉ') || lower.includes('showroom')) {
-      reply = `Trụ sở chính Quảng Lợi: ${COMPANY.address}. Hotline: ${COMPANY.hotlines.join(' · ')}.`;
-    } else if (lower.includes('thuê') || lower.includes('photocopy') || lower.includes('máy in')) {
-      reply = `Quảng Lợi là tổng đại lý Canon, Ricoh, Brother từ 2002, hỗ trợ mua mới, cho thuê máy photocopy và bảo hành tận nơi Hà Nội. Gọi ${COMPANY.primaryHotline} để được tư vấn ngay.`;
+      }\nLiên hệ ${COMPANY.primaryHotline} hoặc Zalo ${COMPANY.salesHotline} để được tư vấn & báo giá ngay!`;
+    } else if (lower.includes('địa chỉ') || lower.includes('showroom') || lower.includes('chi nhánh')) {
+      reply = `Trụ sở Hà Nội: ${COMPANY.address}.\nĐà Nẵng: 89 Trần Cao Vân · TP.HCM: 198 Nguyễn Văn Kỉnh, TP. Thủ Đức.\nTổng đài: ${COMPANY.primaryHotline}.`;
+    } else if (lower.includes('thuê') || lower.includes('photocopy') || lower.includes('máy in') || lower.includes('bảo trì')) {
+      reply = `${COMPANY.groupName} là nhà phân phối chính thức Fujifilm, Fuji Xerox, HP, Canon, Olivetti từ 1996, hỗ trợ mua mới, cho thuê máy photocopy và bảo trì toàn phần tại 64 tỉnh thành. Gọi ${COMPANY.primaryHotline} để được tư vấn ngay.`;
     }
 
     setMessages([...next, { from: 'bot', text: reply }]);
@@ -72,8 +72,8 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
             >
               ×
             </button>
-            <div style={{ fontSize: 10, fontWeight: 800, color: '#FDE047' }}>
-              QUẢNG LỢI · CHÍNH HÃNG 100%
+            <div style={{ fontSize: 10, fontWeight: 800, color: '#FFEF00' }}>
+              TÂN HỒNG HÀ GROUP · CHÍNH HÃNG 100%
             </div>
             <div style={{ fontSize: 14.5, fontWeight: 900, lineHeight: 1.2, marginTop: 4 }}>
               BUILD PC TRỌN BỘ GIẢM GIÁ CPU TỚI 50%
@@ -185,7 +185,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <MessageSquare size={17} />
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800 }}>Trợ lý AI Quảng Lợi</div>
+                <div style={{ fontSize: 13.5, fontWeight: 800 }}>Trợ lý AI Tân Hồng Hà</div>
                 <div style={{ fontSize: 10.5, opacity: 0.9 }}>
                   Hotline: {COMPANY.primaryHotline}
                 </div>
@@ -241,7 +241,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
               background: '#fff',
             }}
           >
-            {['Laptop Gaming', 'PC Gaming RTX', 'Máy in Canon', 'Địa chỉ công ty'].map((q) => (
+            {['Dell Latitude 7450', 'HP ProBook 440 G11', 'Máy photocopy FujiFilm', 'Địa chỉ công ty'].map((q) => (
               <button
                 key={q}
                 type="button"

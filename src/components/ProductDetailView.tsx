@@ -101,7 +101,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       'THÔNG SỐ KỸ THUẬT:',
       ...detail.specRows.map((r) => `- ${r.label}: ${r.value}`),
       '',
-      'QUYỀN LỢI TẠI QUẢNG LỢI:',
+      'QUYỀN LỢI TẠI TÂN HỒNG HÀ GROUP:',
       ...detail.rights.map((r) => `* ${r}`),
     ].join('\n');
 
@@ -109,7 +109,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Catalog-${product.sku}-QuangLoi.txt`;
+    a.download = `Catalog-${product.sku}-TanHongHa.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -171,13 +171,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 />
               ) : (
                 <div className="pd-video-placeholder">
-                  <PlayCircle size={48} color="#DA251D" />
+                  <PlayCircle size={48} color="#B60000" />
                   <div style={{ fontWeight: 800, fontSize: 14, color: 'var(--ql-ink)' }}>
                     Video giới thiệu &amp; hướng dẫn {detail.cleanTitle}
                   </div>
                   <p style={{ fontSize: 12, color: 'var(--ql-muted)', margin: 0 }}>
-                    Xem kênh YouTube chính thức của Tổng đại lý Quảng Lợi hoặc liên hệ Zalo{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> để nhận video thực tế sản phẩm.
+                    Xem chuyên trang tin tức của Tập đoàn Tân Hồng Hà hoặc liên hệ Tổng đài{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> / Zalo <strong>{COMPANY.salesHotline}</strong> để nhận tư vấn thực tế sản phẩm.
                   </p>
                   <a
                     href={COMPANY.socials.youtube}
@@ -186,7 +186,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     className="pd-yt-link-btn"
                   >
                     <PlayCircle size={15} />
-                    Mở kênh YouTube Quảng Lợi
+                    Xem tin tức &amp; sự kiện Tân Hồng Hà
                   </a>
                 </div>
               )}
@@ -358,8 +358,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             {/* Benefits Box */}
             <div className="pd-rights-box">
               <div className="pd-rights-title">
-                <Shield size={15} color="#DA251D" />
-                QUYỀN LỢI KHI MUA HÀNG TẠI TỔNG ĐẠI LÝ QUẢNG LỢI
+                <Shield size={15} color="#B60000" />
+                QUYỀN LỢI KHI MUA HÀNG TẠI TÂN HỒNG HÀ GROUP
               </div>
               <ul className="pd-rights-list">
                 {detail.rights.map((r) => (
@@ -538,9 +538,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {bottomTab === 'video' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <h2 className="pd-section-h2">Video giới thiệu &amp; hướng dẫn {detail.cleanTitle}</h2>
+              <h2 className="pd-section-h2">Giới thiệu &amp; tài liệu hướng dẫn {detail.cleanTitle}</h2>
               <p style={{ margin: 0, color: 'var(--ql-text)' }}>
-                Quảng Lợi cung cấp video hướng dẫn cài đặt, kết nối mạng LAN/Wi-Fi và sử dụng trực tiếp sản phẩm cho khách hàng toàn quốc.
+                Tân Hồng Hà Group cung cấp tài liệu kỹ thuật, hướng dẫn cài đặt mạng LAN/Wi-Fi và hỗ trợ kỹ sư tận nơi tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và 64 tỉnh thành.
               </p>
               <div>
                 <a
@@ -550,7 +550,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   className="pd-yt-link-btn"
                 >
                   <PlayCircle size={16} />
-                  Xem trên YouTube Quảng Lợi
+                  Xem Tin tức &amp; Giải pháp Tân Hồng Hà
                 </a>
               </div>
             </div>
@@ -558,12 +558,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {bottomTab === 'buying' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, lineHeight: 1.6 }}>
-              <h2 className="pd-section-h2">Hướng dẫn mua hàng tại Quảng Lợi</h2>
+              <h2 className="pd-section-h2">Hướng dẫn mua hàng &amp; nhận báo giá tại Tân Hồng Hà</h2>
               <p style={{ margin: 0 }}>
-                <strong>Bước 1:</strong> Bấm <em>Nhận báo giá tốt nhất</em> hoặc <em>Mua ngay / Thêm giỏ</em>, hoặc gọi trực tiếp Hotline 24/7: <strong>{COMPANY.primaryHotline}</strong>.
+                <strong>Bước 1:</strong> Bấm <em>Nhận báo giá tốt nhất</em> hoặc <em>Mua ngay / Thêm giỏ</em>, hoặc gọi trực tiếp Tổng đài <strong>{COMPANY.primaryHotline}</strong> / Zalo KD <strong>{COMPANY.salesHotline}</strong>.
               </p>
               <p style={{ margin: 0 }}>
-                <strong>Bước 2:</strong> Chọn hình thức thanh toán COD khi nhận hàng hoặc chuyển khoản VietQR tới tài khoản Công ty TNHH Thương mại và Dịch vụ Quảng Lợi:
+                <strong>Bước 2:</strong> Chọn thanh toán COD khi nhận hàng, chuyển khoản doanh nghiệp / VietQR hoặc hợp đồng dự án công:
               </p>
               <ul style={{ margin: 0, paddingLeft: 20 }}>
                 {COMPANY.banks.map((b) => (
@@ -573,7 +573,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 ))}
               </ul>
               <p style={{ margin: 0 }}>
-                <strong>Bước 3:</strong> Kỹ thuật viên giao hàng, lắp đặt tận nơi miễn phí tại nội thành Hà Nội và bàn giao đầy đủ CO/CQ, hóa đơn VAT.
+                <strong>Bước 3:</strong> Đội ngũ kỹ thuật giao hàng, khảo sát lắp đặt qua 3 trụ sở Hà Nội · Đà Nẵng · TP.HCM và bàn giao đầy đủ CO/CQ, hóa đơn GTGT (VAT).
               </p>
             </div>
           )}
