@@ -105,15 +105,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       ...detail.rights.map((r) => `* ${r}`),
     ].join('\n');
 
+    const safeSku = product.sku.replace(/[^a-zA-Z0-9_-]/g, '') || 'SP';
     const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Catalog-${product.sku}-TanHongHa.txt`;
+    a.download = `Catalog-${safeSku}-TanHongHa.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     onNotify(`Đã tải Catalog thông số kỹ thuật cho ${product.sku}!`);
   };
 
@@ -424,7 +425,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     <div className="pd-rep-actions">
                       <span className="pd-zalo-mini">Zalo</span>
                       <a
-                        href={`https://zalo.me/${rep.phone.replace(/\s+/g, '')}`}
+                        href={COMPANY.socials.zalo}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="pd-zalo-chat-btn"

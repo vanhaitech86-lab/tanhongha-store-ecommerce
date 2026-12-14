@@ -1930,6 +1930,17 @@ img {
   display: block;
 }
 
+.payment-pill-logo {
+  padding: 4px 10px;
+}
+
+.payment-brand-img {
+  display: block;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+}
+
 .newsletter-form {
   display: flex;
   height: 38px;

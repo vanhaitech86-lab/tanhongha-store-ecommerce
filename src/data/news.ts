@@ -12,7 +12,7 @@ export const PROMO_NEWS: NewsArticle[] = [
     content: [
       'Công ty Cổ phần Tập đoàn Đầu tư Tân Hồng Hà triển khai chương trình ưu đãi đặc biệt dành cho doanh nghiệp và khách hàng văn phòng khi mua sắm máy in, máy scan và máy photocopy HP chính hãng.',
       'Khách hàng được giảm 5% vật tư mực in khi mua kèm thiết bị, tặng quà ưu đãi và miễn phí giao hàng, lắp đặt, cài đặt in/scan mạng tận nơi.',
-      'Toàn bộ sản phẩm cam kết mới 100% nguyên seal, đầy đủ CO/CQ và hóa đơn GTGT (VAT). Liên hệ Tổng đài 1900 96 96 35 hoặc Hotline/Zalo 0562 646 634.',
+      'Toàn bộ sản phẩm cam kết mới 100% nguyên seal, đầy đủ CO/CQ và hóa đơn GTGT (VAT). Liên hệ Hotline / Zalo 0913 383 837 hoặc Email contact@vpsgroup.vn.',
     ],
   },
   {
@@ -115,7 +115,7 @@ export const POLICIES_CONTENT: Record<string, string[]> = {
   'Giới thiệu về Tân Hồng Hà': [
     'CÔNG TY CỔ PHẦN TẬP ĐOÀN ĐẦU TƯ TÂN HỒNG HÀ (Tan Hong Ha Investment Group JSC., Company · Tên viết tắt: THH · MST: 010023402) hoạt động từ năm 1996 với hơn 30 năm kinh nghiệm trong lĩnh vực Thiết bị Văn phòng và Công nghệ Thông tin.',
     'Là nhà phân phối chính thức các sản phẩm và dịch vụ kỹ thuật mang nhãn hiệu FujiFilm, Fuji Xerox, HP, Dell, Canon, EBA, Fujitsu, Bonsaii, G&D, Panasonic, Uchida, Olivetti tại Việt Nam với hơn 500 nhân sự, 2.000+ đại lý và 10.000+ khách hàng dịch vụ trên 64 tỉnh thành.',
-    'Hệ thống 3 miền: Trụ sở Hà Nội (Số 10 Hồ Xuân Hương, Hai Bà Trưng), Chi nhánh Đà Nẵng (89 Trần Cao Vân, Thanh Khê) và Chi nhánh TP.HCM (198 Nguyễn Văn Kỉnh, TP. Thủ Đức). Tổng đài: 1900 96 96 35.',
+    'Hệ thống 3 miền: Trụ sở Hà Nội (Số 10 Hồ Xuân Hương, Hai Bà Trưng), Chi nhánh Đà Nẵng (89 Trần Cao Vân, Thanh Khê) và Chi nhánh TP.HCM (198 Nguyễn Văn Kỉnh, TP. Thủ Đức). Hotline / Zalo: 0913 383 837 · Email: contact@vpsgroup.vn.',
   ],
   'Chính sách giao hàng': [
     'Hỗ trợ giao hàng, khảo sát và lắp đặt tận nơi thông qua hệ thống văn phòng & kỹ thuật viên tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và 64 tỉnh thành toàn quốc.',
@@ -125,20 +125,20 @@ export const POLICIES_CONTENT: Record<string, string[]> = {
   'Chính sách bảo hành': [
     'Tân Hồng Hà cung cấp dịch vụ bảo hành ủy quyền chính hãng 12 đến 36 tháng theo tiêu chuẩn của từng hãng (Dell, HP, FujiFilm, Fuji Xerox, Canon, Panasonic, Olivetti).',
     'Đội ngũ hơn 50 kỹ sư được cấp chứng nhận tay nghề chính hãng hỗ trợ bảo trì định kỳ, bảo trì khẩn cấp hệ thống và hỗ trợ thiết bị thay thế cho doanh nghiệp.',
-    'Liên hệ Tổng đài kỹ thuật & bảo hành toàn quốc: 1900 96 96 35 hoặc (+84 24) 7 100 8888.',
+    'Liên hệ Hotline / Zalo kỹ thuật & bảo hành toàn quốc: 0913 383 837 hoặc Tổng đài 1900 96 96 35.',
   ],
   'Chính sách thanh toán': [
     'Chấp nhận thanh toán linh hoạt bằng tiền mặt (COD), chuyển khoản doanh nghiệp, VietQR, thẻ quốc tế VISA / Mastercard và hỗ trợ trả góp 0%.',
     'Xuất đầy đủ hóa đơn giá trị gia tăng (VAT) điện tử, hợp đồng kinh tế và chứng từ CO/CQ theo quy định tài chính.',
-    'Quý khách cần hỗ trợ thông tin thanh toán hoặc xác nhận công nợ vui lòng gọi Tổng đài 1900 96 96 35 hoặc email admin@tanhongha.com.vn.',
+    'Quý khách cần hỗ trợ thông tin thanh toán hoặc xác nhận công nợ vui lòng gọi Hotline / Zalo 0913 383 837 hoặc email contact@vpsgroup.vn.',
   ],
   'Chính sách cho doanh nghiệp': [
     'Cung cấp đầy đủ hồ sơ năng lực, giấy chứng nhận xuất xứ (CO), chất lượng (CQ), chứng nhận đại lý ủy quyền và hóa đơn GTGT (VAT).',
     'Chiết khấu thương mại và gói cho thuê / bảo trì toàn phần máy văn phòng ưu đãi riêng cho cơ quan Nhà nước, trường học, ngân hàng, bệnh viện và tập đoàn.',
-    'Liên hệ Bộ phận Kinh doanh Dự án (Zalo: 0562 646 634 · Tổng đài: 1900 96 96 35 · Email: admin@tanhongha.com.vn).',
+    'Liên hệ Bộ phận Kinh doanh Dự án (Hotline / Zalo: 0913 383 837 · Email: contact@vpsgroup.vn).',
   ],
   'Quan hệ cổ đông & Tuyển dụng': [
-    'Bộ phận Quan hệ Nhà đầu tư (IR): Phụ trách IR Marketing · Số điện thoại: (+84 24) 7 100 8888 / 317 · Email: admin@tanhongha.com.vn.',
+    'Bộ phận Quan hệ Nhà đầu tư (IR): Hotline: 0913 383 837 · Điện thoại: (+84 24) 7 100 8888 / 317 · Email: contact@vpsgroup.vn.',
     'Tân Hồng Hà Group liên tục tuyển dụng Chuyên viên Kinh doanh B2B, Kỹ sư Máy văn phòng & CNTT làm việc tại Hà Nội, Đà Nẵng và TP.HCM với mức lương cố định + thưởng doanh số hấp dẫn, nghỉ Thứ 7 & Chủ Nhật.',
     'Nộp hồ sơ hoặc liên hệ trực tiếp tại Số 10 Hồ Xuân Hương, P. Nguyễn Du, Q. Hai Bà Trưng, TP. Hà Nội.',
   ],

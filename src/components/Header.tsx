@@ -112,12 +112,12 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="topbar-marquee">
                 <div className="topbar-marquee-track">
                   <span className="topbar-marquee-item">
-                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Tổng đài:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · KD/Zalo: <strong>{COMPANY.salesHotline}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
                   </span>
                   <span className="topbar-marquee-item" aria-hidden="true">
-                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · MST: {COMPANY.mst} · Tổng đài:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · KD/Zalo: <strong>{COMPANY.salesHotline}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
                   </span>
                 </div>
               </div>
@@ -194,6 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </select>
                 <input
                   type="text"
+                  maxLength={120}
                   className="header-search-input"
                   placeholder="Tìm kiếm sản phẩm (VD: Dell Latitude 7450, HP ProBook, máy photocopy FujiFilm, HP LaserJet...)"
                   value={searchQuery}
@@ -380,7 +381,7 @@ export const Header: React.FC<HeaderProps> = ({
                     body: [
                       'Cam kết 100% sản phẩm chính hãng từ Fujifilm, Fuji Xerox, HP, Dell, Canon, Panasonic, Olivetti với đầy đủ CO/CQ và hóa đơn VAT.',
                       'Hệ thống phân phối & bảo hành ủy quyền tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và hỗ trợ tận nơi 64 tỉnh thành.',
-                      'Tổng đài tư vấn 1900 96 96 35 · Kinh doanh/Zalo: 0562 646 634 · Chiết khấu ưu đãi riêng cho doanh nghiệp & dự án.',
+                      'Hotline / Zalo tư vấn 24/7: 0913 383 837 · Email: contact@vpsgroup.vn · Chiết khấu ưu đãi riêng cho doanh nghiệp & dự án.',
                     ],
                   })
                 }

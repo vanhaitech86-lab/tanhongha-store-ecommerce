@@ -376,12 +376,14 @@ export const Modals: React.FC<ModalsProps> = ({
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      if (!customerName.trim() || !customerPhone.trim()) {
-                        onNotify('Vui lòng nhập Họ tên và Số điện thoại để đặt hàng.');
+                      const cleanName = customerName.trim();
+                      const cleanPhone = customerPhone.trim();
+                      if (cleanName.length < 2 || !/^[0-9+\-\s().]{8,18}$/.test(cleanPhone)) {
+                        onNotify('Vui lòng nhập Họ tên (tối thiểu 2 ký tự) và Số điện thoại hợp lệ.');
                         return;
                       }
                       onNotify(
-                        `Đặt hàng thành công! Tân Hồng Hà Group sẽ liên hệ số ${customerPhone} trong 15 phút.`,
+                        `Đặt hàng thành công! Tân Hồng Hà Group sẽ liên hệ số ${cleanPhone} trong 15 phút.`,
                       );
                       onClearCart();
                       onClose();
@@ -391,6 +393,9 @@ export const Modals: React.FC<ModalsProps> = ({
                     <div className="cart-checkout-2col">
                       <input
                         type="text"
+                        required
+                        maxLength={100}
+                        autoComplete="name"
                         placeholder="Họ và tên / Tên công ty *"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
@@ -398,6 +403,9 @@ export const Modals: React.FC<ModalsProps> = ({
                       />
                       <input
                         type="tel"
+                        required
+                        maxLength={18}
+                        autoComplete="tel"
                         placeholder="Số điện thoại liên hệ *"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
@@ -406,6 +414,8 @@ export const Modals: React.FC<ModalsProps> = ({
                     </div>
                     <input
                       type="text"
+                      maxLength={220}
+                      autoComplete="street-address"
                       placeholder="Địa chỉ nhận hàng (Miễn phí giao nội thành Hà Nội)"
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
@@ -456,8 +466,10 @@ export const Modals: React.FC<ModalsProps> = ({
                               type="button"
                               className="copy-stk-btn"
                               onClick={() => {
-                                navigator.clipboard?.writeText(b.accountNumber.replace(/\s+/g, ''));
-                                onNotify(`Đã copy thông tin ${b.name}`);
+                                navigator.clipboard
+                                  ?.writeText(b.accountNumber.replace(/\s+/g, ''))
+                                  .then(() => onNotify(`Đã copy thông tin ${b.name}`))
+                                  .catch(() => onNotify(`Vui lòng sao chép thủ công: ${b.accountNumber}`));
                               }}
                             >
                               <Copy size={10} /> Copy
@@ -737,6 +749,8 @@ export const Modals: React.FC<ModalsProps> = ({
                 <input
                   type="text"
                   required
+                  maxLength={100}
+                  autoComplete="name"
                   placeholder="Họ tên hoặc Tên công ty"
                   style={{ padding: 10, borderRadius: 6, border: '1px solid var(--ql-line)' }}
                 />
@@ -744,13 +758,18 @@ export const Modals: React.FC<ModalsProps> = ({
               <input
                 type="text"
                 required
+                maxLength={120}
+                autoComplete="username"
                 placeholder="Số điện thoại hoặc Email"
                 style={{ padding: 10, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <input
                 type="password"
                 required
-                placeholder="Mật khẩu"
+                minLength={8}
+                maxLength={128}
+                autoComplete={modal.mode === 'login' ? 'current-password' : 'new-password'}
+                placeholder="Mật khẩu (tối thiểu 8 ký tự)"
                 style={{ padding: 10, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <button
@@ -781,6 +800,7 @@ export const Modals: React.FC<ModalsProps> = ({
               <div style={{ display: 'flex', gap: 8 }}>
                 <input
                   type="text"
+                  maxLength={60}
                   placeholder="Nhập mã SP / Số Serial / SĐT..."
                   value={warrantyInput}
                   onChange={(e) => setWarrantyInput(e.target.value)}
@@ -877,18 +897,24 @@ export const Modals: React.FC<ModalsProps> = ({
               <input
                 type="text"
                 required
+                maxLength={100}
+                autoComplete="name"
                 placeholder="Tên đơn vị / Người liên hệ *"
                 style={{ padding: 9, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <input
                 type="tel"
                 required
+                maxLength={18}
+                pattern="[0-9+\-\s().]{8,18}"
+                autoComplete="tel"
                 placeholder="Số điện thoại / Zalo *"
                 style={{ padding: 9, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <textarea
                 rows={4}
                 required
+                maxLength={1000}
                 defaultValue={
                   modal.product
                     ? `Yêu cầu báo giá sản phẩm: ${modal.product.name} (Mã SP: ${modal.product.sku}) - Số lượng: 1`

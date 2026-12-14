@@ -24,9 +24,9 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
   ]);
 
   const sendMessage = (text: string) => {
-    const clean = text.trim();
+    const clean = text.trim().slice(0, 300);
     if (!clean) return;
-    const next = [...messages, { from: 'user' as const, text: clean }];
+    const next = [...messages.slice(-40), { from: 'user' as const, text: clean }];
     const lower = clean.toLowerCase();
     const matched = PRODUCTS.filter(
       (p) =>
@@ -276,6 +276,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
           >
             <input
               type="text"
+              maxLength={300}
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Nhập câu hỏi tư vấn..."

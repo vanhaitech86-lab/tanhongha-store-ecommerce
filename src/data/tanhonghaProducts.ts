@@ -71,7 +71,7 @@ export const TANHONGHA_PRODUCTS: Product[] = [
     promos: [
       'Laptop AI Copilot+ PC · Pin dùng cả ngày, sạc nhanh, siêu mỏng nhẹ',
       'Bảo mật chuẩn doanh nghiệp HP Wolf Security & Camera IR',
-      'Hotline / Zalo báo giá dự án Tân Hồng Hà: 0562 646 634',
+      'Hotline / Zalo báo giá dự án Tân Hồng Hà: 0913 383 837',
     ],
   },
   {
@@ -142,7 +142,7 @@ export const TANHONGHA_PRODUCTS: Product[] = [
     promos: [
       'Tặng kèm bút cảm ứng HP Pen chính hãng trị giá cao',
       'Thiết kế xoay gập 360° linh hoạt Laptop - Tablet - Trình chiếu',
-      'Phân phối chính hãng Tân Hồng Hà · Hotline: 0562 646 634',
+      'Phân phối chính hãng Tân Hồng Hà · Hotline: 0913 383 837',
     ],
   },
   {
@@ -240,7 +240,7 @@ export const TANHONGHA_PRODUCTS: Product[] = [
     promos: [
       'Phân phối chính thức bởi Tập đoàn Tân Hồng Hà · Đầy đủ CO/CQ',
       'Hỗ trợ khảo sát, lắp đặt & bảo hành ủy quyền tận nơi toàn quốc',
-      'Giảm ngay 5% mực in khi mua kèm máy · Hotline: 1900 96 96 35',
+      'Giảm ngay 5% mực in khi mua kèm máy · Hotline/Zalo: 0913 383 837',
     ],
   },
   {
@@ -313,7 +313,7 @@ export const TANHONGHA_PRODUCTS: Product[] = [
     promos: [
       'Thiết kế nhỏ gọn cho doanh nghiệp vừa và nhỏ · Chi phí bản in cực thấp',
       'Tặng gói lắp đặt & cài đặt in/scan mạng tận nơi bởi kỹ sư Tân Hồng Hà',
-      'Đầy đủ CO/CQ, VAT · Liên hệ Tổng đài 1900 96 96 35',
+      'Đầy đủ CO/CQ, VAT · Liên hệ Hotline / Zalo 0913 383 837',
     ],
   },
   {
@@ -605,7 +605,7 @@ export const TANHONGHA_PRODUCTS: Product[] = [
     promos: [
       '10.000+ khách hàng dịch vụ trải rộng 64 tỉnh thành trên toàn quốc',
       'Miễn phí 100% mực in, linh kiện thay thế & hỗ trợ máy thay thế khi cần',
-      'Liên hệ khảo sát & báo giá nhanh: 1900 96 96 35 / 0562 646 634',
+      'Liên hệ khảo sát & báo giá nhanh: 0913 383 837 (Zalo 24/7)',
     ],
   },
   {

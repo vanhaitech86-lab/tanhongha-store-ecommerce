@@ -32,11 +32,13 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
 
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim() || !newsletterEmail.includes('@')) {
+    const cleanedEmail = newsletterEmail.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailPattern.test(cleanedEmail) || cleanedEmail.length > 120) {
       onNotify('Vui lòng nhập địa chỉ email hợp lệ.');
       return;
     }
-    onNotify(`Đã đăng ký nhận bản tin khuyến mại Tân Hồng Hà Group cho ${newsletterEmail}!`);
+    onNotify(`Đã đăng ký nhận bản tin khuyến mại Tân Hồng Hà Group cho ${cleanedEmail}!`);
     setNewsletterEmail('');
   };
 
@@ -115,6 +117,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
             <form className="newsletter-form" onSubmit={handleNewsletter}>
               <input
                 type="email"
+                required
+                maxLength={120}
+                autoComplete="email"
                 placeholder="Nhập email của bạn..."
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
@@ -290,8 +295,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                           type="button"
                           className="copy-stk-btn"
                           onClick={() => {
-                            navigator.clipboard?.writeText(rawStk.replace(/\s+/g, ''));
-                            onNotify(`Đã sao chép STK ${rawStk}`);
+                            navigator.clipboard
+                              ?.writeText(rawStk.replace(/\s+/g, ''))
+                              .then(() => onNotify(`Đã sao chép STK ${rawStk}`))
+                              .catch(() => onNotify(`Vui lòng sao chép thủ công: ${rawStk}`));
                           }}
                         >
                           Copy

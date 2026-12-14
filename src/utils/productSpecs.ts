@@ -172,7 +172,7 @@ export function getDetailedProductContent(product: Product): ProductDetailConten
     : [
         `${cleanTitle} mang đến hiệu năng mạnh mẽ và độ ổn định vượt trội, tích hợp các thông số nổi bật: ${summaryText}. Đây là lựa chọn lý tưởng cho doanh nghiệp, chuyên gia, kỹ sư CNTT và người dùng hiện đại.`,
         `Toàn bộ cấu hình được kiểm định nghiêm ngặt theo tiêu chuẩn nhà sản xuất ${product.brand}, đảm bảo khả năng vận hành bền bỉ và bảo mật dữ liệu lâu dài.`,
-        `Sản phẩm được phân phối chính thức bởi ${COMPANY.titleCaseName} (Hotline 1900 96 96 35) với chế độ bảo hành ${warrantyMonths}, trả góp 0% và hỗ trợ kỹ thuật tại 3 trụ sở Hà Nội, Đà Nẵng, TP.HCM.`,
+        `Sản phẩm được phân phối chính thức bởi ${COMPANY.titleCaseName} (Hotline/Zalo ${COMPANY.primaryHotline} · Email ${COMPANY.email}) với chế độ bảo hành ${warrantyMonths}, trả góp 0% và hỗ trợ kỹ thuật tại 3 trụ sở Hà Nội, Đà Nẵng, TP.HCM.`,
       ];
 
   // Build detailed spec table rows tailored to the product

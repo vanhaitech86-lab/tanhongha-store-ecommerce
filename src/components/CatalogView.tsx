@@ -238,8 +238,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--ql-muted)' }}>
-          Không tìm thấy sản phẩm phù hợp. Vui lòng thử từ khóa khác hoặc liên hệ Tổng đài{' '}
-          <strong style={{ color: 'var(--ql-red)' }}>{'1900 96 96 35'}</strong>.
+          Không tìm thấy sản phẩm phù hợp. Vui lòng thử từ khóa khác hoặc liên hệ Hotline / Zalo{' '}
+          <strong style={{ color: 'var(--ql-red)' }}>{'0913 383 837'}</strong>.
         </div>
       ) : (
         <div className="products-catalog-grid">
