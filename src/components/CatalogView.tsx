@@ -7,26 +7,27 @@ import { ProductCard } from './ProductCard';
 
 const OFFICE_SUBCATEGORIES = [
   { id: 'thiet-bi-van-phong', label: 'Tất cả Thiết bị VP' },
-  { id: 'may-photocopy', label: 'Máy photocopy' },
-  { id: 'may-in', label: 'Máy in' },
-  { id: 'may-scan', label: 'Máy scan tài liệu' },
-  { id: 'may-huy', label: 'Máy hủy tài liệu' },
-  { id: 'ma-vach', label: 'Máy quét mã vạch' },
-  { id: 'vat-tu-may-in', label: 'Vật tư - Linh kiện Máy in' },
-  { id: 'vat-tu-may-photo', label: 'Vật tư - Linh kiện Máy photo' },
-  { id: 'cho-thue', label: 'Cho thuê máy photocopy' },
+  { id: 'may-photocopy', label: 'Máy Photocopy' },
+  { id: 'may-in', label: 'Máy In Văn Phòng' },
+  { id: 'may-huy', label: 'Máy Hủy Tài Liệu' },
+  { id: 'may-scan', label: 'Máy Scan Tài Liệu' },
+  { id: 'may-dem-tien', label: 'Máy Đếm Tiền & UPS' },
+  { id: 'vat-tu-may-photo', label: 'Vật Tư & Khay Giấy' },
+  { id: 'cho-thue', label: 'Cho Thuê Máy Photo' },
+  { id: 'dich-vu', label: 'Bảo Trì & Sửa Chữa' },
 ];
 
 const EXTRA_CATEGORY_NAMES: Record<string, string> = {
-  'may-photocopy': 'Máy photocopy',
-  'may-in': 'Máy in',
-  'may-scan': 'Máy scan tài liệu',
-  'may-huy': 'Máy hủy tài liệu',
-  'ma-vach': 'Máy quét mã vạch',
-  'vat-tu-may-in': 'Vật tư - Linh kiện Máy in',
-  'vat-tu-may-photo': 'Vật tư - Linh kiện Máy photo',
-  'cho-thue': 'Cho thuê máy photocopy',
-  'hut-am': 'Máy hút ẩm - Lọc khí',
+  'thiet-bi-van-phong': 'Tổng hợp Thiết bị Văn phòng',
+  'thiet-bi-van-phong-khac': 'Máy Hủy · Máy Scan · Đếm Tiền · Vật Tư & Dịch Vụ',
+  'may-photocopy': 'Máy Photocopy Chính Hãng',
+  'may-in': 'Máy In Văn Phòng',
+  'may-scan': 'Máy Scan Tài Liệu',
+  'may-huy': 'Máy Hủy Tài Liệu',
+  'may-dem-tien': 'Máy Đếm Tiền - UPS - Thiết Bị Ngân Hàng',
+  'vat-tu-may-photo': 'Vật Tư, Mực In & Khay Giấy',
+  'cho-thue': 'Cho Thuê Máy Photocopy',
+  'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
 };
 
 interface CatalogViewProps {
@@ -63,7 +64,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   }, [activeCategoryId, subQuery]);
 
   const isOfficeContext =
-    activeCategoryId !== null && OFFICE_SUBCATEGORIES.some((s) => s.id === activeCategoryId);
+    activeCategoryId !== null &&
+    (activeCategoryId === 'thiet-bi-van-phong-khac' ||
+      OFFICE_SUBCATEGORIES.some((s) => s.id === activeCategoryId));
 
   const baseProducts = useMemo(() => {
     let list = activeCategoryId
@@ -88,11 +91,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         if (sq === 'máy in') return p.categoryId === 'may-in';
         if (sq === 'máy scan') return p.categoryId === 'may-scan';
         if (sq === 'máy hủy') return p.categoryId === 'may-huy';
-        if (sq === 'mã vạch') return p.categoryId === 'ma-vach';
-        if (sq === 'vật tư in & photo') {
-          return p.categoryId === 'vat-tu-may-in' || p.categoryId === 'vat-tu-may-photo';
-        }
+        if (sq === 'máy đếm tiền & ups') return p.categoryId === 'may-dem-tien';
+        if (sq === 'vật tư') return p.categoryId === 'vat-tu-may-photo';
         if (sq === 'cho thuê') return p.categoryId === 'cho-thue';
+        if (sq === 'bảo trì') return p.categoryId === 'dich-vu';
         return (
           p.name.toLowerCase().includes(sq) ||
           p.brand.toLowerCase().includes(sq) ||

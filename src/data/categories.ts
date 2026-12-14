@@ -1,281 +1,288 @@
 import { CategoryBlockConfig, CategoryItem } from '../types';
 
 export const CATEGORIES: CategoryItem[] = [
+  // ===================== NHÓM 1: MÁY VĂN PHÒNG & GIẢI PHÁP IN ẤN =====================
+  {
+    id: 'may-photocopy',
+    name: 'Máy Photocopy Chính Hãng',
+    iconKey: 'copy',
+    megaMenu: [
+      {
+        title: 'Máy Photocopy HP Managed',
+        isNew: true,
+        links: [
+          { label: 'HP LaserJet Managed MFP E731dn (A3)', catId: 'may-photocopy', query: 'E731dn', isNew: true },
+          { label: 'HP LaserJet Managed MFP E826dn (A3)', catId: 'may-photocopy', query: 'E826dn', isNew: true },
+          { label: 'Tất cả Máy Photocopy HP', catId: 'may-photocopy', query: 'HP' },
+        ],
+      },
+      {
+        title: 'Máy Photocopy FujiFilm & Fuji Xerox',
+        isNew: true,
+        links: [
+          { label: 'FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: '5570', isNew: true },
+          { label: 'Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'S2520' },
+          { label: 'Tất cả Máy Photocopy FujiFilm', catId: 'may-photocopy', query: 'Fujifilm' },
+          { label: 'Tất cả Máy Photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
+        ],
+      },
+      {
+        title: 'Dịch Vụ & Vật Tư Kèm Theo',
+        links: [
+          { label: 'Tất cả Máy Photocopy', catId: 'may-photocopy' },
+          { label: 'Khay giấy & Vật tư Máy Photocopy', catId: 'vat-tu-may-photo' },
+          { label: 'Cho thuê Máy Photocopy trọn gói', catId: 'cho-thue', isNew: true },
+          { label: 'Bảo trì toàn phần & Sửa chữa ủy quyền', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-in',
+    name: 'Máy In Văn Phòng',
+    iconKey: 'printer',
+    megaMenu: [
+      {
+        title: 'Máy In Laser HP Chính Hãng',
+        isNew: true,
+        links: [
+          { label: 'Máy in HP Laser 108w (WiFi + USB)', catId: 'may-in', query: '108w', isNew: true },
+          { label: 'Máy in HP LaserJet M211dw (Duplex WiFi)', catId: 'may-in', query: 'M211dw' },
+          { label: 'Máy in HP LaserJet M211d (In 2 mặt)', catId: 'may-in', query: 'M211d' },
+          { label: 'Máy in đa năng HP MFP M236dw', catId: 'may-in', query: 'M236dw' },
+          { label: 'Máy in HP LaserJet Pro 4003dn (40 ppm)', catId: 'may-in', query: '4003dn' },
+          { label: 'Máy in HP Laser 42625dn (Khổ A3-A4)', catId: 'may-in', query: '42625' },
+        ],
+      },
+      {
+        title: 'Máy In Canon · Brother · Olivetti',
+        links: [
+          { label: 'Máy in Laser Canon LBP 2900', catId: 'may-in', query: '2900' },
+          { label: 'Máy in phun màu A3 Canon PIXMA iX6770', catId: 'may-in', query: 'iX6770' },
+          { label: 'Máy in đa năng Brother MFC-L2701D', catId: 'may-in', query: 'Brother' },
+          { label: 'Máy in sổ chuyên dụng Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti', isNew: true },
+        ],
+      },
+      {
+        title: 'Phân Loại Nhanh',
+        links: [
+          { label: 'Tất cả Máy In Văn Phòng', catId: 'may-in' },
+          { label: 'Máy in kết nối WiFi không dây', catId: 'may-in', query: 'WiFi' },
+          { label: 'Máy in đảo mặt tự động (Duplex)', catId: 'may-in', query: 'Duplex' },
+          { label: 'Máy in đa năng In - Scan - Copy', catId: 'may-in', query: 'đa năng' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-huy',
+    name: 'Máy Hủy Tài Liệu',
+    iconKey: 'scissors',
+    megaMenu: [
+      {
+        title: 'Máy Hủy Tài Liệu Chính Hãng',
+        isNew: true,
+        links: [
+          { label: 'Máy hủy tài liệu HP W23120CC (110 tờ · P-4)', catId: 'may-huy', query: 'W23120CC', isNew: true },
+          { label: 'Máy hủy tài liệu công suất lớn EBA / Bonsaii', catId: 'may-huy', query: 'EBA' },
+          { label: 'Tất cả Máy Hủy Tài Liệu', catId: 'may-huy' },
+        ],
+      },
+      {
+        title: 'Theo Nhu Cầu Bảo Mật',
+        links: [
+          { label: 'Hủy siêu vụn chuẩn DIN P-4', catId: 'may-huy', query: 'P-4' },
+          { label: 'Hủy tài liệu cho Ngân hàng & Cơ quan', catId: 'may-huy' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-scan',
+    name: 'Máy Scan Tài Liệu',
+    iconKey: 'scan',
+    megaMenu: [
+      {
+        title: 'Máy Scan Chuyên Dụng Văn Phòng',
+        links: [
+          { label: 'Máy scan 2 mặt Epson DS-530II', catId: 'may-scan', query: 'Epson' },
+          { label: 'Tất cả Máy Scan Tài Liệu', catId: 'may-scan' },
+        ],
+      },
+      {
+        title: 'Giải Pháp Số Hóa Hồ Sơ',
+        links: [
+          { label: 'Máy Photocopy kiêm Scan 240 ipm', catId: 'may-photocopy' },
+          { label: 'Máy in đa năng kèm Scan ADF', catId: 'may-in', query: 'Scan' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-dem-tien',
+    name: 'Máy Đếm Tiền - UPS - Ngân Hàng',
+    iconKey: 'banknote',
+    megaMenu: [
+      {
+        title: 'Thiết Bị Kho Quỹ & Ngân Hàng',
+        isNew: true,
+        links: [
+          { label: 'Máy đếm tiền & kiểm giả G&D / Uchida', catId: 'may-dem-tien', query: 'đếm tiền', isNew: true },
+          { label: 'Máy in sổ ngân hàng Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti' },
+        ],
+      },
+      {
+        title: 'Bộ Lưu Điện (UPS) Văn Phòng',
+        links: [
+          { label: 'Bộ Lưu Điện UPS Santak C1K-LCD Online', catId: 'may-dem-tien', query: 'Santak' },
+          { label: 'Tất cả Thiết bị Ngân hàng & UPS', catId: 'may-dem-tien' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'vat-tu-may-photo',
+    name: 'Vật Tư, Mực In & Khay Giấy',
+    iconKey: 'package',
+    megaMenu: [
+      {
+        title: 'Linh Kiện & Phụ Kiện Máy Photocopy',
+        links: [
+          { label: 'Two Tray Module FujiXerox S2520 (EC102050)', catId: 'vat-tu-may-photo', query: 'EC102050', isNew: true },
+          { label: 'Vật tư - Linh kiện FujiFilm, Xerox, Katun', catId: 'vat-tu-may-photo' },
+        ],
+      },
+      {
+        title: 'Mực In & Hỗ Trợ Kỹ Thuật',
+        links: [
+          { label: 'Tất cả Vật Tư & Linh Kiện', catId: 'vat-tu-may-photo' },
+          { label: 'Bảo trì & Thay mực tận nơi 64 tỉnh', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cho-thue',
+    name: 'Cho Thuê Máy Photocopy',
+    iconKey: 'refresh',
+    megaMenu: [
+      {
+        title: 'Dịch Vụ Cho Thuê Trọn Gói THH',
+        isNew: true,
+        links: [
+          { label: 'Cho thuê Máy Photocopy màu & đen trắng (64 tỉnh)', catId: 'cho-thue', isNew: true },
+          { label: 'Gói thuê cho Đại sứ quán, FDI & Doanh nghiệp', catId: 'cho-thue' },
+          { label: 'Miễn phí 100% mực in & bảo trì định kỳ', catId: 'cho-thue' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dich-vu',
+    name: 'Bảo Trì & Sửa Chữa Ủy Quyền',
+    iconKey: 'wrench',
+    megaMenu: [
+      {
+        title: 'Dịch Vụ Kỹ Thuật Tận Tâm (50+ Kỹ Sư)',
+        isNew: true,
+        links: [
+          { label: 'Bảo trì toàn phần & Sửa chữa ủy quyền', catId: 'dich-vu', isNew: true },
+          { label: 'Bảo trì có hỗ trợ thiết bị thay thế', catId: 'dich-vu' },
+          { label: 'Bảo hành ủy quyền Hà Nội · Đà Nẵng · TP.HCM', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+
+  // ===================== NHÓM 2: LAPTOP & MÁY TÍNH DOANH NGHIỆP =====================
+  {
+    id: 'laptop-van-phong',
+    name: 'Laptop Doanh Nghiệp - Văn Phòng',
+    iconKey: 'laptop',
+    megaMenu: [
+      {
+        title: 'Laptop Doanh Nghiệp Tân Hồng Hà',
+        isNew: true,
+        links: [
+          { label: 'Dell Latitude 7450 (Ultra 7 | 32GB | BH 3 Năm)', catId: 'laptop-van-phong', query: 'Latitude 7450', isNew: true },
+          { label: 'HP EliteBook Ultra 14 G1q AI Copilot+', catId: 'laptop-van-phong', query: 'Ultra 14 G1q', isNew: true },
+          { label: 'HP EliteBook 640 G11 (Ultra 7 | DDR5)', catId: 'laptop-van-phong', query: '640 G11' },
+          { label: 'HP OmniBook 5 Flip 14 Touch 360° + Pen', catId: 'laptop-van-phong', query: 'OmniBook' },
+          { label: 'HP ProBook 440 G11 (Ultra 5 AI)', catId: 'laptop-van-phong', query: '440 G11' },
+          { label: 'HP 240 G10 (Core i7 | 16GB | 512GB)', catId: 'laptop-van-phong', query: '240 G10' },
+        ],
+      },
+      {
+        title: 'Laptop Theo Hãng',
+        links: [
+          { label: 'Laptop HP Chính Hãng', catId: 'laptop-van-phong', query: 'HP' },
+          { label: 'Laptop Dell Chính Hãng', catId: 'laptop-van-phong', query: 'Dell' },
+          { label: 'Laptop ASUS Zenbook / Vivobook', catId: 'laptop-van-phong', query: 'ASUS' },
+          { label: 'Laptop Lenovo ThinkPad / IdeaPad', catId: 'laptop-van-phong', query: 'Lenovo' },
+          { label: 'Laptop Acer / MSI / LG Gram', catId: 'laptop-van-phong', query: 'Acer' },
+        ],
+      },
+      {
+        title: 'Phân Khúc & Nhu Cầu',
+        links: [
+          { label: 'Tất cả Laptop Doanh Nghiệp & Văn Phòng', catId: 'laptop-van-phong' },
+          { label: 'Laptop AI Copilot+ PC 2026', catId: 'laptop-van-phong', query: 'AI', isNew: true },
+          { label: 'Laptop Cảm Ứng Xoay Gập 360°', catId: 'laptop-van-phong', query: 'Touch' },
+        ],
+      },
+    ],
+  },
   {
     id: 'laptop-gaming',
     name: 'Laptop Gaming - Đồ Họa',
     iconKey: 'gamepad',
     megaMenu: [
       {
-        title: 'Laptop Gaming',
+        title: 'Laptop Gaming & Đồ Họa Chuyên Nghiệp',
         links: [
-          { label: 'Laptop Gaming Acer', query: 'Acer' },
-          { label: 'Laptop Gaming ASUS', query: 'ASUS' },
-          { label: 'Laptop Gaming Gigabyte', query: 'Gigabyte' },
-          { label: 'Laptop Gaming Lenovo', query: 'Lenovo' },
-          { label: 'Laptop Gaming MSI', query: 'MSI' },
-          { label: 'Laptop Gaming HP', query: 'HP' },
-          { label: 'Laptop Gaming Dell', query: 'Dell' },
-          { label: 'Laptop Gaming Thunderobot', query: 'Thunderobot' },
+          { label: 'ASUS TUF Gaming A16 RTX Series', catId: 'laptop-gaming', query: 'TUF' },
+          { label: 'ASUS ProArt P16 Đồ Họa Chuyên Sâu', catId: 'laptop-gaming', query: 'ProArt', isNew: true },
+          { label: 'MSI Prestige N16 Flip AI+', catId: 'laptop-gaming', query: 'MSI', isNew: true },
+          { label: 'Tất cả Laptop Gaming - Đồ Họa', catId: 'laptop-gaming' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'apple',
+    name: 'Apple (MacBook · iPhone)',
+    iconKey: 'apple',
+    megaMenu: [
+      {
+        title: 'MacBook Air · Pro · Neo',
+        links: [
+          { label: 'MacBook Air 13" M5 Chính Hãng', catId: 'apple', query: 'Air', isNew: true },
+          { label: 'MacBook Pro 14" M5', catId: 'apple', query: 'Pro', isNew: true },
+          { label: 'MacBook Neo 13" A18 Pro', catId: 'apple', query: 'Neo' },
         ],
       },
       {
-        title: 'Laptop Đồ Họa',
+        title: 'iPhone Chính Hãng VN/A',
         links: [
-          { label: 'Laptop Đồ Họa Acer', query: 'Acer' },
-          { label: 'Laptop Đồ Họa ASUS', query: 'ASUS' },
-          { label: 'Laptop Đồ Họa Dell', query: 'Dell' },
-          { label: 'Laptop Đồ Họa HP', query: 'HP' },
-          { label: 'Laptop Đồ Họa Lenovo', query: 'Lenovo' },
-          { label: 'Laptop Đồ Họa MSI', query: 'MSI' },
+          { label: 'iPhone 17e Chính Hãng VN/A', catId: 'apple', query: 'iPhone', isNew: true },
+          { label: 'Tất cả Sản phẩm Apple', catId: 'apple' },
         ],
       },
+    ],
+  },
+  {
+    id: 'pc-dong-bo',
+    name: 'PC Đồng Bộ - Máy Chủ (Server)',
+    iconKey: 'server',
+    megaMenu: [
       {
-        title: 'Laptop Gaming Theo Cấu Hình',
-        links: [
-          { label: 'CPU Intel Core Ultra / Ryzen AI' },
-          { label: 'VGA RTX 5000 / RTX 4000 / RTX 3000' },
-          { label: 'RAM 16GB - 32GB - 64GB' },
-          { label: 'Kích thước 14" / 15.6" / 16" / 18"' },
-          { label: 'Độ phân giải FHD+ / 2K / 3K OLED' },
-          { label: 'Tần số quét 144Hz / 165Hz / 240Hz' },
-          { label: 'Dung lượng SSD 512GB / 1TB / 2TB' },
-          { label: 'Hệ điều hành Windows 11 Bản Quyền' },
-        ],
-      },
-      {
-        title: 'Laptop Gaming Theo Giá',
-        links: [
-          { label: 'Dưới 20 Triệu' },
-          { label: 'Từ 20 - 30 Triệu' },
-          { label: 'Từ 30 - 45 Triệu' },
-          { label: 'Từ 45 - 70 Triệu' },
-          { label: 'Trên 70 Triệu' },
-        ],
-      },
-      {
-        title: 'Laptop Gaming AI',
+        title: 'Hệ Thống Máy Tính Đồng Bộ & Server',
         isNew: true,
         links: [
-          { label: 'ASUS ROG / TUF AI Gaming', isNew: true },
-          { label: 'MSI Prestige / Raider AI+', isNew: true },
-          { label: 'Lenovo Legion / LOQ AI' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'laptop-van-phong',
-    name: 'Laptop - Máy Tính Xách Tay',
-    iconKey: 'laptop',
-    megaMenu: [
-      {
-        title: 'Laptop Theo Hãng',
-        links: [
-          { label: 'Laptop ASUS', query: 'ASUS' },
-          { label: 'Laptop Lenovo', query: 'Lenovo' },
-          { label: 'Laptop HP', query: 'HP' },
-          { label: 'Laptop Dell', query: 'Dell' },
-          { label: 'Laptop Acer', query: 'Acer' },
-          { label: 'Laptop MSI', query: 'MSI' },
-          { label: 'Laptop Gigabyte', query: 'Gigabyte' },
-          { label: 'Laptop LG Gram AI 2026', isNew: true },
-        ],
-      },
-      {
-        title: 'Laptop Theo Nhu Cầu',
-        links: [
-          { label: 'Laptop Doanh Nghiệp' },
-          { label: 'Laptop Theo Ngành Nghề' },
-          { label: 'Laptop Cảm Ứng' },
-          { label: 'Laptop Nhỏ Gọn' },
-          { label: 'Laptop Cao Cấp' },
-          { label: 'Laptop Workstation' },
-          { label: 'Laptop Pin Trâu' },
-          { label: 'Laptop Học Tập - Sinh Viên' },
-        ],
-      },
-      {
-        title: 'Laptop Theo Giá',
-        links: [
-          { label: 'Dưới 10 Triệu' },
-          { label: '10 - 15 Triệu' },
-          { label: '15 - 20 Triệu' },
-          { label: '20 - 25 Triệu' },
-          { label: '25 - 30 Triệu' },
-          { label: '30 - 35 Triệu' },
-          { label: '35 - 40 Triệu' },
-          { label: '40 - 45 Triệu' },
-        ],
-      },
-      {
-        title: 'Laptop Theo Cấu Hình',
-        links: [
-          { label: 'CPU' },
-          { label: 'VGA' },
-          { label: 'RAM' },
-          { label: 'Kích thước màn hình' },
-          { label: 'Độ phân giải màn hình' },
-          { label: 'Tần số quét' },
-          { label: 'Dung lượng SSD' },
-          { label: 'Hệ điều hành' },
-        ],
-      },
-      {
-        title: 'Laptop AI',
-        isNew: true,
-        links: [
-          { label: 'Laptop ASUS AI', isNew: true },
-          { label: 'Laptop Lenovo AI', isNew: true },
-          { label: 'Laptop Acer AI' },
-          { label: 'Laptop MSI AI' },
-          { label: 'Laptop HP AI' },
-          { label: 'Laptop Dell AI' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'phu-kien',
-    name: 'Phụ Kiện Laptop, PC, Khác',
-    iconKey: 'cable',
-    megaMenu: [
-      {
-        title: 'Balo - Túi Chống Sốc',
-        links: [
-          { label: 'Balo Laptop 14" - 16"' },
-          { label: 'Balo Gaming ROG / TUF' },
-          { label: 'Túi Chống Sốc Cao Cấp' },
-        ],
-      },
-      {
-        title: 'Cáp - Hub - Chuyển Đổi',
-        links: [
-          { label: 'Hub Type-C Đa Năng' },
-          { label: 'Cáp HDMI / DisplayPort 2.1' },
-          { label: 'Đế Tản Nhiệt & Giá Đỡ Laptop' },
-          { label: 'Sạc Laptop Chính Hãng' },
-        ],
-      },
-      {
-        title: 'Phụ Kiện Văn Phòng',
-        links: [
-          { label: 'Ổ Cắm Chống Sét' },
-          { label: 'Bộ Vệ Sinh Laptop / Màn Hình' },
-          { label: 'Thảm Trải Bàn Deskmat' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'pc-ai',
-    name: 'PC AI Local - Trí Tuệ Nhân Tạo',
-    iconKey: 'cpu',
-    megaMenu: [
-      {
-        title: 'PC AI Chuyên Dụng',
-        isNew: true,
-        links: [
-          { label: 'PC AI GIGABYTE AORUS PRIME', isNew: true },
-          { label: 'PC AI MSI EdgeXpert GB10', isNew: true },
-          { label: 'Mini PC AI Asus Ascent GX10', isNew: true },
-          { label: 'PC AI TOP 100 Z890 RTX 5090' },
-        ],
-      },
-      {
-        title: 'Cấu Hình Chạy LLM Local',
-        links: [
-          { label: 'Workstation 128GB Unified Memory' },
-          { label: 'Dual GPU Training & Inference' },
-          { label: 'Cáp Mạng QSFP112 400G AI Cluster' },
-        ],
-      },
-      {
-        title: 'Giải Pháp AI Doanh Nghiệp',
-        links: [
-          { label: 'Máy Chủ AI Rackmount' },
-          { label: 'Tư Vấn Triển Khai OpenClaw / RAG' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'pc-gaming',
-    name: 'PC Gaming',
-    iconKey: 'monitor-play',
-    megaMenu: [
-      {
-        title: 'PC Theo Nhu Cầu',
-        links: [
-          { label: 'PC Gaming Giá Rẻ' },
-          { label: 'PC Gaming Tầm Trung' },
-          { label: 'PC Gaming Cao Cấp' },
-          { label: 'PC Gaming Windows 11' },
-          { label: 'PC Gaming Intel' },
-          { label: 'PC Gaming AMD' },
-        ],
-      },
-      {
-        title: 'PC Gaming Theo Giá',
-        links: [
-          { label: 'Dưới 10 triệu' },
-          { label: '10 - 20 Triệu' },
-          { label: '20 - 30 Triệu' },
-          { label: '30 - 50 Triệu' },
-          { label: '50 - 80 Triệu' },
-          { label: '80 - 100 Triệu' },
-          { label: 'Trên 100 Triệu' },
-        ],
-      },
-      {
-        title: 'PC Gaming Theo CPU',
-        links: [
-          { label: 'Intel Core i3 / Ryzen 3' },
-          { label: 'Intel Core i5 / Ultra 5 / Ryzen 5' },
-          { label: 'Intel Core i7 / Ultra 7 / Ryzen 7' },
-          { label: 'Intel Core i9 / Ultra 9 / Ryzen 9' },
-        ],
-      },
-      {
-        title: 'PC Gaming Theo VGA',
-        links: [
-          { label: 'NVIDIA RTX 3000 Series' },
-          { label: 'NVIDIA RTX 4000 Series' },
-          { label: 'NVIDIA RTX 5000 Series', isNew: true },
-          { label: 'AMD RX 7000 / 9000 Series' },
-          { label: 'iGPU Graphics' },
-        ],
-      },
-      {
-        title: 'Combo & Theo Hãng',
-        links: [
-          { label: 'PC Gaming ASUS' },
-          { label: 'PC Gaming MSI' },
-          { label: 'PC Gaming GIGABYTE' },
-          { label: 'Combo Khuyến Mại Build PC', isNew: true },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'pc-do-hoa',
-    name: 'PC Đồ Họa & Render',
-    iconKey: 'layers',
-    megaMenu: [
-      {
-        title: 'PC Thiết Kế 2D / 3D / Render',
-        links: [
-          { label: 'PC AutoCAD / Revit / 3Ds Max' },
-          { label: 'PC Dựng Phim Premiere / DaVinci' },
-          { label: 'PC Blender / Lumion / V-Ray' },
-        ],
-      },
-      {
-        title: 'Workstation Chuyên Nghiệp',
-        links: [
-          { label: 'Intel Core Ultra 9 / Xeon' },
-          { label: 'AMD Ryzen 9 / Threadripper' },
-          { label: 'NVIDIA RTX Pro / Quadro' },
+          { label: 'Hệ thống PC & Server Đồng bộ Tân Hồng Hà', catId: 'pc-dong-bo', query: 'Tân Hồng Hà', isNew: true },
+          { label: 'PC Đồng Bộ HP Pro Mini / Pro SFF / ProDesk', catId: 'pc-dong-bo', query: 'HP' },
+          { label: 'PC Đồng Bộ Dell Tower / OptiPlex', catId: 'pc-dong-bo', query: 'Dell' },
+          { label: 'Mini PC ASUS NUC 15 PRO / ExpertCenter', catId: 'pc-dong-bo', query: 'ASUS' },
         ],
       },
     ],
@@ -286,96 +293,138 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'briefcase',
     megaMenu: [
       {
-        title: 'PC Văn Phòng Tân Hồng Hà',
+        title: 'PC Văn Phòng Lắp Ráp Đồng Bộ',
         links: [
-          { label: 'PC Văn Phòng EVO Office Core i3' },
-          { label: 'PC Văn Phòng EVO Office Core i5' },
-          { label: 'PC Văn Phòng AMD Ryzen 3 / Ryzen 5' },
-          { label: 'PC Văn Phòng Kèm Windows 11 Bản Quyền' },
-        ],
-      },
-      {
-        title: 'Mini PC & Tiết Kiệm Không Gian',
-        links: [
-          { label: 'Asus NUC Pro / Tall Series', isNew: true },
-          { label: 'HP Pro Mini / Dell Micro' },
-          { label: 'Combo PC Văn Phòng + Màn Hình' },
+          { label: 'PC Văn Phòng EVO Office Core i5 / i3', catId: 'pc-van-phong', query: 'Intel' },
+          { label: 'PC Văn Phòng EVO Office AMD Ryzen', catId: 'pc-van-phong', query: 'Ryzen' },
+          { label: 'Mini PC Asus NUC Tiết Kiệm Không Gian', catId: 'pc-van-phong', query: 'Asus' },
+          { label: 'Tất cả PC Văn Phòng', catId: 'pc-van-phong' },
         ],
       },
     ],
   },
   {
-    id: 'pc-dong-bo',
-    name: 'Máy Tính Đồng Bộ - Máy Chủ',
-    iconKey: 'server',
+    id: 'pc-ai',
+    name: 'PC AI Local - Trí Tuệ Nhân Tạo',
+    iconKey: 'cpu',
     megaMenu: [
       {
-        title: 'Máy Tính Đồng Bộ Hãng',
+        title: 'Workstation & Mini PC AI Chuyên Dụng',
+        isNew: true,
         links: [
-          { label: 'PC Đồng Bộ Dell Tower / OptiPlex' },
-          { label: 'PC Đồng Bộ HP Pro SFF / ProDesk' },
-          { label: 'PC Đồng Bộ ASUS ExpertCenter' },
-          { label: 'PC Đồng Bộ Lenovo ThinkCentre' },
-        ],
-      },
-      {
-        title: 'Máy Chủ - Workstation',
-        links: [
-          { label: 'Dell PowerEdge Server' },
-          { label: 'HP ProLiant / Z-Workstation' },
-          { label: 'Bộ Mini PC Asus NUC', isNew: true },
+          { label: 'PC AI GIGABYTE AORUS PRIME / TOP 100', catId: 'pc-ai', query: 'GIGABYTE', isNew: true },
+          { label: 'PC AI MSI EdgeXpert GB10 (128GB RAM)', catId: 'pc-ai', query: 'MSI', isNew: true },
+          { label: 'Mini PC AI Asus Ascent GX10', catId: 'pc-ai', query: 'Asus', isNew: true },
+          { label: 'Tất cả PC AI Local', catId: 'pc-ai' },
         ],
       },
     ],
   },
+  {
+    id: 'pc-gaming',
+    name: 'PC Gaming - Đồ Họa & Render',
+    iconKey: 'monitor-play',
+    megaMenu: [
+      {
+        title: 'PC Gaming & Đồ Họa RTX Series',
+        links: [
+          { label: 'PC Gaming RTX 5060 / 5060 Ti', catId: 'pc-gaming', query: '5060', isNew: true },
+          { label: 'PC Gaming RTX 5050 / RTX 3060', catId: 'pc-gaming', query: 'RTX' },
+          { label: 'Tất cả PC Gaming - Đồ Họa', catId: 'pc-gaming' },
+        ],
+      },
+    ],
+  },
+
+  // ===================== NHÓM 3: MÀN HÌNH, LINH KIỆN, HẠ TẦNG & PHẦN MỀM =====================
   {
     id: 'man-hinh',
     name: 'Màn Hình Máy Tính',
     iconKey: 'monitor',
     megaMenu: [
       {
-        title: 'Màn Hình Theo Hãng',
+        title: 'Màn Hình Văn Phòng & Đồ Họa 4K',
         links: [
-          { label: 'Màn Hình Asus', query: 'Asus' },
-          { label: 'Màn Hình LG', query: 'LG' },
-          { label: 'Màn Hình Dell', query: 'Dell' },
-          { label: 'Màn Hình SAMSUNG', query: 'SAMSUNG' },
-          { label: 'Màn Hình ViewSonic', query: 'ViewSonic' },
-          { label: 'Màn Hình GIGABYTE', query: 'GIGABYTE' },
-          { label: 'Màn Hình MSI', query: 'MSI' },
-          { label: 'Màn Hình AOC / EDRA', query: 'AOC' },
+          { label: 'Màn hình Samsung ViewFinity 4K / G3', catId: 'man-hinh', query: 'SAMSUNG' },
+          { label: 'Màn hình Dell UltraSharp U2424H', catId: 'man-hinh', query: 'Dell' },
+          { label: 'Màn hình Lenovo / MSI PRO Văn Phòng', catId: 'man-hinh', query: 'MSI' },
+          { label: 'Màn hình Gaming AOC 2K 260Hz', catId: 'man-hinh', query: 'AOC', isNew: true },
         ],
       },
+    ],
+  },
+  {
+    id: 'linh-kien',
+    name: 'Linh Kiện Máy Tính (CPU, VGA, RAM)',
+    iconKey: 'circuit',
+    megaMenu: [
       {
-        title: 'Màn Hình Theo Nhu Cầu',
+        title: 'Linh Kiện Chính Hãng Build PC',
         links: [
-          { label: 'Màn Hình Gaming' },
-          { label: 'Màn Hình Ultrawide' },
-          { label: 'Màn Hình OLED', isNew: true },
-          { label: 'Màn Hình Văn Phòng' },
-          { label: 'Màn Hình Đồ Họa 4K' },
-          { label: 'Màn Hình Thông Minh' },
-          { label: 'Màn Hình Di Động' },
-          { label: 'Màn Hình Cong' },
+          { label: 'CPU Intel Core Ultra / AMD Ryzen', catId: 'linh-kien', query: 'CPU' },
+          { label: 'VGA NVIDIA RTX 5090 / Radeon RX', catId: 'linh-kien', query: 'VGA', isNew: true },
+          { label: 'RAM DDR5 Kingston Fury', catId: 'linh-kien', query: 'RAM' },
+          { label: 'Ổ cứng SSD NVMe & Nguồn PSU', catId: 'linh-kien', query: 'SSD' },
         ],
       },
+    ],
+  },
+  {
+    id: 'gaming-gear',
+    name: 'Bàn Phím, Chuột - Gaming Gear',
+    iconKey: 'keyboard',
+    megaMenu: [
       {
-        title: 'Tần Số Quét & Độ Phân Giải',
+        title: 'Phụ Kiện & Thiết Bị Ngoại Vi',
         links: [
-          { label: '60Hz - 120Hz Văn Phòng' },
-          { label: '144Hz - 200Hz Gaming' },
-          { label: '200Hz - 300Hz+ Esports', isNew: true },
-          { label: 'Full HD (1920x1080)' },
-          { label: '2K QHD (2560x1440)' },
-          { label: '4K UHD (3840x2160)' },
+          { label: 'Bàn phím cơ ASUS ROG / TUF / ATK', catId: 'gaming-gear', query: 'Bàn phím' },
+          { label: 'Chuột không dây ASUS ROG', catId: 'gaming-gear', query: 'Chuột' },
+          { label: 'Tai nghe HyperX & Tay cầm FLYDIGI', catId: 'gaming-gear', query: 'Tai nghe' },
         ],
       },
+    ],
+  },
+  {
+    id: 'luu-tru',
+    name: 'Thiết Bị Lưu Trữ, NAS, USB',
+    iconKey: 'hard-drive',
+    megaMenu: [
       {
-        title: 'Phụ Kiện & Tấm Nền',
+        title: 'Lưu Trữ Doanh Nghiệp & Cá Nhân',
         links: [
-          { label: 'Tấm nền IPS / VA / OLED' },
-          { label: 'Giá Treo Màn Hình Humanmotion' },
-          { label: 'Màn Hình Tương Tác Doanh Nghiệp' },
+          { label: 'Thiết bị lưu trữ NAS Synology DS1525+ / DS223', catId: 'luu-tru', query: 'Synology', isNew: true },
+          { label: 'Ổ cứng di động WD Elements / My Book', catId: 'luu-tru', query: 'WD' },
+          { label: 'USB & Thẻ nhớ Kingston Chính Hãng', catId: 'luu-tru', query: 'Kingston' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'cooling',
+    name: 'Cooling, Tản Nhiệt PC',
+    iconKey: 'fan',
+    megaMenu: [
+      {
+        title: 'Hệ Thống Tản Nhiệt Máy Tính',
+        links: [
+          { label: 'Tản nhiệt nước AIO Cooler Master / ID-COOLING', catId: 'cooling', query: 'nước' },
+          { label: 'Tản nhiệt khí MSI / KENOO & Fan Case', catId: 'cooling', query: 'khí' },
+          { label: 'Kem tản nhiệt Thermal Grizzly', catId: 'cooling', query: 'Kem' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mang-camera',
+    name: 'Thiết Bị Mạng, WiFi & Camera',
+    iconKey: 'wifi',
+    megaMenu: [
+      {
+        title: 'Hạ Tầng Mạng & An Ninh Doanh Nghiệp',
+        links: [
+          { label: 'Bộ phát WiFi 6 & Card mạng ASUS / TP-Link', catId: 'mang-camera', query: 'WiFi' },
+          { label: 'Switch chia mạng Dell Networking X1008', catId: 'mang-camera', query: 'Switch' },
+          { label: 'Camera giám sát WiFi IMOU 5MP 360°', catId: 'mang-camera', query: 'Camera' },
         ],
       },
     ],
@@ -386,339 +435,11 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'grid',
     megaMenu: [
       {
-        title: 'Microsoft Bản Quyền',
-        links: [
-          { label: 'Windows 11 Home / Pro FPP & OEM' },
-          { label: 'Microsoft Office Home & Business 2024', isNew: true },
-          { label: 'Microsoft 365 Family / Business' },
-        ],
-      },
-      {
-        title: 'Phần Mềm Đồ Họa & Bảo Mật',
-        links: [
-          { label: 'AutoCAD / Autodesk Bản Quyền' },
-          { label: 'Adobe Creative Cloud' },
-          { label: 'Kaspersky / Bitdefender' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'linh-kien',
-    name: 'Linh Kiện Máy Tính',
-    iconKey: 'circuit',
-    megaMenu: [
-      {
-        title: 'CPU - Bộ Vi Xử Lý',
-        links: [
-          { label: 'Nvidia RTX Spark' },
-          { label: 'CPU INTEL Core Ultra / Core i' },
-          { label: 'CPU AMD Ryzen 5000 / 7000 / 9000' },
-          { label: 'CPU Giá Shock - Build PC', isNew: true },
-        ],
-      },
-      {
-        title: 'Mainboard - Bo Mạch Chủ',
-        links: [
-          { label: 'Mainboard cho CPU INTEL' },
-          { label: 'Mainboard cho CPU AMD' },
-          { label: 'ASUS / GIGABYTE / MSI / ASRock' },
-        ],
-      },
-      {
-        title: 'VGA - Card Màn Hình',
-        links: [
-          { label: 'VGA NVIDIA RTX 5090 / 5070 / 5060', isNew: true },
-          { label: 'VGA AMD Radeon RX' },
-          { label: 'VGA Chuyên AI', isNew: true },
-          { label: 'VGA Giá Shock - Build PC', isNew: true },
-        ],
-      },
-      {
-        title: 'RAM & SSD',
-        links: [
-          { label: 'RAM DDR5 Kingston Fury / Corsair' },
-          { label: 'RAM Giá Shock - Build PC', isNew: true },
-          { label: 'SSD NVMe PCIe Gen 4.0 / Gen 5.0' },
-          { label: 'SSD Giá Shock - Build PC', isNew: true },
-        ],
-      },
-      {
-        title: 'PSU - Case - Combo',
-        links: [
-          { label: 'Nguồn 80 Plus Bronze / Gold / Platinum' },
-          { label: 'Vỏ Case Bể Cá / ATX / Mid-Tower' },
-          { label: 'Combo Khuyến Mại Hot', isNew: true },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'agent-computer',
-    name: 'AGENT COMPUTER',
-    iconKey: 'sparkles',
-    megaMenu: [
-      {
-        title: 'Hệ Sinh Thái AI Powered by ASUS & HP',
+        title: 'Phần Mềm Bản Quyền Doanh Nghiệp',
         isNew: true,
         links: [
-          { label: 'Copilot+ PC & AI Agent Workstation', isNew: true },
-          { label: 'HP EliteBook Ultra & ProBook AI', isNew: true },
-          { label: 'Giải Pháp CNTT Tân Hồng Hà' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'apple',
-    name: 'Apple',
-    iconKey: 'apple',
-    megaMenu: [
-      {
-        title: 'MacBook Air & Neo',
-        links: [
-          { label: 'MacBook Air 13" / 15" (M5)', isNew: true },
-          { label: 'MacBook Neo 13" A18 Pro', isNew: true },
-        ],
-      },
-      {
-        title: 'MacBook Pro & iMac',
-        links: [
-          { label: 'MacBook Pro 14" / 16" M5', isNew: true },
-          { label: 'iMac 24 inch M4 / M5' },
-          { label: 'Mac Mini / Mac Studio' },
-        ],
-      },
-      {
-        title: 'iPhone - iPad - Phụ Kiện',
-        links: [
-          { label: 'iPhone 17 Series / 17e', isNew: true },
-          { label: 'iPad Air / iPad Pro' },
-          { label: 'Phụ kiện Apple Chính Hãng' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'gaming-gear',
-    name: 'Bàn phím, Chuột - Gaming Gear',
-    iconKey: 'keyboard',
-    megaMenu: [
-      {
-        title: 'Bàn Phím Cơ & Chuột',
-        links: [
-          { label: 'Bàn phím cơ ASUS ROG / TUF' },
-          { label: 'Bàn phím cơ ATK / AULA / AKKO' },
-          { label: 'Chuột Logitech / ASUS / Razer / ATK' },
-          { label: 'Bộ Bàn Phím Chuột Văn Phòng' },
-        ],
-      },
-      {
-        title: 'Tai Nghe - Tay Cầm - Vô Lăng',
-        links: [
-          { label: 'Tai nghe HyperX / Logitech / ASUS' },
-          { label: 'Tay cầm FLYDIGI / Xbox / PS5' },
-          { label: 'Micro Stream & Bàn Di Chuột' },
-        ],
-      },
-      {
-        title: 'Ghế Gaming & Công Thái Học',
-        links: [
-          { label: 'Ghế Công Thái Học SIHOO / WARRIOR' },
-          { label: 'Ghế Gaming ASUS / E-DRA / CORSAIR' },
-          { label: 'Bàn Gaming Nâng Hạ Thông Minh' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'thiet-bi-van-phong',
-    name: 'Thiết bị văn phòng',
-    iconKey: 'printer',
-    megaMenu: [
-      {
-        title: 'Máy Photocopy Chính Hãng',
-        isNew: true,
-        links: [
-          { label: 'Tất cả Máy Photocopy', catId: 'may-photocopy', isNew: true },
-          { label: 'Máy photocopy FujiFilm Apeos', catId: 'may-photocopy', query: 'Fujifilm' },
-          { label: 'Máy photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
-          { label: 'Máy photocopy HP Managed MFP', catId: 'may-photocopy', query: 'HP' },
-          { label: 'Máy photocopy Canon', catId: 'may-photocopy', query: 'Canon' },
-          { label: 'Máy photocopy Ricoh / Sharp', catId: 'may-photocopy', query: 'Ricoh' },
-        ],
-      },
-      {
-        title: 'Máy In Doanh Nghiệp & Văn Phòng',
-        links: [
-          { label: 'Tất cả Máy In', catId: 'may-in', isNew: true },
-          { label: 'Máy in HP LaserJet / MFP', catId: 'may-in', query: 'HP' },
-          { label: 'Máy in Canon Chính Hãng', catId: 'may-in', query: 'Canon' },
-          { label: 'Máy in sổ Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti' },
-        ],
-      },
-      {
-        title: 'Máy Scan, Hủy Tài Liệu & Đếm Tiền',
-        links: [
-          { label: 'Máy scan tài liệu Fujitsu / HP / Canon', catId: 'may-scan' },
-          { label: 'Máy hủy tài liệu HP / EBA / Bonsaii', catId: 'may-huy' },
-          { label: 'Máy đếm tiền chuyên dụng Ngân hàng', catId: 'thiet-bi-van-phong', query: 'đếm tiền' },
-        ],
-      },
-      {
-        title: 'Máy Quét Mã Vạch & Ngoại Vi',
-        links: [
-          { label: 'Tất cả Máy quét mã vạch', catId: 'ma-vach' },
-          { label: 'Máy in mã vạch & thiết bị ngoại vi', catId: 'ma-vach' },
-          { label: 'Máy tính khoa học & văn phòng', catId: 'thiet-bi-van-phong' },
-        ],
-      },
-      {
-        title: 'Vật Tư, Cho Thuê & Bảo Trì Toàn Phần',
-        isNew: true,
-        links: [
-          { label: 'Mực in & Linh kiện Xerox, Panasonic, Katun', catId: 'vat-tu-may-photo' },
-          { label: 'Vật tư - Linh kiện Máy in', catId: 'vat-tu-may-in' },
-          { label: 'Cho thuê máy photocopy màu & đen trắng', catId: 'cho-thue', isNew: true },
-          { label: 'Dịch vụ bảo trì toàn phần & sửa chữa tận nơi', catId: 'dich-vu', isNew: true },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'luu-tru',
-    name: 'Thiết bị lưu trữ, USB, thẻ nhớ',
-    iconKey: 'hard-drive',
-    megaMenu: [
-      {
-        title: 'Ổ Cứng Di Động & NAS',
-        links: [
-          { label: 'Ổ Cứng Di Động WD / Seagate / Samsung' },
-          { label: 'Thiết Bị Lưu Trữ NAS Synology', isNew: true },
-          { label: 'Ổ Cứng Mạng Doanh Nghiệp' },
-        ],
-      },
-      {
-        title: 'USB & Thẻ Nhớ',
-        links: [
-          { label: 'USB Kingston / SanDisk 64GB - 256GB' },
-          { label: 'Thẻ Nhớ MicroSD / SDHC Tốc Độ Cao' },
-          { label: 'Box Ổ Cứng SSD NVMe' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'am-thanh',
-    name: 'Loa, Tai Nghe, Webcam, Tivi',
-    iconKey: 'headphones',
-    megaMenu: [
-      {
-        title: 'Loa & Tai Nghe',
-        links: [
-          { label: 'Loa Vi Tính Edifier / Microlab / JBL' },
-          { label: 'Tai Nghe Bluetooth / Chụp Tai' },
-        ],
-      },
-      {
-        title: 'Webcam & Tivi',
-        links: [
-          { label: 'Webcam Logitech Full HD / 4K' },
-          { label: 'Smart TV Samsung / LG Cho Phòng Họp' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'cooling',
-    name: 'Cooling, Tản nhiệt',
-    iconKey: 'fan',
-    megaMenu: [
-      {
-        title: 'Tản Nhiệt Nước AIO',
-        links: [
-          { label: 'Cooler Master MasterLiquid 240 / 360' },
-          { label: 'ID-COOLING / NZXT / ASUS ROG' },
-        ],
-      },
-      {
-        title: 'Tản Nhiệt Khí & Fan Case',
-        links: [
-          { label: 'Tản Khí MSI / Kenoo / Thermalright' },
-          { label: 'Fan Case ARGB / Quạt Vô Cực' },
-          { label: 'Kem Tản Nhiệt Thermal Grizzly' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'mang-camera',
-    name: 'Thiết Bị Mạng, Camera',
-    iconKey: 'wifi',
-    megaMenu: [
-      {
-        title: 'Router & Card WiFi',
-        links: [
-          { label: 'Bộ Phát WiFi 6 / WiFi 7 ASUS / TP-Link' },
-          { label: 'Card Mạng PCIe / USB WiFi' },
-          { label: 'Switch Chia Mạng Dell / Cisco / TP-Link' },
-        ],
-      },
-      {
-        title: 'Camera An Ninh & Giám Sát',
-        links: [
-          { label: 'Camera Wifi IMOU / Ezviz 360' },
-          { label: 'Đầu Ghi & Camera Hikvision / Dahua' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'gia-dung',
-    name: 'Đồ Gia Dụng',
-    iconKey: 'home',
-    megaMenu: [
-      {
-        title: 'Máy Hút Ẩm - Lọc Không Khí (24 mẫu)',
-        isNew: true,
-        links: [
-          { label: 'Tất cả Máy Hút Ẩm - Lọc Khí', catId: 'hut-am', isNew: true },
-          { label: 'Máy hút ẩm Kosmen', catId: 'hut-am', query: 'Kosmen' },
-          { label: 'Máy hút ẩm Kasami', catId: 'hut-am', query: 'Kasami' },
-          { label: 'Máy hút ẩm FujiE', catId: 'hut-am', query: 'FujiE' },
-          { label: 'Máy lọc không khí Coway', catId: 'hut-am', query: 'Coway' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'doanh-nghiep',
-    name: 'Giải Pháp Doanh Nghiệp',
-    iconKey: 'building',
-    megaMenu: [
-      {
-        title: 'Cung Ứng Thiết Bị Cơ Quan & Dự Án',
-        links: [
-          { label: 'Hệ Thống Máy Tính Văn Phòng Đồng Bộ', catId: 'pc-dong-bo' },
-          { label: 'Hệ Thống Máy Photocopy & In Ấn Doanh Nghiệp', catId: 'may-photocopy' },
-          { label: 'Hạ Tầng Mạng LAN / Server / Camera', catId: 'mang-camera' },
-          { label: 'Hợp Đồng Đầy Đủ CO, CQ & VAT', catId: 'doanh-nghiep' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'dich-vu',
-    name: 'Dịch vụ sửa chữa, bảo trì',
-    iconKey: 'wrench',
-    megaMenu: [
-      {
-        title: 'Dịch Vụ Kỹ Thuật Tận Tâm THH',
-        links: [
-          { label: 'Cho Thuê Máy Photocopy Màu & Đen Trắng', catId: 'cho-thue', isNew: true },
-          { label: 'Dịch Vụ Bảo Trì Toàn Phần & Khẩn Cấp', catId: 'dich-vu', isNew: true },
-          { label: 'Vật Tư - Linh Kiện Xerox, Panasonic, Katun', catId: 'vat-tu-may-photo' },
-          { label: 'Bảo Hành Ủy Quyền (Hà Nội · Đà Nẵng · TP.HCM)', catId: 'dich-vu' },
+          { label: 'Microsoft Office Home & Business 2024 FPP', catId: 'phan-mem', query: 'Office', isNew: true },
+          { label: 'Tất cả Phần Mềm Bản Quyền', catId: 'phan-mem' },
         ],
       },
     ],
@@ -727,10 +448,40 @@ export const CATEGORIES: CategoryItem[] = [
 
 export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
   {
+    id: 'may-photocopy',
+    title: 'MÁY PHOTOCOPY CHÍNH HÃNG',
+    categoryId: 'may-photocopy',
+    subLinks: ['HP', 'Fujifilm', 'Fuji Xerox'],
+  },
+  {
+    id: 'may-in',
+    title: 'MÁY IN VĂN PHÒNG',
+    categoryId: 'may-in',
+    subLinks: ['HP', 'Canon', 'Brother', 'Olivetti'],
+  },
+  {
+    id: 'thiet-bi-van-phong-chuyen-dung',
+    title: 'MÁY HỦY · MÁY SCAN · ĐẾM TIỀN · VẬT TƯ & DỊCH VỤ',
+    categoryId: 'thiet-bi-van-phong-khac',
+    subLinks: ['Máy Hủy', 'Máy Scan', 'Máy Đếm Tiền & UPS', 'Vật Tư', 'Cho Thuê', 'Bảo Trì'],
+  },
+  {
     id: 'laptop',
-    title: 'LAPTOP',
+    title: 'LAPTOP DOANH NGHIỆP & VĂN PHÒNG',
     categoryId: 'laptop-van-phong',
-    subLinks: ['Asus', 'Lenovo', 'HP', 'MSI', 'DELL', 'ACER', 'Laptop Gaming', 'Laptop Văn Phòng'],
+    subLinks: ['HP', 'Dell', 'ASUS', 'Lenovo', 'MSI', 'Acer', 'Laptop Gaming'],
+  },
+  {
+    id: 'pc-dong-bo',
+    title: 'PC ĐỒNG BỘ - MÁY CHỦ - MÁY TRẠM',
+    categoryId: 'pc-dong-bo',
+    subLinks: ['HP', 'Dell', 'ASUS'],
+  },
+  {
+    id: 'pc-van-phong',
+    title: 'PC VĂN PHÒNG - LÀM VIỆC',
+    categoryId: 'pc-van-phong',
+    subLinks: ['Intel', 'Ryzen', 'Asus'],
   },
   {
     id: 'pc-ai',
@@ -740,37 +491,25 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
   },
   {
     id: 'pc-gaming',
-    title: 'PC GAMING',
+    title: 'PC GAMING - ĐỒ HỌA',
     categoryId: 'pc-gaming',
-    subLinks: [],
-  },
-  {
-    id: 'pc-van-phong',
-    title: 'PC VĂN PHÒNG - LÀM VIỆC',
-    categoryId: 'pc-van-phong',
-    subLinks: ['Máy tính đồng bộ', 'Máy tính văn phòng', 'Asus NUC'],
-  },
-  {
-    id: 'pc-dong-bo',
-    title: 'PC ĐỒNG BỘ - MÁY CHỦ - MÁY TRẠM',
-    categoryId: 'pc-dong-bo',
     subLinks: [],
   },
   {
     id: 'man-hinh',
     title: 'MÀN HÌNH MÁY TÍNH',
     categoryId: 'man-hinh',
-    subLinks: [],
+    subLinks: ['SAMSUNG', 'Dell', 'AOC', 'Lenovo', 'MSI'],
   },
   {
     id: 'linh-kien',
     title: 'LINH KIỆN MÁY TÍNH',
     categoryId: 'linh-kien',
-    subLinks: ['CPU', 'Mainboard', 'VGA', 'RAM', 'SSD', 'Vỏ Case', 'Nguồn'],
+    subLinks: ['CPU', 'VGA', 'RAM', 'SSD'],
   },
   {
     id: 'apple',
-    title: 'APPLE',
+    title: 'APPLE CHÍNH HÃNG',
     categoryId: 'apple',
     subLinks: [],
   },
@@ -781,24 +520,10 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
     subLinks: [],
   },
   {
-    id: 'thiet-bi-van-phong',
-    title: 'THIẾT BỊ VĂN PHÒNG',
-    categoryId: 'thiet-bi-van-phong',
-    subLinks: [
-      'Máy Photocopy',
-      'Máy In',
-      'Máy Scan',
-      'Máy Hủy',
-      'Mã Vạch',
-      'Vật Tư In & Photo',
-      'Cho Thuê',
-    ],
-  },
-  {
     id: 'luu-tru',
-    title: 'THIẾT BỊ LƯU TRỮ, USB, THẺ NHỚ',
+    title: 'THIẾT BỊ LƯU TRỮ, NAS, USB',
     categoryId: 'luu-tru',
-    subLinks: [],
+    subLinks: ['Synology', 'WD', 'Kingston'],
   },
   {
     id: 'cooling',
@@ -808,38 +533,36 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
   },
   {
     id: 'mang-camera',
-    title: 'THIẾT BỊ MẠNG, CAMERA',
+    title: 'THIẾT BỊ MẠNG, WIFI & CAMERA',
     categoryId: 'mang-camera',
-    subLinks: [],
-  },
-  {
-    id: 'gia-dung',
-    title: 'ĐỒ GIA DỤNG - MÁY HÚT ẨM & LỌC KHÍ',
-    categoryId: 'hut-am',
-    subLinks: ['Kosmen', 'Kasami', 'FujiE', 'Coway'],
+    subLinks: ['ASUS', 'Dell', 'TP-Link', 'IMOU'],
   },
 ];
 
 export const POPULAR_SEARCH_TAGS = [
-  'Dell Latitude 7450',
-  'HP ProBook 440 G11',
-  'HP EliteBook Ultra',
-  'Máy photocopy FujiFilm',
+  'Máy Photocopy HP',
+  'HP Laser 108w',
+  'Máy hủy HP W23120CC',
+  'FujiFilm Apeos 5570',
   'Fuji Xerox S2520',
+  'Dell Latitude 7450',
+  'HP EliteBook 640 G11',
+  'HP ProBook 440 G11',
   'HP LaserJet Pro 4003dn',
-  'HP MFP M236dw',
-  'Máy in Canon LBP 2900',
+  'Canon LBP 2900',
   'Olivetti PR2 Plus',
+  'Máy scan Epson DS-530II',
+  'Máy đếm tiền ngân hàng',
   'Cho thuê máy photocopy',
-  'Máy hủy tài liệu HP',
-  'Bảo trì toàn phần THH',
+  'Bảo trì toàn phần',
+  'NAS Synology',
+  'Microsoft Office 2024',
 ];
 
-export const BESTSELLER_TABS = [
-  { id: 'may-in-canon', label: 'MÁY IN & PHOTOCOPY' },
-  { id: 'laptop-gaming', label: 'LAPTOP & AI PC' },
-  { id: 'pc-gaming', label: 'PC & WORKSTATION' },
-  { id: 'macbook-apple', label: 'MACBOOK APPLE' },
-  { id: 'man-hinh-may-tinh', label: 'MÀN HÌNH MÁY TÍNH' },
-  { id: 'man-hinh-gaming', label: 'MÀN HÌNH GAMING' },
+export const BESTSELLER_TABS: { id: string; label: string }[] = [
+  { id: 'may-in-canon', label: 'Máy Photocopy & Máy In' },
+  { id: 'laptop-gaming', label: 'Laptop Doanh Nghiệp & Gaming' },
+  { id: 'pc-gaming', label: 'PC Gaming & Văn Phòng' },
+  { id: 'man-hinh', label: 'Màn Hình & Linh Kiện' },
+  { id: 'gaming-gear', label: 'Bàn Phím, Chuột & Phụ Kiện' },
 ];

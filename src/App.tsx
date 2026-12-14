@@ -6,12 +6,13 @@ import { FlashSaleSection } from './components/FlashSaleSection';
 import { CategoryBlocks } from './components/CategoryBlocks';
 import { CatalogView } from './components/CatalogView';
 import { ProductDetailView } from './components/ProductDetailView';
+import { AboutCompanyView } from './components/AboutCompanyView';
 import { FooterSection } from './components/FooterSection';
 import { FloatingWidgets } from './components/FloatingWidgets';
 import { Modals } from './components/Modals';
 
 export function App() {
-  const [viewMode, setViewMode] = useState<'home' | 'catalog' | 'product'>('home');
+  const [viewMode, setViewMode] = useState<'home' | 'catalog' | 'product' | 'about'>('home');
   const [returnView, setReturnView] = useState<'home' | 'catalog'>('home');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
@@ -32,6 +33,14 @@ export function App() {
 
   const handleGoHome = () => {
     setViewMode('home');
+    setSelectedProduct(null);
+    setActiveCategoryId(null);
+    setSubQuery('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenAbout = () => {
+    setViewMode('about');
     setSelectedProduct(null);
     setActiveCategoryId(null);
     setSubQuery('');
@@ -129,6 +138,7 @@ export function App() {
         onSearchCategoryChange={setSelectedSearchCategory}
         onSearchSubmit={handleSearchSubmit}
         onGoHome={handleGoHome}
+        onOpenAbout={handleOpenAbout}
         onSelectCategory={handleSelectCategory}
         onSelectProduct={handleOpenProduct}
         onOpenModal={setModal}
@@ -137,7 +147,13 @@ export function App() {
 
       <main className="main-stage">
         <div className="container-1240">
-          {viewMode === 'product' && selectedProduct ? (
+          {viewMode === 'about' ? (
+            <AboutCompanyView
+              onGoHome={handleGoHome}
+              onSelectCategory={handleSelectCategory}
+              onOpenModal={setModal}
+            />
+          ) : viewMode === 'product' && selectedProduct ? (
             <ProductDetailView
               product={selectedProduct}
               compareIds={compareIds}
@@ -194,6 +210,7 @@ export function App() {
 
       <FooterSection
         onSearchTag={(tag) => handleSearchSubmit(tag, 'all')}
+        onOpenAbout={handleOpenAbout}
         onOpenModal={setModal}
         onNotify={notify}
       />

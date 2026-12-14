@@ -16,7 +16,6 @@ import {
   Building2,
   FileText,
   Newspaper,
-  Cpu,
   X,
 } from 'lucide-react';
 import { COMPANY } from '../data/company';
@@ -34,6 +33,7 @@ interface HeaderProps {
   onSearchCategoryChange: (catId: string) => void;
   onSearchSubmit: (q?: string, catId?: string) => void;
   onGoHome: () => void;
+  onOpenAbout: () => void;
   onSelectCategory: (catId: string, subQuery?: string) => void;
   onSelectProduct: (p: Product) => void;
   onOpenModal: (modal: ActiveModal) => void;
@@ -48,6 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchCategoryChange,
   onSearchSubmit,
   onGoHome,
+  onOpenAbout,
   onSelectCategory,
   onSelectProduct,
   onOpenModal,
@@ -314,12 +315,12 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 className="quick-nav-item"
-                onClick={() => onSelectCategory('thiet-bi-van-phong')}
+                onClick={onOpenAbout}
               >
                 <span className="quick-nav-ico">
-                  <Cpu size={13} />
+                  <Building2 size={13} />
                 </span>
-                Tân Hồng Hà Group
+                Giới thiệu Công ty Tân Hồng Hà
               </button>
               <button
                 type="button"

@@ -19,12 +19,14 @@ import { PaymentBadges } from './PaymentBadges';
 
 interface FooterSectionProps {
   onSearchTag: (tag: string) => void;
+  onOpenAbout: () => void;
   onOpenModal: (modal: ActiveModal) => void;
   onNotify: (msg: string) => void;
 }
 
 export const FooterSection: React.FC<FooterSectionProps> = ({
   onSearchTag,
+  onOpenAbout,
   onOpenModal,
   onNotify,
 }) => {
@@ -335,7 +337,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 <button
                   type="button"
                   className="footer-link-btn"
-                  onClick={() => openPolicy('Giới thiệu về Tân Hồng Hà')}
+                  onClick={onOpenAbout}
                 >
                   Giới thiệu về Tân Hồng Hà
                 </button>

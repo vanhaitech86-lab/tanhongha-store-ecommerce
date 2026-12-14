@@ -1170,12 +1170,12 @@ const BASE_PRODUCTS: Product[] = [
     reviews: 2,
   },
 
-  // ===================== THIẾT BỊ VĂN PHÒNG =====================
+  // ===================== MÁY IN, SCAN, PHẦN MỀM & UPS =====================
   {
     id: 'vp-1',
     name: 'Máy in phun màu Canon PIXMA iX6770 (In A3 | A4 | USB)',
     sku: 'MICA0144',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'may-in',
     subCategory: 'Canon',
     brand: 'Canon',
     price: 6100000,
@@ -1192,7 +1192,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-2',
     name: 'Máy in Laser đen trắng HP M211d 9YF82A (In đảo mặt, A4, USB)',
     sku: 'MIHP0317',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'may-in',
     subCategory: 'HP',
     brand: 'HP',
     price: 3269000,
@@ -1210,7 +1210,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-3',
     name: 'Máy scan Epson DS-530II (Scan đảo mặt tự động | A4 | A5 | USB 3.0)',
     sku: 'MIEP0084',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'may-scan',
     subCategory: 'Epson',
     brand: 'Epson',
     price: 7890000,
@@ -1226,7 +1226,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-4',
     name: 'Máy in Laser đen trắng đa năng Brother MFC-L2701D (In đảo mặt, Scan ADF 1 mặt, Copy, A4)',
     sku: 'MIBR0001',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'may-in',
     subCategory: 'Brother',
     brand: 'Brother',
     price: 5789000,
@@ -1243,7 +1243,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-5',
     name: 'Phần mềm Microsoft Office Home & Business 2024 English APAC EM Medialess (EP2-06630) FPP/Box',
     sku: 'PMOF0048',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'phan-mem',
     subCategory: 'Phần mềm',
     brand: 'Microsoft',
     price: 6190000,
@@ -1259,7 +1259,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-6',
     name: 'Bộ Lưu Điện UPS Santak C1K-LCD Online (1 kVA / 0,9 kW)',
     sku: 'UPST0028',
-    categoryId: 'thiet-bi-van-phong',
+    categoryId: 'may-dem-tien',
     subCategory: 'UPS',
     brand: 'Santak',
     price: 8869000,
@@ -1270,22 +1270,6 @@ const BASE_PRODUCTS: Product[] = [
     stock: 'Còn hàng',
     rating: 5,
     reviews: 2,
-  },
-  {
-    id: 'vp-7',
-    name: 'Máy photocopy FujiFilm Apeos 5570 Đa năng A3 (55 bản/phút | DADF 130 tờ | SSD 128GB | NFC)',
-    sku: 'THHFF5570',
-    categoryId: 'thiet-bi-van-phong',
-    subCategory: 'Máy Photocopy',
-    brand: 'Fujifilm',
-    price: 0,
-    img: './images/tanhongha/fujifilm-apeos-5570.jpg',
-    fallbackKind: 'printer',
-    stock: 'Còn hàng',
-    rating: 5,
-    reviews: 16,
-    isNew: true,
-    bestsellerTabs: ['may-in-canon'],
   },
 
   // ===================== LƯU TRỮ, USB, THẺ NHỚ =====================
@@ -1577,17 +1561,26 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
     if (categoryId === 'laptop-van-phong') {
       return p.categoryId === 'laptop-van-phong' || p.categoryId === 'laptop-gaming';
     }
+    if (categoryId === 'thiet-bi-van-phong-khac') {
+      return (
+        p.categoryId === 'may-huy' ||
+        p.categoryId === 'may-scan' ||
+        p.categoryId === 'may-dem-tien' ||
+        p.categoryId === 'vat-tu-may-photo' ||
+        p.categoryId === 'cho-thue' ||
+        p.categoryId === 'dich-vu'
+      );
+    }
     if (categoryId === 'thiet-bi-van-phong') {
       return (
-        p.categoryId === 'thiet-bi-van-phong' ||
         p.categoryId === 'may-photocopy' ||
         p.categoryId === 'may-in' ||
-        p.categoryId === 'may-scan' ||
         p.categoryId === 'may-huy' ||
-        p.categoryId === 'ma-vach' ||
-        p.categoryId === 'vat-tu-may-in' ||
+        p.categoryId === 'may-scan' ||
+        p.categoryId === 'may-dem-tien' ||
         p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue'
+        p.categoryId === 'cho-thue' ||
+        p.categoryId === 'dich-vu'
       );
     }
     return p.categoryId === categoryId;
@@ -1600,11 +1593,11 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
       if (q === 'máy in') return p.categoryId === 'may-in';
       if (q === 'máy scan') return p.categoryId === 'may-scan';
       if (q === 'máy hủy') return p.categoryId === 'may-huy';
-      if (q === 'mã vạch') return p.categoryId === 'ma-vach';
-      if (q === 'vật tư in & photo') {
-        return p.categoryId === 'vat-tu-may-in' || p.categoryId === 'vat-tu-may-photo';
-      }
+      if (q === 'máy đếm tiền & ups') return p.categoryId === 'may-dem-tien';
+      if (q === 'vật tư') return p.categoryId === 'vat-tu-may-photo';
       if (q === 'cho thuê') return p.categoryId === 'cho-thue';
+      if (q === 'bảo trì') return p.categoryId === 'dich-vu';
+      if (q === 'laptop gaming') return p.categoryId === 'laptop-gaming';
       return (
         p.brand.toLowerCase().includes(q) ||
         (p.subCategory && p.subCategory.toLowerCase().includes(q)) ||
@@ -1618,18 +1611,28 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
 }
 
 export function getProductsBySidebarCategory(categoryId: string): Product[] {
+  if (categoryId === 'thiet-bi-van-phong-khac') {
+    return PRODUCTS.filter(
+      (p) =>
+        p.categoryId === 'may-huy' ||
+        p.categoryId === 'may-scan' ||
+        p.categoryId === 'may-dem-tien' ||
+        p.categoryId === 'vat-tu-may-photo' ||
+        p.categoryId === 'cho-thue' ||
+        p.categoryId === 'dich-vu',
+    );
+  }
   if (categoryId === 'thiet-bi-van-phong') {
     return PRODUCTS.filter(
       (p) =>
-        p.categoryId === 'thiet-bi-van-phong' ||
         p.categoryId === 'may-photocopy' ||
         p.categoryId === 'may-in' ||
-        p.categoryId === 'may-scan' ||
         p.categoryId === 'may-huy' ||
-        p.categoryId === 'ma-vach' ||
-        p.categoryId === 'vat-tu-may-in' ||
+        p.categoryId === 'may-scan' ||
+        p.categoryId === 'may-dem-tien' ||
         p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue',
+        p.categoryId === 'cho-thue' ||
+        p.categoryId === 'dich-vu',
     );
   }
 
@@ -1639,25 +1642,8 @@ export function getProductsBySidebarCategory(categoryId: string): Product[] {
   switch (categoryId) {
     case 'pc-do-hoa':
       return PRODUCTS.filter((p) => p.categoryId === 'pc-ai' || p.categoryId === 'pc-gaming');
-    case 'phan-mem':
-      return PRODUCTS.filter((p) => p.sku === 'PMOF0048' || p.categoryId === 'thiet-bi-van-phong');
-    case 'agent-computer':
-      return PRODUCTS.filter((p) => p.categoryId === 'pc-ai' || p.brand === 'ASUS');
     case 'am-thanh':
       return PRODUCTS.filter((p) => p.categoryId === 'gaming-gear');
-    case 'gia-dung':
-      return PRODUCTS.filter((p) => p.categoryId === 'hut-am');
-    case 'doanh-nghiep':
-      return PRODUCTS.filter(
-        (p) =>
-          p.categoryId === 'may-photocopy' ||
-          p.categoryId === 'pc-dong-bo' ||
-          p.categoryId === 'thiet-bi-van-phong',
-      );
-    case 'dich-vu':
-      return PRODUCTS.filter(
-        (p) => p.categoryId === 'cho-thue' || p.categoryId === 'vat-tu-may-photo' || p.categoryId === 'vat-tu-may-in',
-      );
     case 'phu-kien':
       return PRODUCTS.filter((p) => p.categoryId === 'gaming-gear' || p.categoryId === 'luu-tru');
     default:

@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  Gift,
-  ShieldCheck,
+  Printer,
+  Laptop,
   Truck,
   Sparkles,
   CheckCircle2,
+  ShieldCheck,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { COMPANY } from '../data/company';
@@ -16,66 +17,90 @@ interface HeroSectionProps {
   onSelectCategory: (catId: string, subQuery?: string) => void;
 }
 
-const HERO_SLIDES = [
+interface HeroSlideItem {
+  id: string;
+  badge: string;
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  priceTag: string;
+  priceNote: string;
+  bg: string;
+  mainImg: string;
+  mainImgAlt: string;
+  secondaryImg?: string;
+  secondaryLabel?: string;
+  specs: string[];
+  ctaLabel: string;
+  actionCat: string;
+  actionQuery?: string;
+}
+
+const HERO_SLIDES: HeroSlideItem[] = [
   {
-    id: 'thh-group',
-    badge: 'TẬP ĐOÀN ĐẦU TƯ TÂN HỒNG HÀ (THH) · HƠN 30 NĂM UY TÍN TỪ 1996',
-    titleLine1: 'TÂN HỒNG HÀ GROUP',
-    titleLine2: 'CHUNG TAY DỰNG XÂY ĐẲNG CẤP',
-    bg: 'radial-gradient(circle at 80% 30%, rgba(255, 239, 0, 0.2), transparent 50%), linear-gradient(125deg, #0C2F6C 0%, #820000 48%, #B60000 100%)',
-    perks: [
-      { label: 'MÁY VĂN PHÒNG HÀNG ĐẦU VN', sub: 'Fujifilm · Fuji Xerox · HP · Canon · Olivetti', value: 'TỪ 1996' },
-      { label: 'HỆ THỐNG PHÂN PHỐI 3 MIỀN', sub: 'Hà Nội · Đà Nẵng · TP. Hồ Chí Minh', value: '64 TỈNH' },
-      { label: '50+ KỸ SƯ CHỨNG NHẬN HÃNG', sub: 'Bảo hành ủy quyền & bảo trì tận nơi', value: 'TẬN TÂM' },
-      { label: 'TOP 500 FAST500 · SAO SÁNG', sub: '2.000+ đại lý & 10.000+ KH dịch vụ', value: '0913 383 837' },
+    id: 'hp-photocopy',
+    badge: 'PHÂN PHỐI CHÍNH HÃNG HP · TÂN HỒNG HÀ GROUP TỪ 1996',
+    titleLine1: 'MÁY PHOTOCOPY HP',
+    titleLine2: 'MANAGED MFP E731dn · E826dn',
+    subtitle: 'Giải pháp in ấn & số hóa khổ A3 bảo mật hàng đầu cho văn phòng, cơ quan, doanh nghiệp',
+    priceTag: 'GIÁ DỰ ÁN & ĐẠI LÝ',
+    priceNote: 'Giảm ngay 5% mực in · Đầy đủ CO/CQ & VAT',
+    bg: 'radial-gradient(circle at 82% 38%, rgba(56, 189, 248, 0.25), transparent 52%), linear-gradient(125deg, #0C2F6C 0%, #820000 52%, #B60000 100%)',
+    mainImg: './images/tanhongha/hp-mfp-e826dn.png',
+    mainImgAlt: 'Máy Photocopy HP LaserJet Managed MFP E826dn chính hãng Tân Hồng Hà',
+    secondaryImg: './images/tanhongha/hp-mfp-e731dn.jpg',
+    secondaryLabel: 'HP E731dn Series',
+    specs: [
+      'Đa chức năng A3: Copy · In mạng · Scan màu',
+      'Tốc độ 30–40 bản/phút · Scan 2 mặt 240 ipm',
+      'Bảo mật doanh nghiệp HP FutureSmart',
+      'Lắp đặt & bảo hành ủy quyền 64 tỉnh thành',
     ],
-    ctaLabel: 'Khám phá Thiết bị Văn phòng',
-    actionCat: 'thiet-bi-van-phong',
-  },
-  {
-    id: 'office-print',
-    badge: 'NHÀ PHÂN PHỐI CHÍNH THỨC FUJIFILM · FUJI XEROX · HP · OLIVETTI',
-    titleLine1: 'MÁY PHOTOCOPY & IN',
-    titleLine2: 'GIẢI PHÁP DOANH NGHIỆP',
-    bg: 'radial-gradient(circle at 78% 35%, rgba(255, 239, 0, 0.2), transparent 52%), linear-gradient(125deg, #820000 0%, #B60000 52%, #0C2F6C 100%)',
-    perks: [
-      { label: 'HP MANAGED E731DN / E826DN', sub: 'In/Copy/Scan A3 bảo mật doanh nghiệp', value: 'CHÍNH HÃNG' },
-      { label: 'FUJIFILM APEOS & S2520 CPS', sub: 'Tốc độ 25–55 bản/phút, DADF + Duplex', value: 'SẴN HÀNG' },
-      { label: 'MÁY IN LASER & OLIVETTI PR2+', sub: 'HP 4003dn · M236dw · Canon LBP 2900', value: 'GIÁ ĐẠI LÝ' },
-      { label: 'ĐẦY ĐỦ CHỨNG TỪ CO/CQ & VAT', sub: 'Chiết khấu cao cho cơ quan & dự án', value: '0913 383 837' },
-    ],
-    ctaLabel: 'Xem Máy Photocopy & Máy In',
+    ctaLabel: 'Xem Máy Photocopy HP',
     actionCat: 'may-photocopy',
+    actionQuery: 'HP',
   },
   {
-    id: 'laptop-ai',
-    badge: 'GIẢI PHÁP CÔNG NGHỆ THÔNG TIN · AI PC DOANH NGHIỆP 2026',
-    titleLine1: 'DELL LATITUDE & HP',
-    titleLine2: 'ELITEBOOK · PROBOOK AI',
-    bg: 'radial-gradient(circle at 75% 40%, rgba(56, 189, 248, 0.22), transparent 55%), linear-gradient(125deg, #0C2F6C 0%, #1E293B 50%, #B60000 100%)',
-    perks: [
-      { label: 'DELL LATITUDE 7450 ULTRA 7', sub: 'RAM 32GB · SSD 512GB · BH 3 năm', value: 'DOANH NHÂN' },
-      { label: 'HP ELITEBOOK ULTRA & 640 G11', sub: 'Copilot+ AI 45 TOPS · MIL-STD-810H', value: 'MỚI 2026' },
-      { label: 'HP PROBOOK 440 G11 & 240 G10', sub: 'Trang bị đồng bộ cho nhân sự, kế toán', value: 'CO/CQ + VAT' },
-      { label: 'TƯ VẤN DỰ ÁN CNTT TOÀN QUỐC', sub: 'Cài đặt, đồng bộ hệ thống theo yêu cầu', value: '0913 383 837' },
+    id: 'hp-laser-108w',
+    badge: 'MÁY IN LASER KHÔNG DÂY BÁN CHẠY · BẢO HÀNH CHÍNH HÃNG HP',
+    titleLine1: 'MÁY IN HP LASER 108W',
+    titleLine2: 'WIFI + USB · NHỎ GỌN SIÊU NÉT',
+    subtitle: 'Thiết kế tinh gọn cho mọi bàn làm việc, in không dây trực tiếp từ Laptop & Điện thoại',
+    priceTag: '3.050.000 đ',
+    priceNote: 'Tiết kiệm 10% · Bảo hành chính hãng 12 tháng',
+    bg: 'radial-gradient(circle at 80% 35%, rgba(255, 239, 0, 0.22), transparent 52%), linear-gradient(125deg, #820000 0%, #B60000 50%, #0C2F6C 100%)',
+    mainImg: './images/tanhongha/hp-108w.jpg',
+    mainImgAlt: 'Máy in Laser HP Laser 108w WiFi chính hãng tại Tân Hồng Hà',
+    specs: [
+      'Tốc độ in 20 trang/phút · Khổ A4/A5',
+      'Độ phân giải sắc nét 1200 × 1200 dpi',
+      'Kết nối WiFi không dây + USB tiện lợi',
+      'Tương thích Windows & macOS · Đầy đủ VAT',
     ],
-    ctaLabel: 'Xem ngay Laptop Doanh Nghiệp',
-    actionCat: 'laptop-van-phong',
+    ctaLabel: 'Xem Máy In HP 108w',
+    actionCat: 'may-in',
+    actionQuery: '108w',
   },
   {
-    id: 'service-rental',
-    badge: 'TRIẾT LÝ PHỤC VỤ: DỊCH VỤ TẬN TÂM · KHÁCH HÀNG LÀ CUỘC SỐNG',
-    titleLine1: 'CHO THUÊ & BẢO TRÌ',
-    titleLine2: 'MÁY VĂN PHÒNG TOÀN PHẦN',
-    bg: 'radial-gradient(circle at 75% 40%, rgba(182, 0, 0, 0.45), transparent 60%), linear-gradient(125deg, #090D16 0%, #0C2F6C 52%, #820000 100%)',
-    perks: [
-      { label: 'CHO THUÊ MÁY PHOTOCOPY MÀU', sub: 'Phục vụ Đại sứ quán, FDI, doanh nghiệp', value: 'TRỌN GÓI' },
-      { label: 'BẢO TRÌ TOÀN PHẦN & KHẨN CẤP', sub: 'Có sẵn thiết bị thay thế khi xử lý', value: 'SIÊU TỐC' },
-      { label: 'VẬT TƯ MỰC & LINH KIỆN HÃNG', sub: 'FujiFilm · Xerox · Panasonic · Katun', value: 'GIẢM 5%' },
-      { label: 'TRUNG THỰC - TAY NGHỀ GIỎI', sub: 'Đội ngũ 50+ kỹ sư chứng nhận chính hãng', value: 'SỐ 1 VN' },
+    id: 'hp-shredder-w23120cc',
+    badge: 'BẢO MẬT TÀI LIỆU DOANH NGHIỆP · CHUẨN AN NINH DIN P-4',
+    titleLine1: 'MÁY HỦY TÀI LIỆU HP',
+    titleLine2: 'W23120CC TỰ ĐỘNG 110 TỜ',
+    subtitle: 'Hủy siêu vụn 4×12mm bảo vệ tuyệt đối hồ sơ mật, hợp đồng, thẻ nhựa & đĩa CD/DVD',
+    priceTag: '10.000.000 đ',
+    priceNote: 'Giảm 11% · Giao hàng & lắp đặt toàn quốc',
+    bg: 'radial-gradient(circle at 76% 36%, rgba(253, 224, 71, 0.2), transparent 52%), linear-gradient(125deg, #0F172A 0%, #0C2F6C 48%, #9E0000 100%)',
+    mainImg: './images/tanhongha/hp-w23120cc-shredder.jpg',
+    mainImgAlt: 'Máy hủy tài liệu HP W23120CC tự động 110 tờ chính hãng',
+    specs: [
+      'Nạp hủy tự động 110 tờ A4 / thủ công 10 tờ',
+      'Cắt vụn siêu nhỏ 4×12mm chuẩn bảo mật P-4',
+      'Hủy được giấy, ghim bấm, thẻ tín dụng, CD/DVD',
+      'Cảm biến chống kẹt giấy & bảo vệ quá nhiệt',
     ],
-    ctaLabel: 'Xem Dịch Vụ Cho Thuê & Bảo Trì',
-    actionCat: 'cho-thue',
+    ctaLabel: 'Xem Máy Hủy Tài Liệu HP',
+    actionCat: 'may-huy',
+    actionQuery: 'HP',
   },
 ];
 
@@ -101,7 +126,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="hero-grid"
         onMouseLeave={() => setHoveredCatId(null)}
       >
-        {/* Left 22-item Category Sidebar */}
+        {/* Left Category Sidebar */}
         <aside className="category-sidebar" aria-label="Danh mục sản phẩm">
           {CATEGORIES.map((cat) => (
             <button
@@ -160,102 +185,81 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Right Hero Banners Container */}
         <div className="hero-banners-area">
           <div className="hero-top-row">
-            {/* Center Main Carousel + Dots */}
+            {/* Center Main Visual HP Product Carousel + Dots */}
             <div>
               <div className="hero-slider-box">
-                <div className="hero-slide" style={{ background: slide.bg }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        background: 'rgba(255, 255, 255, 0.14)',
-                        border: '1px solid rgba(253, 224, 71, 0.45)',
-                        padding: '4px 12px',
-                        borderRadius: 999,
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: '#FDE047',
-                      }}
-                    >
+                <div className="hero-slide hero-slide-visual" style={{ background: slide.bg }}>
+                  {/* Top Badge Strip */}
+                  <div className="hero-slide-topbar">
+                    <div className="hero-slide-kicker">
                       <Sparkles size={13} />
-                      {slide.badge}
+                      <span>{slide.badge}</span>
                     </div>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        background: '#fff',
-                        padding: '4px 10px',
-                        borderRadius: 999,
-                        color: '#B60000',
-                        fontWeight: 900,
-                        fontSize: 11,
-                      }}
-                    >
-                      <img src={COMPANY.logo} alt="Tân Hồng Hà" style={{ width: 18, height: 18, objectFit: 'contain' }} />
-                      {COMPANY.groupName}
+                    <div className="hero-slide-brand-pill">
+                      <img
+                        src={COMPANY.logo}
+                        alt="Tân Hồng Hà"
+                        style={{ width: 18, height: 18, objectFit: 'contain' }}
+                      />
+                      <span>{COMPANY.groupName}</span>
                     </div>
                   </div>
 
-                  <div style={{ textAlign: 'center', margin: '6px 0' }}>
-                    <div className="hero-slide-title">
-                      {slide.titleLine1}
-                      <br />
-                      <span style={{ color: '#FDE047' }}>{slide.titleLine2}</span>
-                    </div>
-                  </div>
-
-                  <div className="hero-perks-grid">
-                    {slide.perks.map((pk) => (
-                      <div
-                        key={pk.label}
-                        className="hero-perk-card"
-                      >
-                        <div>
-                          <div style={{ fontSize: 10.5, fontWeight: 800, color: '#820000' }}>
-                            {pk.label}
-                          </div>
-                          <div style={{ fontSize: 11, color: '#475569', marginTop: 1 }}>
-                            {pk.sub}
-                          </div>
-                        </div>
-                        <span
-                          style={{
-                            background: '#B60000',
-                            color: '#fff',
-                            fontWeight: 900,
-                            fontSize: 10.5,
-                            padding: '3px 7px',
-                            borderRadius: 4,
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {pk.value}
-                        </span>
+                  {/* Main 2-Column Showcase Body */}
+                  <div className="hero-visual-grid">
+                    <div className="hero-visual-copy">
+                      <div className="hero-slide-title hero-visual-title">
+                        {slide.titleLine1}
+                        <br />
+                        <span style={{ color: '#FFEF00' }}>{slide.titleLine2}</span>
                       </div>
-                    ))}
-                  </div>
+                      <p className="hero-visual-sub">{slide.subtitle}</p>
 
-                  <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectCategory(slide.actionCat)}
-                      style={{
-                        background: '#FFEF00',
-                        color: '#820000',
-                        border: 'none',
-                        padding: '7px 20px',
-                        borderRadius: 999,
-                        fontWeight: 900,
-                        fontSize: 12.5,
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.28)',
+                      <ul className="hero-visual-specs">
+                        {slide.specs.map((sp) => (
+                          <li key={sp}>
+                            <CheckCircle2 size={13} color="#FFEF00" style={{ flexShrink: 0 }} />
+                            <span>{sp}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="hero-visual-cta-row">
+                        <div className="hero-price-pill">
+                          <strong>{slide.priceTag}</strong>
+                          <span>{slide.priceNote}</span>
+                        </div>
+                        <button
+                          type="button"
+                          className="hero-cta-btn"
+                          onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
+                        >
+                          {slide.ctaLabel} →
+                        </button>
+                      </div>
+                    </div>
+
+                    <div
+                      className="hero-visual-stage"
+                      onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          onSelectCategory(slide.actionCat, slide.actionQuery);
+                        }
                       }}
                     >
-                      {slide.ctaLabel} →
-                    </button>
+                      <div className="hero-main-img-frame">
+                        <img src={slide.mainImg} alt={slide.mainImgAlt} />
+                      </div>
+                      {slide.secondaryImg && (
+                        <div className="hero-secondary-img-chip">
+                          <img src={slide.secondaryImg} alt={slide.secondaryLabel || 'HP'} />
+                          {slide.secondaryLabel && <span>{slide.secondaryLabel}</span>}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -294,7 +298,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </div>
 
-            {/* Right 2 Stacked Promo Cards */}
+            {/* Right 2 Stacked HP Product Promo Cards */}
             <div className="hero-right-stack">
               <button
                 type="button"
@@ -302,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 style={{
                   background: 'linear-gradient(135deg, #820000 0%, #B60000 55%, #0C2F6C 100%)',
                 }}
-                onClick={() => onSelectCategory('laptop-van-phong')}
+                onClick={() => onSelectCategory('may-in', '108w')}
               >
                 <div>
                   <span
@@ -317,37 +321,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       marginBottom: 6,
                     }}
                   >
-                    CHÍNH HÃNG 100%
+                    WIFI + USB · CHÍNH HÃNG
                   </span>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: '#FFEF00', lineHeight: 1.05 }}>
-                    LAPTOP HP &amp; DELL
+                  <div style={{ fontSize: 18, fontWeight: 900, color: '#FFEF00', lineHeight: 1.08 }}>
+                    MÁY IN HP 108W
                   </div>
-                  <div style={{ fontSize: 12, color: '#fff', marginTop: 4 }}>Giá chỉ từ</div>
+                  <div style={{ fontSize: 11.5, color: '#fff', marginTop: 4 }}>20 trang/phút · A4</div>
                   <div
                     style={{
-                      marginTop: 4,
+                      marginTop: 5,
                       background: '#fff',
                       color: '#B60000',
                       fontWeight: 900,
-                      fontSize: 15,
+                      fontSize: 14,
                       padding: '3px 10px',
                       borderRadius: 999,
                       display: 'inline-block',
                     }}
                   >
-                    19.500K
+                    3.050.000 đ
                   </div>
                 </div>
                 <img
-                  src="./images/tanhongha/dell-latitude-7450.jpg"
-                  alt="Laptop doanh nghiệp Tân Hồng Hà"
+                  src="./images/tanhongha/hp-108w.jpg"
+                  alt="Máy in HP Laser 108w"
                   style={{
                     width: 112,
                     height: 112,
-                    objectFit: 'contain',
+                    objectFit: 'cover',
                     borderRadius: 8,
                     background: '#fff',
-                    padding: 4,
+                    border: '2px solid rgba(255,255,255,0.85)',
+                    flexShrink: 0,
                   }}
                 />
               </button>
@@ -358,7 +363,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 style={{
                   background: 'linear-gradient(135deg, #0C2F6C 0%, #820000 60%, #B60000 100%)',
                 }}
-                onClick={() => onSelectCategory('may-photocopy')}
+                onClick={() => onSelectCategory('may-huy', 'HP')}
               >
                 <div>
                   <span
@@ -373,15 +378,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       marginBottom: 6,
                     }}
                   >
-                    FUJIFILM · HP · XEROX
+                    BẢO MẬT P-4 · 110 TỜ
                   </span>
-                  <div style={{ fontSize: 19, fontWeight: 900, color: '#fff', lineHeight: 1.05 }}>
-                    PHOTOCOPY A3
+                  <div style={{ fontSize: 18, fontWeight: 900, color: '#fff', lineHeight: 1.08 }}>
+                    MÁY HỦY HP
                   </div>
-                  <div style={{ fontSize: 12, color: '#FFEF00', marginTop: 4 }}>Mua mới &amp; Cho thuê</div>
+                  <div style={{ fontSize: 11.5, color: '#FFEF00', marginTop: 4 }}>HP W23120CC Tự động</div>
                   <div
                     style={{
-                      marginTop: 4,
+                      marginTop: 5,
                       background: '#FFEF00',
                       color: '#820000',
                       fontWeight: 900,
@@ -391,12 +396,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       display: 'inline-block',
                     }}
                   >
-                    GIÁ ĐẠI LÝ B2B
+                    10.000.000 đ
                   </div>
                 </div>
                 <img
-                  src="./images/tanhongha/fujifilm-apeos-5570.jpg"
-                  alt="Máy Photocopy FujiFilm Apeos"
+                  src="./images/tanhongha/hp-w23120cc-shredder.jpg"
+                  alt="Máy hủy tài liệu HP W23120CC"
                   style={{
                     width: 112,
                     height: 112,
@@ -404,6 +409,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     borderRadius: 8,
                     background: '#fff',
                     padding: 4,
+                    flexShrink: 0,
                   }}
                 />
               </button>
@@ -418,13 +424,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               style={{
                 background: 'linear-gradient(135deg, #820000 0%, #B60000 70%, #0C2F6C 100%)',
               }}
-              onClick={() => onSelectCategory('may-in')}
+              onClick={() => onSelectCategory('may-photocopy')}
             >
               <div>
-                <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15 }}>
-                  MÁY IN &amp; SCAN
+                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15 }}>
+                  MÁY PHOTOCOPY A3
                   <br />
-                  HP · CANON · OLIVETTI
+                  HP · FUJIFILM · XEROX
                 </div>
                 <div
                   style={{
@@ -435,16 +441,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     background: '#fff',
                     color: '#B60000',
                     fontWeight: 900,
-                    fontSize: 13,
+                    fontSize: 12.5,
                     padding: '3px 10px',
                     borderRadius: 6,
                   }}
                 >
                   <ShieldCheck size={14} />
-                  CHỈ TỪ 3.050K
+                  GIÁ ĐẠI LÝ B2B
                 </div>
               </div>
-              <Gift size={42} color="#FFEF00" />
+              <Printer size={40} color="#FFEF00" />
             </button>
 
             <button
@@ -453,14 +459,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               style={{
                 background: 'linear-gradient(135deg, #0C2F6C 0%, #820000 65%, #B60000 100%)',
               }}
-              onClick={() => onSelectCategory('pc-dong-bo')}
+              onClick={() => onSelectCategory('laptop-van-phong')}
             >
               <div>
-                <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15, color: '#FFEF00' }}>
-                  PC ĐỒNG BỘ &amp; SERVER
+                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15, color: '#FFEF00' }}>
+                  LAPTOP DOANH NGHIỆP
                 </div>
                 <div style={{ fontSize: 11.5, color: '#fff', marginTop: 2 }}>
-                  HP · Dell · Tân Hồng Hà Group
+                  Dell Latitude · HP EliteBook · ProBook
                 </div>
                 <div
                   style={{
@@ -468,16 +474,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     background: '#fff',
                     color: '#820000',
                     fontWeight: 900,
-                    fontSize: 14,
+                    fontSize: 13.5,
                     padding: '3px 10px',
                     borderRadius: 6,
                     display: 'inline-block',
                   }}
                 >
-                  CHỈ TỪ 6.830K
+                  CHỈ TỪ 19.500K
                 </div>
               </div>
-              <CheckCircle2 size={40} color="#FFEF00" />
+              <Laptop size={40} color="#FFEF00" />
             </button>
 
             <button
@@ -489,11 +495,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onClick={() => onSelectCategory('cho-thue')}
             >
               <div>
-                <div style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15 }}>
-                  DỊCH VỤ TẬN TÂM
+                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15 }}>
+                  CHO THUÊ &amp; BẢO TRÌ
                 </div>
                 <div style={{ fontSize: 11.5, color: '#FFEF00', marginTop: 2 }}>
-                  Cho thuê · Bảo trì toàn phần · Mực in
+                  50+ kỹ sư chứng nhận · 64 tỉnh thành
                 </div>
                 <div
                   style={{
@@ -501,13 +507,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     background: '#FFEF00',
                     color: '#820000',
                     fontWeight: 900,
-                    fontSize: 14,
+                    fontSize: 13.5,
                     padding: '3px 10px',
                     borderRadius: 6,
                     display: 'inline-block',
                   }}
                 >
-                  64 TỈNH THÀNH
+                  HOTLINE 0913 383 837
                 </div>
               </div>
               <Truck size={40} color="#fff" />

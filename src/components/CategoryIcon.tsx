@@ -22,6 +22,12 @@ import {
   Home,
   Building2,
   Wrench,
+  Copy,
+  Scissors,
+  ScanLine,
+  Banknote,
+  Package,
+  RefreshCw,
 } from 'lucide-react';
 
 interface CategoryIconProps {
@@ -32,6 +38,18 @@ interface CategoryIconProps {
 export const CategoryIcon: React.FC<CategoryIconProps> = ({ iconKey, size = 15 }) => {
   const props = { size, strokeWidth: 1.9 };
   switch (iconKey) {
+    case 'copy':
+      return <Copy {...props} />;
+    case 'scissors':
+      return <Scissors {...props} />;
+    case 'scan':
+      return <ScanLine {...props} />;
+    case 'banknote':
+      return <Banknote {...props} />;
+    case 'package':
+      return <Package {...props} />;
+    case 'refresh':
+      return <RefreshCw {...props} />;
     case 'gamepad':
       return <Gamepad2 {...props} />;
     case 'laptop':

@@ -43,15 +43,15 @@ interface ProductDetailViewProps {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  'may-photocopy': 'Máy photocopy',
-  'may-in': 'Máy in',
-  'may-scan': 'Máy scan tài liệu',
-  'may-huy': 'Máy hủy tài liệu',
-  'ma-vach': 'Máy quét mã vạch',
-  'vat-tu-may-in': 'Vật tư - Linh kiện Máy in',
-  'vat-tu-may-photo': 'Vật tư - Linh kiện Máy photo',
-  'cho-thue': 'Cho thuê máy photocopy',
-  'hut-am': 'Máy hút ẩm - Lọc khí',
+  'may-photocopy': 'Máy Photocopy Chính Hãng',
+  'may-in': 'Máy In Văn Phòng',
+  'may-scan': 'Máy Scan Tài Liệu',
+  'may-huy': 'Máy Hủy Tài Liệu',
+  'may-dem-tien': 'Máy Đếm Tiền - UPS - Ngân Hàng',
+  'vat-tu-may-photo': 'Vật Tư, Mực In & Khay Giấy',
+  'cho-thue': 'Cho Thuê Máy Photocopy',
+  'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
+  'phan-mem': 'Phần Mềm Bản Quyền',
 };
 
 export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
