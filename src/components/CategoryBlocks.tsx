@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 import { BESTSELLER_TABS, CATEGORY_BLOCKS } from '../data/categories';
 import { PRODUCTS, getProductsForBlock } from '../data/products';
@@ -29,7 +30,22 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
   const { categoryVisibleCount, bestsellerCount } = useResponsiveCols();
 
   const bestsellerProducts = React.useMemo(() => {
-    const matched = PRODUCTS.filter((p) => p.bestsellerTabs?.includes(activeBestsellerTab));
+    let matched: Product[] = [];
+    if (activeBestsellerTab === 'may-in-canon') {
+      matched = PRODUCTS.filter(
+        (p) => p.categoryId === 'may-photocopy' || p.categoryId === 'may-in',
+      );
+    } else if (activeBestsellerTab === 'laptop-gaming') {
+      matched = PRODUCTS.filter((p) => p.categoryId === 'laptop-van-phong');
+    } else if (activeBestsellerTab === 'may-huy') {
+      matched = PRODUCTS.filter(
+        (p) => p.categoryId === 'may-huy' || p.categoryId === 'may-scan',
+      );
+    } else if (activeBestsellerTab === 'ups') {
+      matched = PRODUCTS.filter(
+        (p) => p.categoryId === 'bo-luu-dien' || p.categoryId === 'may-cham-cong',
+      );
+    }
     if (matched.length >= bestsellerCount) return matched.slice(0, bestsellerCount);
     const others = PRODUCTS.filter((p) => !matched.includes(p));
     return [...matched, ...others].slice(0, bestsellerCount);
@@ -38,7 +54,14 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
   return (
     <>
       {/* TOP SẢN PHẨM BÁN CHẠY */}
-      <section className="bestsale-box" id="bestsale-block">
+      <motion.section
+        className="bestsale-box"
+        id="bestsale-block"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+      >
         <div className="bestsale-header">
           <div className="bestsale-heading">
             <Flame size={19} fill="#FDE047" color="#FDE047" />
@@ -71,9 +94,9 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
             />
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      {/* ALL 13 CATEGORY SHOWCASE BLOCKS */}
+      {/* ALL CATEGORY SHOWCASE BLOCKS */}
       {CATEGORY_BLOCKS.map((block) => {
         const activeSub = subFilterMap[block.id] || 'Tất cả';
         const items = getProductsForBlock(block.categoryId, activeSub);
@@ -87,7 +110,15 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
               );
 
         return (
-          <section key={block.id} className="cat-block" id={`block-${block.id}`}>
+          <motion.section
+            key={block.id}
+            className="cat-block"
+            id={`block-${block.id}`}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.06 }}
+            transition={{ duration: 0.34, ease: 'easeOut' }}
+          >
             <div className="cat-block-head">
               <div className="cat-block-head-left">
                 <div className="cat-slanted-title">{block.title}</div>
@@ -171,7 +202,7 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
                 </button>
               )}
             </div>
-          </section>
+          </motion.section>
         );
       })}
     </>

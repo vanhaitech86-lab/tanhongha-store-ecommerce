@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Star, PlusCircle, Check, PhoneCall, ShoppingCart, FileText, Eye } from 'lucide-react';
 import { Product } from '../types';
 import { formatVND } from '../data/products';
@@ -26,7 +27,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const { hoverAnchor, onImageEnter, onImageLeave } = useHoverPreview();
 
   return (
-    <article className="p-card">
+    <motion.article
+      className="p-card p-card-modern"
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+    >
       {product.isNew && <span className="p-card-new-badge">NEW</span>}
 
       <div
@@ -151,6 +156,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };

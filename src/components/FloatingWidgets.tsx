@@ -75,11 +75,11 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
             <div style={{ fontSize: 10, fontWeight: 800, color: '#FFEF00' }}>
               TÂN HỒNG HÀ GROUP · CHÍNH HÃNG 100%
             </div>
-            <div style={{ fontSize: 14.5, fontWeight: 900, lineHeight: 1.2, marginTop: 4 }}>
-              BUILD PC TRỌN BỘ GIẢM GIÁ CPU TỚI 50%
+            <div style={{ fontSize: 14, fontWeight: 900, lineHeight: 1.25, marginTop: 4 }}>
+              COMBO THIẾT BỊ VĂN PHÒNG GIẢM TỚI 15%
             </div>
             <div style={{ fontSize: 11, opacity: 0.9, marginTop: 4 }}>
-              Đa dạng cấu hình · Tư vấn lắp ráp tận nơi
+              Photocopy · Máy in · Scan · Hủy · UPS · VAT
             </div>
             <button
               type="button"
@@ -95,7 +95,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
                 fontWeight: 900,
               }}
             >
-              Thử Build PC ngay →
+              Dự toán Combo VP ngay →
             </button>
           </div>
         )}

@@ -31,20 +31,12 @@ interface ModalsProps {
 }
 
 const BUILD_SLOTS = [
-  { key: 'cpu', label: '1. CPU - Bộ vi xử lý', options: PRODUCTS.filter((p) => p.sku.startsWith('CP')) },
-  { key: 'vga', label: '2. VGA - Card màn hình', options: PRODUCTS.filter((p) => p.sku.startsWith('VG')) },
-  {
-    key: 'ram',
-    label: '3. RAM & Ổ cứng SSD',
-    options: PRODUCTS.filter((p) => p.sku.startsWith('RA') || p.sku.startsWith('OC')),
-  },
-  {
-    key: 'cooling',
-    label: '4. Nguồn & Tản nhiệt',
-    options: PRODUCTS.filter((p) => p.sku.startsWith('NG') || p.categoryId === 'cooling'),
-  },
-  { key: 'monitor', label: '5. Màn hình máy tính', options: PRODUCTS.filter((p) => p.categoryId === 'man-hinh') },
-  { key: 'gear', label: '6. Bàn phím, Chuột, Tai nghe', options: PRODUCTS.filter((p) => p.categoryId === 'gaming-gear') },
+  { key: 'photocopy', label: '1. Máy Photocopy Doanh Nghiệp', options: PRODUCTS.filter((p) => p.categoryId === 'may-photocopy') },
+  { key: 'printer', label: '2. Máy In Văn Phòng', options: PRODUCTS.filter((p) => p.categoryId === 'may-in') },
+  { key: 'scanner', label: '3. Máy Quét - Máy Scan', options: PRODUCTS.filter((p) => p.categoryId === 'may-scan') },
+  { key: 'shredder', label: '4. Máy Hủy Tài Liệu', options: PRODUCTS.filter((p) => p.categoryId === 'may-huy') },
+  { key: 'ups', label: '5. Bộ Lưu Điện UPS', options: PRODUCTS.filter((p) => p.categoryId === 'bo-luu-dien') },
+  { key: 'laptop', label: '6. Laptop Doanh Nghiệp (HP · Dell)', options: PRODUCTS.filter((p) => p.categoryId === 'laptop-van-phong') },
 ];
 
 export const Modals: React.FC<ModalsProps> = ({
@@ -69,12 +61,12 @@ export const Modals: React.FC<ModalsProps> = ({
   const [warrantyInput, setWarrantyInput] = useState('');
   const [warrantyResult, setWarrantyResult] = useState<string | null>(null);
   const [buildChoices, setBuildChoices] = useState<Record<string, string>>({
-    cpu: BUILD_SLOTS[0].options[0]?.id || '',
-    vga: BUILD_SLOTS[1].options[0]?.id || '',
-    ram: BUILD_SLOTS[2].options[0]?.id || '',
-    cooling: BUILD_SLOTS[3].options[0]?.id || '',
-    monitor: BUILD_SLOTS[4].options[0]?.id || '',
-    gear: BUILD_SLOTS[5].options[0]?.id || '',
+    photocopy: BUILD_SLOTS[0].options[0]?.id || '',
+    printer: BUILD_SLOTS[1].options[0]?.id || '',
+    scanner: BUILD_SLOTS[2].options[0]?.id || '',
+    shredder: BUILD_SLOTS[3].options[0]?.id || '',
+    ups: BUILD_SLOTS[4].options[0]?.id || '',
+    laptop: BUILD_SLOTS[5].options[0]?.id || '',
   });
 
   if (!modal) return null;
@@ -103,7 +95,7 @@ export const Modals: React.FC<ModalsProps> = ({
             {modal.type === 'product' && 'Chi tiết sản phẩm'}
             {modal.type === 'cart' && `Giỏ hàng của bạn (${cart.length} sản phẩm)`}
             {modal.type === 'compare' && `So sánh sản phẩm (${compareProducts.length})`}
-            {modal.type === 'pc-builder' && 'Xây dựng Cấu hình PC Chuyên Nghiệp - Tân Hồng Hà Group'}
+            {modal.type === 'pc-builder' && 'Dự Toán Combo Thiết Bị Văn Phòng Trọn Gói - Tân Hồng Hà Group'}
             {modal.type === 'auth' &&
               (modal.mode === 'login' ? 'Đăng nhập Tài khoản Tân Hồng Hà' : 'Đăng ký Thành viên Tân Hồng Hà')}
             {modal.type === 'warranty' && 'Tra cứu Bảo hành Ủy quyền Chính hãng Tân Hồng Hà'}
@@ -516,8 +508,8 @@ export const Modals: React.FC<ModalsProps> = ({
               >
                 <Cpu size={18} color="#B60000" />
                 <span>
-                  Chọn linh kiện để dự toán cấu hình PC tại <strong>{COMPANY.titleCaseName}</strong>.
-                  Hỗ trợ lắp ráp &amp; kiểm thử hệ thống miễn phí!
+                  Chọn thiết bị để dự toán gói Combo Văn Phòng trọn bộ tại <strong>{COMPANY.titleCaseName}</strong>.
+                  Hỗ trợ khảo sát, lắp đặt &amp; xuất hóa đơn VAT đầy đủ!
                 </span>
               </div>
 

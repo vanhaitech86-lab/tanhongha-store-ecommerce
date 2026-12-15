@@ -9,8 +9,9 @@ interface ProductImageProps {
 }
 
 const LOCAL_PHOTO_FALLBACK: Partial<Record<FallbackImageKind, string>> = {
-  laptop: './images/products/gaming-laptop.jpg',
-  pc: './images/products/pc-gaming.jpg',
+  laptop: './images/tanhongha/dell-latitude-7450.jpg',
+  pc: './images/tanhongha/thh-office-pc.png',
+  printer: './images/tanhongha/hp-mfp-e826dn.png',
 };
 
 function renderVectorFallback(kind: FallbackImageKind, label: string) {

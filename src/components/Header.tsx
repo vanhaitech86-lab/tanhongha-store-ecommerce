@@ -261,8 +261,8 @@ export const Header: React.FC<HeaderProps> = ({
                   <MonitorCog size={16} />
                 </div>
                 <div className="header-action-text">
-                  <span>Xây dựng</span>
-                  <strong>Cấu hình PC</strong>
+                  <span>Dự toán</span>
+                  <strong>Combo VP</strong>
                 </div>
               </button>
 
@@ -325,22 +325,32 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 className="quick-nav-item"
-                onClick={() => onSelectCategory('pc-ai')}
+                onClick={() => onSelectCategory('may-photocopy')}
               >
                 <span className="quick-nav-ico">
                   <Sparkles size={13} />
                 </span>
-                AI+
+                Máy Photocopy
               </button>
               <button
                 type="button"
                 className="quick-nav-item"
-                onClick={() => onSelectCategory('pc-gaming', 'RTX')}
+                onClick={() => onSelectCategory('may-in')}
               >
                 <span className="quick-nav-ico">
                   <Zap size={13} />
                 </span>
-                GeForce RTX Store
+                Máy In &amp; Scan
+              </button>
+              <button
+                type="button"
+                className="quick-nav-item"
+                onClick={() => onSelectCategory('may-huy')}
+              >
+                <span className="quick-nav-ico">
+                  <ShieldCheck size={13} />
+                </span>
+                Máy Hủy &amp; UPS
               </button>
               <button
                 type="button"
@@ -552,7 +562,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => onOpenModal({ type: 'pc-builder' })}
             >
               <MonitorCog size={16} />
-              <span style={{ fontSize: 11.5, fontWeight: 700 }}>Build PC</span>
+              <span style={{ fontSize: 11.5, fontWeight: 700 }}>Combo VP</span>
             </button>
 
             <button

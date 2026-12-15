@@ -6,7 +6,7 @@ import { Product } from '../types';
 import { ProductCard } from './ProductCard';
 
 const OFFICE_SUBCATEGORIES = [
-  { id: 'thiet-bi-van-phong', label: 'Tất cả Thiết bị VP' },
+  { id: 'thiet-bi-van-phong', label: 'Thiết Bị Văn Phòng' },
   { id: 'may-photocopy', label: 'Máy Photocopy' },
   { id: 'may-in', label: 'Máy In Văn Phòng' },
   { id: 'may-scan', label: 'Máy Quét - Scan' },
@@ -20,7 +20,7 @@ const OFFICE_SUBCATEGORIES = [
 ];
 
 const EXTRA_CATEGORY_NAMES: Record<string, string> = {
-  'thiet-bi-van-phong': 'Thiết Bị Văn Phòng (Tổng Hợp)',
+  'thiet-bi-van-phong': 'Thiết Bị Văn Phòng',
   'may-photocopy': 'Máy Photocopy & Phụ Kiện',
   'may-in': 'Máy In Văn Phòng',
   'may-scan': 'Máy Quét - Máy Scan',
