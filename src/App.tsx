@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActiveModal, CartItem, Product } from './types';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { HomeFilterBar } from './components/HomeFilterBar';
 import { FlashSaleSection } from './components/FlashSaleSection';
 import { CategoryBlocks } from './components/CategoryBlocks';
 import { CatalogView } from './components/CatalogView';
@@ -19,6 +20,9 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSearchCategory, setSelectedSearchCategory] = useState('all');
   const [subQuery, setSubQuery] = useState('');
+  const [filterSort, setFilterSort] = useState('featured');
+  const [filterInStock, setFilterInStock] = useState(false);
+  const [filterBranch, setFilterBranch] = useState('Tất cả chi nhánh Tân Hồng Hà');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [compareProducts, setCompareProducts] = useState<Product[]>([]);
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -71,6 +75,23 @@ export function App() {
     setSearchQuery(q);
     setActiveCategoryId(c === 'all' ? null : c);
     setSubQuery('');
+    setViewMode('catalog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleApplyHomeFilter = (opts: {
+    categoryId?: string | null;
+    sort?: string;
+    inStock?: boolean;
+    branch?: string;
+  }) => {
+    setActiveCategoryId(opts.categoryId ?? null);
+    setSubQuery('');
+    setSearchQuery('');
+    if (opts.sort !== undefined) setFilterSort(opts.sort);
+    if (opts.inStock !== undefined) setFilterInStock(opts.inStock);
+    if (opts.branch !== undefined) setFilterBranch(opts.branch);
+    setSelectedProduct(null);
     setViewMode('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -175,6 +196,9 @@ export function App() {
               searchQuery={searchQuery}
               subQuery={subQuery}
               compareIds={compareIds}
+              initialSort={filterSort}
+              initialInStock={filterInStock}
+              initialBranch={filterBranch}
               onGoHome={handleGoHome}
               onSelectCategory={handleSelectCategory}
               onOpenDetail={handleOpenProduct}
@@ -189,6 +213,8 @@ export function App() {
                 onOpenAbout={handleOpenAbout}
                 onOpenModal={setModal}
               />
+
+              <HomeFilterBar onApplyFilter={handleApplyHomeFilter} />
 
               <FlashSaleSection
                 onOpenDetail={handleOpenProduct}

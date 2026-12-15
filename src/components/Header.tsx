@@ -8,8 +8,11 @@ import {
   ShoppingCart,
   Menu,
   MapPin,
-  Tag,
-  ShieldCheck,
+  Gift,
+  Info,
+  Headphones,
+  Newspaper,
+  ShoppingBag,
   Building2,
   X,
   CheckCircle2,
@@ -66,8 +69,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const onScroll = () => {
-      setIsSticky(window.scrollY > 150);
-      if (window.scrollY <= 150) setShowStickyCategories(false);
+      setIsSticky(window.scrollY > 170);
+      if (window.scrollY <= 170) setShowStickyCategories(false);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -111,53 +114,112 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="site-header">
-        {/* Utility Top Bar */}
+        {/* Image 1 Style: Royal Utility Top Navigation Bar */}
+        <div className="header-utility-bar">
+          <div className="container-1240 header-utility-inner">
+            <nav className="header-utility-links" aria-label="Tiện ích nhanh">
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onOpenModal({ type: 'showrooms' })}
+              >
+                <MapPin size={14} />
+                <span>HỆ THỐNG SHOWROOM</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onOpenModal({ type: 'quick-quote' })}
+              >
+                <ShoppingBag size={14} />
+                <span>MUA HÀNG ONLINE</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onScrollToSection('flash-sale-block')}
+              >
+                <Gift size={14} />
+                <span>KHUYẾN MÃI</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onOpenModal({ type: 'warranty' })}
+              >
+                <Info size={14} />
+                <span>TRUNG TÂM DỊCH VỤ</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onOpenModal({ type: 'showrooms' })}
+              >
+                <Headphones size={14} />
+                <span>TỔNG ĐÀI HỖ TRỢ</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={() => onScrollToSection('news-block')}
+              >
+                <Newspaper size={14} />
+                <span>24H CÔNG NGHỆ</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-bar-item"
+                onClick={onOpenAbout}
+              >
+                <Building2 size={14} />
+                <span>GIỚI THIỆU TÂN HỒNG HÀ</span>
+              </button>
+            </nav>
+
+            <div className="header-utility-auth">
+              <UserCircle2 size={15} />
+              <button
+                type="button"
+                className="utility-auth-link"
+                onClick={() => onOpenModal({ type: 'auth', mode: 'register' })}
+              >
+                ĐĂNG KÝ
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className="utility-auth-link"
+                onClick={() => onOpenModal({ type: 'auth', mode: 'login' })}
+              >
+                ĐĂNG NHẬP
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Continuous Marquee Announcement Ticker */}
         <div className="header-topbar">
           <div className="container-1240 header-topbar-inner">
-            <div className="topbar-marquee-wrap">
+            <div className="topbar-marquee-wrap" style={{ width: '100%' }}>
               <span className="pulse-dot" />
               <div className="topbar-marquee">
                 <div className="topbar-marquee-track">
                   <span className="topbar-marquee-item">
                     <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
                   </span>
                   <span className="topbar-marquee-item" aria-hidden="true">
                     <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Từ năm 1996
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
                   </span>
                 </div>
               </div>
-            </div>
-            <div className="topbar-links">
-              <button type="button" className="topbar-link" onClick={onOpenAbout}>
-                <Building2 size={13} />
-                Giới thiệu Tân Hồng Hà
-              </button>
-              <button
-                type="button"
-                className="topbar-link"
-                onClick={() => onOpenModal({ type: 'showrooms' })}
-              >
-                <MapPin size={13} />
-                Hệ thống Showroom
-              </button>
-              <button
-                type="button"
-                className="topbar-link"
-                onClick={() => onScrollToSection('flash-sale-block')}
-              >
-                <Tag size={13} />
-                Khuyến Mại
-              </button>
-              <button
-                type="button"
-                className="topbar-link"
-                onClick={() => onOpenModal({ type: 'warranty' })}
-              >
-                <ShieldCheck size={13} />
-                Tra cứu bảo hành
-              </button>
             </div>
           </div>
         </div>
@@ -270,20 +332,6 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 type="button"
-                className="header-action-btn"
-                onClick={() => onOpenModal({ type: 'auth', mode: 'login' })}
-              >
-                <div className="header-action-circle">
-                  <UserCircle2 size={17} />
-                </div>
-                <div className="header-action-text">
-                  <span>Đăng ký</span>
-                  <strong>Đăng nhập</strong>
-                </div>
-              </button>
-
-              <button
-                type="button"
                 className="header-cart-btn"
                 aria-label="Giỏ hàng"
                 onClick={() => onOpenModal({ type: 'cart' })}
@@ -295,7 +343,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Bottom Trust & Category Bar (Image 4 Style) */}
+        {/* Bottom Trust & Category Bar */}
         <div
           className="header-bottom-strip header-trust-strip"
           onMouseLeave={() => {

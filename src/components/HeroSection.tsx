@@ -44,6 +44,23 @@ interface HeroSlideItem {
   actionQuery?: string;
 }
 
+interface B2BSlideItem {
+  id: string;
+  pill: string;
+  eyebrow: string;
+  ribbon: string;
+  sub: string;
+  img: string;
+  imgAlt: string;
+  imgPos: string;
+  badge1: string;
+  badge2: string;
+  primaryLabel: string;
+  primaryAction: 'quote' | 'cat';
+  catId?: string;
+  accentGradient: string;
+}
+
 const HERO_SLIDES: HeroSlideItem[] = [
   {
     id: 'hp-photocopy',
@@ -115,12 +132,77 @@ const HERO_SLIDES: HeroSlideItem[] = [
   },
 ];
 
+const B2B_SLIDES: B2BSlideItem[] = [
+  {
+    id: 'b2b-policy',
+    pill: '45% THỊ PHẦN',
+    eyebrow: 'CHÍNH SÁCH KHÁCH HÀNG',
+    ribbon: 'DOANH NGHIỆP',
+    sub: 'ƯU ĐÃI DỰ ÁN & CHIẾT KHẤU HẤP DẪN',
+    img: './images/tanhongha/about-business.png',
+    imgAlt: 'Đội ngũ Tập đoàn Đầu tư Tân Hồng Hà phục vụ khách hàng doanh nghiệp',
+    imgPos: 'center 22%',
+    badge1: 'Đầy đủ CO/CQ & VAT',
+    badge2: `Hotline: ${COMPANY.primaryHotline}`,
+    primaryLabel: 'Nhận báo giá B2B',
+    primaryAction: 'quote',
+    accentGradient: 'linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 52%, #E0E7FF 100%)',
+  },
+  {
+    id: 'b2b-rental',
+    pill: '64 TỈNH THÀNH',
+    eyebrow: 'DỊCH VỤ CHO THUÊ',
+    ribbon: 'MÁY PHOTOCOPY',
+    sub: 'MIỄN PHÍ 100% MỰC IN & BẢO TRÌ TRỌN GÓI',
+    img: './images/tanhongha/thh-rental-color.jpg',
+    imgAlt: 'Dịch vụ cho thuê máy photocopy màu và đen trắng Tân Hồng Hà',
+    imgPos: 'center center',
+    badge1: '10.000+ KH Dịch vụ',
+    badge2: 'Không lo khấu hao',
+    primaryLabel: 'Xem gói Cho thuê',
+    primaryAction: 'cat',
+    catId: 'cho-thue',
+    accentGradient: 'linear-gradient(145deg, #FFF7ED 0%, #FFFFFF 55%, #FEE2E2 100%)',
+  },
+  {
+    id: 'b2b-maintenance',
+    pill: '50+ KỸ SƯ HÃNG',
+    eyebrow: 'BẢO HÀNH ỦY QUYỀN',
+    ribbon: 'BẢO TRÌ TẬN NƠI',
+    sub: 'TRUNG THỰC · TAY NGHỀ GIỎI · TẬN TÂM',
+    img: './images/tanhongha/thh-maintenance.jpg',
+    imgAlt: 'Kỹ sư bảo trì toàn phần máy văn phòng Tân Hồng Hà',
+    imgPos: 'center center',
+    badge1: 'Có máy thay thế dự phòng',
+    badge2: 'Hà Nội · Đà Nẵng · HCM',
+    primaryLabel: 'Đặt lịch bảo trì',
+    primaryAction: 'quote',
+    accentGradient: 'linear-gradient(145deg, #F0F9FF 0%, #FFFFFF 55%, #DBEAFE 100%)',
+  },
+  {
+    id: 'b2b-awards',
+    pill: 'TOP 500 FAST500',
+    eyebrow: 'THƯƠNG HIỆU UY TÍN',
+    ribbon: 'SAO SÁNG VOMA',
+    sub: 'CÚP VÀNG ISO · BẰNG KHEN BỘ CÔNG THƯƠNG',
+    img: './images/tanhongha/about-team.png',
+    imgAlt: 'Tân Hồng Hà nhận danh hiệu và giải thưởng ngành Máy Văn Phòng Việt Nam',
+    imgPos: 'center 25%',
+    badge1: 'Hoạt động từ năm 1996',
+    badge2: '2.000+ Đại lý toàn quốc',
+    primaryLabel: 'Nhận báo giá dự án',
+    primaryAction: 'quote',
+    accentGradient: 'linear-gradient(145deg, #FEFCE8 0%, #FFFFFF 55%, #FEE2E2 100%)',
+  },
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectCategory,
   onOpenAbout,
   onOpenModal,
 }) => {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [b2bIdx, setB2bIdx] = useState(0);
 
   useEffect(() => {
     const t = window.setInterval(() => {
@@ -129,7 +211,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => window.clearInterval(t);
   }, []);
 
+  useEffect(() => {
+    const t2 = window.setInterval(() => {
+      setB2bIdx((prev) => (prev + 1) % B2B_SLIDES.length);
+    }, 4600);
+    return () => window.clearInterval(t2);
+  }, []);
+
   const slide = HERO_SLIDES[slideIdx];
+  const b2b = B2B_SLIDES[b2bIdx];
 
   return (
     <section className="hero-wide-section">
@@ -254,56 +344,115 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* RIGHT (~38%): Corporate B2B Enterprise Policy Banner (Image 4 Right Card) */}
-        <Tilt3DCard maxTilt={6} className="hero-b2b-tilt">
-          <div className="hero-b2b-card">
-            <div className="hero-b2b-top">
-              <div className="hero-b2b-brand">
-                <img src={COMPANY.logo} alt="Tân Hồng Hà Group" />
-                <div>
-                  <strong>{COMPANY.groupName}</strong>
-                  <span>Uy tín 30+ năm · Từ 1996</span>
+        {/* RIGHT (~38%): Dynamic Auto-Sliding Corporate Showcase Carousel (Image 2 Upgrade) */}
+        <div className="hero-wide-right">
+          <Tilt3DCard maxTilt={5} className="hero-b2b-tilt">
+            <div className="hero-b2b-card" style={{ background: b2b.accentGradient }}>
+              <div className="hero-b2b-top">
+                <div className="hero-b2b-brand">
+                  <img src={COMPANY.logo} alt="Tân Hồng Hà Group" />
+                  <div>
+                    <strong>{COMPANY.groupName}</strong>
+                    <span>Uy tín 30+ năm · Từ 1996</span>
+                  </div>
+                </div>
+                <div className="hero-b2b-controls">
+                  <span className="hero-b2b-pill">{b2b.pill}</span>
+                  <button
+                    type="button"
+                    className="hero-b2b-nav-btn"
+                    aria-label="Banner doanh nghiệp trước"
+                    onClick={() =>
+                      setB2bIdx((prev) => (prev - 1 + B2B_SLIDES.length) % B2B_SLIDES.length)
+                    }
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className="hero-b2b-nav-btn"
+                    aria-label="Banner doanh nghiệp tiếp theo"
+                    onClick={() => setB2bIdx((prev) => (prev + 1) % B2B_SLIDES.length)}
+                  >
+                    <ChevronRight size={14} />
+                  </button>
                 </div>
               </div>
-              <span className="hero-b2b-pill">45% THỊ PHẦN</span>
-            </div>
 
-            <div className="hero-b2b-headline">
-              <div className="hero-b2b-eyebrow">CHÍNH SÁCH KHÁCH HÀNG</div>
-              <div className="hero-b2b-ribbon">DOANH NGHIỆP</div>
-              <div className="hero-b2b-sub">ƯU ĐÃI DỰ ÁN &amp; CHIẾT KHẤU HẤP DẪN</div>
-            </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={b2b.id}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                  className="hero-b2b-slide-body"
+                >
+                  <div className="hero-b2b-headline">
+                    <div className="hero-b2b-eyebrow">{b2b.eyebrow}</div>
+                    <div className="hero-b2b-ribbon">{b2b.ribbon}</div>
+                    <div className="hero-b2b-sub">{b2b.sub}</div>
+                  </div>
 
-            <div className="hero-b2b-visual">
-              <img
-                src="./images/tanhongha/about-business.png"
-                alt="Đội ngũ Tập đoàn Đầu tư Tân Hồng Hà phục vụ khách hàng doanh nghiệp"
+                  <div className="hero-b2b-visual">
+                    <motion.img
+                      src={b2b.img}
+                      alt={b2b.imgAlt}
+                      style={{ objectPosition: b2b.imgPos }}
+                      initial={{ scale: 1.07 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.65, ease: 'easeOut' }}
+                    />
+                    <div className="hero-b2b-badges">
+                      <span><ShieldCheck size={13} /> {b2b.badge1}</span>
+                      <span><PhoneCall size={13} /> {b2b.badge2}</span>
+                    </div>
+                  </div>
+
+                  <div className="hero-b2b-actions">
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="hero-b2b-btn-primary"
+                      onClick={() => {
+                        if (b2b.primaryAction === 'cat' && b2b.catId) {
+                          onSelectCategory(b2b.catId);
+                        } else {
+                          onOpenModal({ type: 'quick-quote' });
+                        }
+                      }}
+                    >
+                      {b2b.primaryLabel}
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="hero-b2b-btn-secondary"
+                      onClick={onOpenAbout}
+                    >
+                      <Building2 size={14} />
+                      Giới thiệu Công ty
+                    </motion.button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Tilt3DCard>
+
+          <div className="hero-dots-bar">
+            {B2B_SLIDES.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                aria-label={`Chuyển slide doanh nghiệp ${idx + 1}`}
+                className={`hero-dot ${b2bIdx === idx ? 'active' : ''}`}
+                onClick={() => setB2bIdx(idx)}
               />
-              <div className="hero-b2b-badges">
-                <span><ShieldCheck size={13} /> Đầy đủ CO/CQ &amp; VAT</span>
-                <span><PhoneCall size={13} /> Hotline: {COMPANY.primaryHotline}</span>
-              </div>
-            </div>
-
-            <div className="hero-b2b-actions">
-              <button
-                type="button"
-                className="hero-b2b-btn-primary"
-                onClick={() => onOpenModal({ type: 'quick-quote' })}
-              >
-                Nhận báo giá B2B
-              </button>
-              <button
-                type="button"
-                className="hero-b2b-btn-secondary"
-                onClick={onOpenAbout}
-              >
-                <Building2 size={14} />
-                Giới thiệu Công ty
-              </button>
-            </div>
+            ))}
           </div>
-        </Tilt3DCard>
+        </div>
       </div>
 
       {/* Quick 4-Card Featured HP & Olivetti Showcase Strip */}
