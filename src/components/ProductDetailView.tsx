@@ -43,12 +43,16 @@ interface ProductDetailViewProps {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  'may-photocopy': 'Máy Photocopy Chính Hãng',
+  'thiet-bi-van-phong': 'Thiết Bị Văn Phòng',
+  'may-photocopy': 'Máy Photocopy & Phụ Kiện',
   'may-in': 'Máy In Văn Phòng',
-  'may-scan': 'Máy Scan Tài Liệu',
+  'may-scan': 'Máy Quét - Máy Scan',
   'may-huy': 'Máy Hủy Tài Liệu',
-  'may-dem-tien': 'Máy Đếm Tiền - UPS - Ngân Hàng',
-  'vat-tu-may-photo': 'Vật Tư, Mực In & Khay Giấy',
+  'vat-tu-may-photo': 'Mực In & Phụ Kiện Chính Hãng',
+  'bo-luu-dien': 'Bộ Lưu Điện UPS',
+  'may-cham-cong': 'Máy Chấm Công',
+  'thiet-bi-vien-thong': 'Thiết Bị Viễn Thông',
+  'may-dem-tien': 'Máy Đếm Tiền - Ngân Hàng',
   'cho-thue': 'Cho Thuê Máy Photocopy',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
   'phan-mem': 'Phần Mềm Bản Quyền',

@@ -1,7 +1,99 @@
 import { CategoryBlockConfig, CategoryItem } from '../types';
 
 export const CATEGORIES: CategoryItem[] = [
-  // ===================== NHÓM 1: MÁY VĂN PHÒNG & GIẢI PHÁP IN ẤN =====================
+  // ===================== NHÓM 1: THIẾT BỊ VĂN PHÒNG CHUYÊN SÂU =====================
+  {
+    id: 'thiet-bi-van-phong',
+    name: 'Thiết Bị Văn Phòng (Tổng Hợp)',
+    iconKey: 'printer',
+    megaMenu: [
+      {
+        title: 'Máy in theo nhu cầu',
+        links: [
+          { label: 'Máy in laser đen trắng', catId: 'may-in', query: 'laser' },
+          { label: 'Máy in phun màu A3 / A4', catId: 'may-in', query: 'phun màu' },
+          { label: 'Máy in đa năng (In · Scan · Copy)', catId: 'may-in', query: 'đa năng' },
+          { label: 'Máy in đảo mặt tự động (Duplex)', catId: 'may-in', query: 'đảo mặt' },
+          { label: 'Máy in WiFi không dây', catId: 'may-in', query: 'WiFi' },
+          { label: 'Máy in kim / in sổ Olivetti', catId: 'may-in', query: 'Olivetti' },
+          { label: 'Máy in doanh nghiệp, văn phòng', catId: 'may-in' },
+        ],
+      },
+      {
+        title: 'Máy in theo hãng',
+        links: [
+          { label: 'Máy in HP Chính Hãng', catId: 'may-in', query: 'HP' },
+          { label: 'Máy in Canon Chính Hãng', catId: 'may-in', query: 'Canon' },
+          { label: 'Máy in Brother Chính Hãng', catId: 'may-in', query: 'Brother' },
+          { label: 'Máy in kim Olivetti Italia', catId: 'may-in', query: 'Olivetti' },
+          { label: 'Tất cả Máy In Văn Phòng', catId: 'may-in' },
+        ],
+      },
+      {
+        title: 'Máy quét - Máy scan',
+        isNew: true,
+        links: [
+          { label: 'Máy Scan 2 mặt tự động', catId: 'may-scan', query: '2 mặt', isNew: true },
+          { label: 'Máy Scan Canon Lide / DR', catId: 'may-scan', query: 'Canon' },
+          { label: 'Máy Scan Epson Chính Hãng', catId: 'may-scan', query: 'Epson' },
+          { label: 'Máy Scan HP / Plustek / Fujitsu', catId: 'may-scan' },
+        ],
+      },
+      {
+        title: 'Mực in & Phụ kiện chính hãng',
+        links: [
+          { label: 'Mực máy in HP Chính Hãng', catId: 'vat-tu-may-photo', query: 'HP' },
+          { label: 'Mực máy photo Canon NPG', catId: 'vat-tu-may-photo', query: 'Canon' },
+          { label: 'Mực máy in Brother TNB027', catId: 'vat-tu-may-photo', query: 'Brother' },
+          { label: 'Mực máy in Epson Chính Hãng', catId: 'vat-tu-may-photo', query: 'Epson' },
+          { label: 'Mực & Khay giấy Fuji Xerox', catId: 'vat-tu-may-photo', query: 'Fuji Xerox' },
+          { label: 'Giấy in A4 Double A & Mực đổ', catId: 'vat-tu-may-photo', query: 'Giấy' },
+        ],
+      },
+      {
+        title: 'Máy hủy tài liệu',
+        isNew: true,
+        links: [
+          { label: 'Máy hủy tài liệu HP W23120CC / W2010MC', catId: 'may-huy', query: 'HP', isNew: true },
+          { label: 'Máy hủy tài liệu kiểu Vụn bảo mật', catId: 'may-huy', query: 'vụn' },
+          { label: 'Máy hủy tài liệu kiểu Sợi', catId: 'may-huy', query: 'sợi' },
+          { label: 'Máy hủy tài liệu Silicon / Magitech / EBA', catId: 'may-huy' },
+        ],
+      },
+      {
+        title: 'Máy Photocopy & Phụ kiện',
+        isNew: true,
+        links: [
+          { label: 'Máy Photocopy HP Managed MFP', catId: 'may-photocopy', query: 'HP', isNew: true },
+          { label: 'Máy Photocopy Canon iR Series', catId: 'may-photocopy', query: 'Canon', isNew: true },
+          { label: 'Máy Photocopy FujiFilm Apeos', catId: 'may-photocopy', query: 'Fujifilm' },
+          { label: 'Máy Photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
+          { label: 'Cho thuê & Bảo trì Máy Photocopy', catId: 'cho-thue' },
+        ],
+      },
+      {
+        title: 'Bộ lưu điện UPS',
+        isNew: true,
+        links: [
+          { label: 'Bộ lưu điện Online (Santak C1K / C3K)', catId: 'bo-luu-dien', query: 'Online', isNew: true },
+          { label: 'Bộ lưu điện Offline (Santak TG)', catId: 'bo-luu-dien', query: 'Offline' },
+          { label: 'Bộ lưu điện Line Interactive (APC / Prolink)', catId: 'bo-luu-dien', query: 'Line Interactive' },
+          { label: 'Tất cả Bộ Lưu Điện UPS', catId: 'bo-luu-dien' },
+        ],
+      },
+      {
+        title: 'Máy chấm công & Viễn thông',
+        isNew: true,
+        links: [
+          { label: 'Máy chấm công Vân tay & Thẻ từ', catId: 'may-cham-cong', query: 'Vân tay', isNew: true },
+          { label: 'Máy chấm công Nhận diện khuôn mặt', catId: 'may-cham-cong', query: 'Khuôn mặt', isNew: true },
+          { label: 'Máy chấm công WiFi ZKTeco / Ronald Jack', catId: 'may-cham-cong', query: 'Không dây' },
+          { label: 'Điện thoại cố định Panasonic', catId: 'thiet-bi-vien-thong' },
+          { label: 'Máy đếm tiền & Kiểm giả Ngân hàng', catId: 'may-dem-tien' },
+        ],
+      },
+    ],
+  },
   {
     id: 'may-photocopy',
     name: 'Máy Photocopy Chính Hãng',
@@ -17,22 +109,22 @@ export const CATEGORIES: CategoryItem[] = [
         ],
       },
       {
-        title: 'Máy Photocopy FujiFilm & Fuji Xerox',
+        title: 'Máy Photocopy Canon iR',
         isNew: true,
         links: [
-          { label: 'FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: '5570', isNew: true },
-          { label: 'Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'S2520' },
-          { label: 'Tất cả Máy Photocopy FujiFilm', catId: 'may-photocopy', query: 'Fujifilm' },
-          { label: 'Tất cả Máy Photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
+          { label: 'Canon IR2224N + Mực + Chân kê', catId: 'may-photocopy', query: 'IR2224N', isNew: true },
+          { label: 'Canon IR 2425 (A3/A4 · WiFi · ADF)', catId: 'may-photocopy', query: '2425' },
+          { label: 'Canon IR 2925i Doanh Nghiệp', catId: 'may-photocopy', query: '2925' },
+          { label: 'Canon IR C3226i Photocopy Màu A3', catId: 'may-photocopy', query: 'C3226i', isNew: true },
         ],
       },
       {
-        title: 'Dịch Vụ & Vật Tư Kèm Theo',
+        title: 'FujiFilm · Fuji Xerox · Cho Thuê',
         links: [
-          { label: 'Tất cả Máy Photocopy', catId: 'may-photocopy' },
-          { label: 'Khay giấy & Vật tư Máy Photocopy', catId: 'vat-tu-may-photo' },
+          { label: 'FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: '5570', isNew: true },
+          { label: 'Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'S2520' },
+          { label: 'Mực & Khay giấy Máy Photocopy', catId: 'vat-tu-may-photo' },
           { label: 'Cho thuê Máy Photocopy trọn gói', catId: 'cho-thue', isNew: true },
-          { label: 'Bảo trì toàn phần & Sửa chữa ủy quyền', catId: 'dich-vu' },
         ],
       },
     ],
@@ -47,8 +139,7 @@ export const CATEGORIES: CategoryItem[] = [
         isNew: true,
         links: [
           { label: 'Máy in HP Laser 108w (WiFi + USB)', catId: 'may-in', query: '108w', isNew: true },
-          { label: 'Máy in HP LaserJet M211dw (Duplex WiFi)', catId: 'may-in', query: 'M211dw' },
-          { label: 'Máy in HP LaserJet M211d (In 2 mặt)', catId: 'may-in', query: 'M211d' },
+          { label: 'Máy in HP LaserJet M211dw / M211d', catId: 'may-in', query: 'M211' },
           { label: 'Máy in đa năng HP MFP M236dw', catId: 'may-in', query: 'M236dw' },
           { label: 'Máy in HP LaserJet Pro 4003dn (40 ppm)', catId: 'may-in', query: '4003dn' },
           { label: 'Máy in HP Laser 42625dn (Khổ A3-A4)', catId: 'may-in', query: '42625' },
@@ -57,19 +148,44 @@ export const CATEGORIES: CategoryItem[] = [
       {
         title: 'Máy In Canon · Brother · Olivetti',
         links: [
-          { label: 'Máy in Laser Canon LBP 2900', catId: 'may-in', query: '2900' },
-          { label: 'Máy in phun màu A3 Canon PIXMA iX6770', catId: 'may-in', query: 'iX6770' },
-          { label: 'Máy in đa năng Brother MFC-L2701D', catId: 'may-in', query: 'Brother' },
+          { label: 'Canon LBP 2900 / LBP6030 / LBP121DN II', catId: 'may-in', query: 'Canon' },
+          { label: 'Canon PIXMA iX6770 (In phun màu A3)', catId: 'may-in', query: 'iX6770' },
+          { label: 'Brother HL-L2321D / HL-L2366DW / HL-B2180DW', catId: 'may-in', query: 'Brother' },
+          { label: 'Brother đa năng DCP-B7640DW / MFC-L2701D', catId: 'may-in', query: 'Brother' },
           { label: 'Máy in sổ chuyên dụng Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti', isNew: true },
         ],
       },
       {
-        title: 'Phân Loại Nhanh',
+        title: 'Máy In Theo Nhu Cầu',
         links: [
           { label: 'Tất cả Máy In Văn Phòng', catId: 'may-in' },
           { label: 'Máy in kết nối WiFi không dây', catId: 'may-in', query: 'WiFi' },
-          { label: 'Máy in đảo mặt tự động (Duplex)', catId: 'may-in', query: 'Duplex' },
+          { label: 'Máy in đảo mặt tự động (Duplex)', catId: 'may-in', query: 'đảo mặt' },
           { label: 'Máy in đa năng In - Scan - Copy', catId: 'may-in', query: 'đa năng' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-scan',
+    name: 'Máy Quét - Máy Scan',
+    iconKey: 'scan',
+    megaMenu: [
+      {
+        title: 'Máy Scan Chính Hãng',
+        isNew: true,
+        links: [
+          { label: 'Máy Scan Canon Lide 300 / Lide 400', catId: 'may-scan', query: 'Canon', isNew: true },
+          { label: 'Máy Scan Epson DS-530II / V39II', catId: 'may-scan', query: 'Epson' },
+          { label: 'Máy Scan HP / Plustek / Fujitsu', catId: 'may-scan' },
+          { label: 'Tất cả Máy Quét - Máy Scan', catId: 'may-scan' },
+        ],
+      },
+      {
+        title: 'Theo Nhu Cầu Số Hóa',
+        links: [
+          { label: 'Máy Scan 2 mặt tự động ADF', catId: 'may-scan', query: '2 mặt' },
+          { label: 'Máy Scan tài liệu A4 / A5 để bàn', catId: 'may-scan', query: 'A4' },
         ],
       },
     ],
@@ -80,115 +196,128 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'scissors',
     megaMenu: [
       {
-        title: 'Máy Hủy Tài Liệu Chính Hãng',
+        title: 'Máy Hủy Tài Liệu Theo Hãng',
         isNew: true,
         links: [
-          { label: 'Máy hủy tài liệu HP W23120CC (110 tờ · P-4)', catId: 'may-huy', query: 'W23120CC', isNew: true },
-          { label: 'Máy hủy tài liệu công suất lớn EBA / Bonsaii', catId: 'may-huy', query: 'EBA' },
+          { label: 'Máy hủy HP W23120CC (110 tờ · P-4)', catId: 'may-huy', query: 'W23120CC', isNew: true },
+          { label: 'Máy hủy HP W2010MC / W1508CC', catId: 'may-huy', query: 'HP' },
+          { label: 'Máy hủy Silicon PS-910LCD / PS-8900C / PS-620C', catId: 'may-huy', query: 'Silicon' },
+          { label: 'Máy hủy Magitech DM-120C / EBA', catId: 'may-huy', query: 'Magitech' },
+        ],
+      },
+      {
+        title: 'Phân Loại Kiểu Hủy',
+        links: [
+          { label: 'Máy hủy tài liệu kiểu Vụn bảo mật', catId: 'may-huy', query: 'vụn' },
+          { label: 'Máy hủy tài liệu kiểu Sợi', catId: 'may-huy', query: 'sợi' },
           { label: 'Tất cả Máy Hủy Tài Liệu', catId: 'may-huy' },
-        ],
-      },
-      {
-        title: 'Theo Nhu Cầu Bảo Mật',
-        links: [
-          { label: 'Hủy siêu vụn chuẩn DIN P-4', catId: 'may-huy', query: 'P-4' },
-          { label: 'Hủy tài liệu cho Ngân hàng & Cơ quan', catId: 'may-huy' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'may-scan',
-    name: 'Máy Scan Tài Liệu',
-    iconKey: 'scan',
-    megaMenu: [
-      {
-        title: 'Máy Scan Chuyên Dụng Văn Phòng',
-        links: [
-          { label: 'Máy scan 2 mặt Epson DS-530II', catId: 'may-scan', query: 'Epson' },
-          { label: 'Tất cả Máy Scan Tài Liệu', catId: 'may-scan' },
-        ],
-      },
-      {
-        title: 'Giải Pháp Số Hóa Hồ Sơ',
-        links: [
-          { label: 'Máy Photocopy kiêm Scan 240 ipm', catId: 'may-photocopy' },
-          { label: 'Máy in đa năng kèm Scan ADF', catId: 'may-in', query: 'Scan' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'may-dem-tien',
-    name: 'Máy Đếm Tiền - UPS - Ngân Hàng',
-    iconKey: 'banknote',
-    megaMenu: [
-      {
-        title: 'Thiết Bị Kho Quỹ & Ngân Hàng',
-        isNew: true,
-        links: [
-          { label: 'Máy đếm tiền & kiểm giả G&D / Uchida', catId: 'may-dem-tien', query: 'đếm tiền', isNew: true },
-          { label: 'Máy in sổ ngân hàng Olivetti PR2 Plus', catId: 'may-in', query: 'Olivetti' },
-        ],
-      },
-      {
-        title: 'Bộ Lưu Điện (UPS) Văn Phòng',
-        links: [
-          { label: 'Bộ Lưu Điện UPS Santak C1K-LCD Online', catId: 'may-dem-tien', query: 'Santak' },
-          { label: 'Tất cả Thiết bị Ngân hàng & UPS', catId: 'may-dem-tien' },
         ],
       },
     ],
   },
   {
     id: 'vat-tu-may-photo',
-    name: 'Vật Tư, Mực In & Khay Giấy',
+    name: 'Mực In & Phụ Kiện Chính Hãng',
     iconKey: 'package',
     megaMenu: [
       {
-        title: 'Linh Kiện & Phụ Kiện Máy Photocopy',
+        title: 'Mực In Chính Hãng Theo Hãng',
+        isNew: true,
         links: [
-          { label: 'Two Tray Module FujiXerox S2520 (EC102050)', catId: 'vat-tu-may-photo', query: 'EC102050', isNew: true },
-          { label: 'Vật tư - Linh kiện FujiFilm, Xerox, Katun', catId: 'vat-tu-may-photo' },
+          { label: 'Mực in phun HP GT52 (Yellow / Magenta / Cyan)', catId: 'vat-tu-may-photo', query: 'HP' },
+          { label: 'Mực in laser Brother TNB027', catId: 'vat-tu-may-photo', query: 'Brother' },
+          { label: 'Mực in phun Epson 003 / 057', catId: 'vat-tu-may-photo', query: 'Epson' },
+          { label: 'Mực đổ laser XP Pro & Giấy in Double A A4', catId: 'vat-tu-may-photo', query: 'Giấy' },
         ],
       },
       {
-        title: 'Mực In & Hỗ Trợ Kỹ Thuật',
+        title: 'Mực & Linh Kiện Máy Photocopy',
         links: [
-          { label: 'Tất cả Vật Tư & Linh Kiện', catId: 'vat-tu-may-photo' },
-          { label: 'Bảo trì & Thay mực tận nơi 64 tỉnh', catId: 'dich-vu' },
+          { label: 'Mực máy photo Canon NPG-51', catId: 'vat-tu-may-photo', query: 'Canon' },
+          { label: 'Mực máy photo Fuji Xerox CT202384 / CT202507 / CT202508', catId: 'vat-tu-may-photo', query: 'Fuji Xerox' },
+          { label: 'Two Tray Module FujiXerox S2520 (EC102050)', catId: 'vat-tu-may-photo', query: 'EC102050', isNew: true },
+          { label: 'Tất cả Mực In & Phụ Kiện', catId: 'vat-tu-may-photo' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'bo-luu-dien',
+    name: 'Bộ Lưu Điện UPS',
+    iconKey: 'battery',
+    megaMenu: [
+      {
+        title: 'Bộ Lưu Điện Theo Công Nghệ',
+        isNew: true,
+        links: [
+          { label: 'UPS Online (Santak C1K-LCD / C3K-LCD)', catId: 'bo-luu-dien', query: 'Online', isNew: true },
+          { label: 'UPS Line Interactive (APC / Prolink / Blazer)', catId: 'bo-luu-dien', query: 'Line Interactive' },
+          { label: 'UPS Offline (Santak TG750-PRO / TG1250-PRO)', catId: 'bo-luu-dien', query: 'Offline' },
+        ],
+      },
+      {
+        title: 'Bộ Lưu Điện Theo Hãng',
+        links: [
+          { label: 'Bộ lưu điện Santak Chính Hãng', catId: 'bo-luu-dien', query: 'Santak' },
+          { label: 'Bộ lưu điện APC (Schneider Electric)', catId: 'bo-luu-dien', query: 'APC' },
+          { label: 'Bộ lưu điện Prolink', catId: 'bo-luu-dien', query: 'Prolink' },
+          { label: 'Tất cả Bộ Lưu Điện UPS', catId: 'bo-luu-dien' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'may-cham-cong',
+    name: 'Máy Chấm Công',
+    iconKey: 'fingerprint',
+    megaMenu: [
+      {
+        title: 'Máy Chấm Công Theo Tính Năng',
+        isNew: true,
+        links: [
+          { label: 'Nhận diện Khuôn mặt + Vân tay + Thẻ', catId: 'may-cham-cong', query: 'Khuôn mặt', isNew: true },
+          { label: 'Chấm công Vân tay & Thẻ từ', catId: 'may-cham-cong', query: 'Vân tay' },
+          { label: 'Máy chấm công WiFi không dây', catId: 'may-cham-cong', query: 'Không dây' },
+        ],
+      },
+      {
+        title: 'Thương Hiệu Hàng Đầu',
+        links: [
+          { label: 'Máy chấm công ZKTeco (LX35, MB160, MB40-VL, UA890)', catId: 'may-cham-cong', query: 'ZKTeco' },
+          { label: 'Máy chấm công Ronald Jack (MB23VL-W, X8000PRO, 9300Pro)', catId: 'may-cham-cong', query: 'Ronald Jack' },
+          { label: 'Tất cả Máy Chấm Công', catId: 'may-cham-cong' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'thiet-bi-vien-thong',
+    name: 'Thiết Bị Viễn Thông',
+    iconKey: 'phone-call',
+    megaMenu: [
+      {
+        title: 'Điện Thoại Bàn & Tổng Đài Văn Phòng',
+        links: [
+          { label: 'Điện thoại cố định Panasonic KX-TS500', catId: 'thiet-bi-vien-thong', query: 'KXTS500' },
+          { label: 'Điện thoại có màn hình LCD Panasonic KX-TSC11', catId: 'thiet-bi-vien-thong', query: 'KXTSC11' },
+          { label: 'Điện thoại cao cấp Panasonic KX-TS880 / TS580', catId: 'thiet-bi-vien-thong', query: 'TS880' },
+          { label: 'Tất cả Thiết Bị Viễn Thông', catId: 'thiet-bi-vien-thong' },
         ],
       },
     ],
   },
   {
     id: 'cho-thue',
-    name: 'Cho Thuê Máy Photocopy',
+    name: 'Cho Thuê, Bảo Trì & Đếm Tiền',
     iconKey: 'refresh',
     megaMenu: [
       {
-        title: 'Dịch Vụ Cho Thuê Trọn Gói THH',
+        title: 'Dịch Vụ Tận Tâm Tân Hồng Hà',
         isNew: true,
         links: [
-          { label: 'Cho thuê Máy Photocopy màu & đen trắng (64 tỉnh)', catId: 'cho-thue', isNew: true },
-          { label: 'Gói thuê cho Đại sứ quán, FDI & Doanh nghiệp', catId: 'cho-thue' },
-          { label: 'Miễn phí 100% mực in & bảo trì định kỳ', catId: 'cho-thue' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'dich-vu',
-    name: 'Bảo Trì & Sửa Chữa Ủy Quyền',
-    iconKey: 'wrench',
-    megaMenu: [
-      {
-        title: 'Dịch Vụ Kỹ Thuật Tận Tâm (50+ Kỹ Sư)',
-        isNew: true,
-        links: [
-          { label: 'Bảo trì toàn phần & Sửa chữa ủy quyền', catId: 'dich-vu', isNew: true },
-          { label: 'Bảo trì có hỗ trợ thiết bị thay thế', catId: 'dich-vu' },
-          { label: 'Bảo hành ủy quyền Hà Nội · Đà Nẵng · TP.HCM', catId: 'dich-vu' },
+          { label: 'Cho thuê Máy Photocopy trọn gói 64 tỉnh', catId: 'cho-thue', isNew: true },
+          { label: 'Bảo trì toàn phần & Bảo hành ủy quyền (50+ kỹ sư)', catId: 'dich-vu', isNew: true },
+          { label: 'Máy đếm tiền & Kiểm giả Ngân hàng (G&D / Uchida)', catId: 'may-dem-tien' },
         ],
       },
     ],
@@ -222,14 +351,6 @@ export const CATEGORIES: CategoryItem[] = [
           { label: 'Laptop Acer / MSI / LG Gram', catId: 'laptop-van-phong', query: 'Acer' },
         ],
       },
-      {
-        title: 'Phân Khúc & Nhu Cầu',
-        links: [
-          { label: 'Tất cả Laptop Doanh Nghiệp & Văn Phòng', catId: 'laptop-van-phong' },
-          { label: 'Laptop AI Copilot+ PC 2026', catId: 'laptop-van-phong', query: 'AI', isNew: true },
-          { label: 'Laptop Cảm Ứng Xoay Gập 360°', catId: 'laptop-van-phong', query: 'Touch' },
-        ],
-      },
     ],
   },
   {
@@ -254,18 +375,12 @@ export const CATEGORIES: CategoryItem[] = [
     iconKey: 'apple',
     megaMenu: [
       {
-        title: 'MacBook Air · Pro · Neo',
+        title: 'MacBook Air · Pro · Neo & iPhone',
         links: [
           { label: 'MacBook Air 13" M5 Chính Hãng', catId: 'apple', query: 'Air', isNew: true },
           { label: 'MacBook Pro 14" M5', catId: 'apple', query: 'Pro', isNew: true },
           { label: 'MacBook Neo 13" A18 Pro', catId: 'apple', query: 'Neo' },
-        ],
-      },
-      {
-        title: 'iPhone Chính Hãng VN/A',
-        links: [
           { label: 'iPhone 17e Chính Hãng VN/A', catId: 'apple', query: 'iPhone', isNew: true },
-          { label: 'Tất cả Sản phẩm Apple', catId: 'apple' },
         ],
       },
     ],
@@ -315,7 +430,6 @@ export const CATEGORIES: CategoryItem[] = [
           { label: 'PC AI GIGABYTE AORUS PRIME / TOP 100', catId: 'pc-ai', query: 'GIGABYTE', isNew: true },
           { label: 'PC AI MSI EdgeXpert GB10 (128GB RAM)', catId: 'pc-ai', query: 'MSI', isNew: true },
           { label: 'Mini PC AI Asus Ascent GX10', catId: 'pc-ai', query: 'Asus', isNew: true },
-          { label: 'Tất cả PC AI Local', catId: 'pc-ai' },
         ],
       },
     ],
@@ -449,9 +563,9 @@ export const CATEGORIES: CategoryItem[] = [
 export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
   {
     id: 'may-photocopy',
-    title: 'MÁY PHOTOCOPY CHÍNH HÃNG',
+    title: 'MÁY PHOTOCOPY & PHỤ KIỆN',
     categoryId: 'may-photocopy',
-    subLinks: ['HP', 'Fujifilm', 'Fuji Xerox'],
+    subLinks: ['HP', 'Canon', 'Fujifilm', 'Fuji Xerox'],
   },
   {
     id: 'may-in',
@@ -460,10 +574,40 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
     subLinks: ['HP', 'Canon', 'Brother', 'Olivetti'],
   },
   {
-    id: 'thiet-bi-van-phong-chuyen-dung',
-    title: 'MÁY HỦY · MÁY SCAN · ĐẾM TIỀN · VẬT TƯ & DỊCH VỤ',
-    categoryId: 'thiet-bi-van-phong-khac',
-    subLinks: ['Máy Hủy', 'Máy Scan', 'Máy Đếm Tiền & UPS', 'Vật Tư', 'Cho Thuê', 'Bảo Trì'],
+    id: 'may-scan',
+    title: 'MÁY QUÉT - MÁY SCAN',
+    categoryId: 'may-scan',
+    subLinks: ['Canon', 'Epson', 'HP'],
+  },
+  {
+    id: 'may-huy',
+    title: 'MÁY HỦY TÀI LIỆU',
+    categoryId: 'may-huy',
+    subLinks: ['HP', 'Silicon', 'Magitech', 'EBA', 'Hủy vụn', 'Hủy sợi'],
+  },
+  {
+    id: 'vat-tu-may-photo',
+    title: 'MỰC IN & PHỤ KIỆN CHÍNH HÃNG',
+    categoryId: 'vat-tu-may-photo',
+    subLinks: ['HP', 'Canon', 'Brother', 'Epson', 'Fuji Xerox'],
+  },
+  {
+    id: 'bo-luu-dien',
+    title: 'BỘ LƯU ĐIỆN UPS',
+    categoryId: 'bo-luu-dien',
+    subLinks: ['Santak', 'APC', 'Prolink', 'Online', 'Offline', 'Line Interactive'],
+  },
+  {
+    id: 'may-cham-cong',
+    title: 'MÁY CHẤM CÔNG',
+    categoryId: 'may-cham-cong',
+    subLinks: ['ZKTeco', 'Ronald Jack', 'Khuôn mặt', 'Vân tay'],
+  },
+  {
+    id: 'thiet-bi-vien-thong',
+    title: 'THIẾT BỊ VIỄN THÔNG',
+    categoryId: 'thiet-bi-vien-thong',
+    subLinks: ['Panasonic'],
   },
   {
     id: 'laptop',
@@ -541,22 +685,22 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
 
 export const POPULAR_SEARCH_TAGS = [
   'Máy Photocopy HP',
+  'Máy Photocopy Canon',
   'HP Laser 108w',
+  'Brother HL-L2321D',
   'Máy hủy HP W23120CC',
-  'FujiFilm Apeos 5570',
-  'Fuji Xerox S2520',
+  'Máy hủy Silicon',
+  'Máy Scan Canon Lide 300',
+  'Bộ lưu điện Santak',
+  'Bộ lưu điện APC',
+  'Máy chấm công ZKTeco',
+  'Ronald Jack',
+  'Điện thoại Panasonic',
+  'Mực in HP GT52',
+  'Mực Fuji Xerox',
   'Dell Latitude 7450',
   'HP EliteBook 640 G11',
-  'HP ProBook 440 G11',
-  'HP LaserJet Pro 4003dn',
-  'Canon LBP 2900',
-  'Olivetti PR2 Plus',
-  'Máy scan Epson DS-530II',
-  'Máy đếm tiền ngân hàng',
   'Cho thuê máy photocopy',
-  'Bảo trì toàn phần',
-  'NAS Synology',
-  'Microsoft Office 2024',
 ];
 
 export const BESTSELLER_TABS: { id: string; label: string }[] = [

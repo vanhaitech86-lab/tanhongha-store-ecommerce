@@ -1,5 +1,6 @@
 import { Product } from '../types';
 import { TANHONGHA_PRODUCTS } from './tanhonghaProducts';
+import { OFFICE_CATALOG_PRODUCTS } from './officeCatalogProducts';
 
 const BASE_PRODUCTS: Product[] = [
   // ===================== FLASH SALE ITEMS =====================
@@ -1259,8 +1260,8 @@ const BASE_PRODUCTS: Product[] = [
     id: 'vp-6',
     name: 'Bộ Lưu Điện UPS Santak C1K-LCD Online (1 kVA / 0,9 kW)',
     sku: 'UPST0028',
-    categoryId: 'may-dem-tien',
-    subCategory: 'UPS',
+    categoryId: 'bo-luu-dien',
+    subCategory: 'Online',
     brand: 'Santak',
     price: 8869000,
     oldPrice: 9900000,
@@ -1544,10 +1545,16 @@ const BASE_PRODUCTS: Product[] = [
   },
 ];
 
-// Put Tân Hồng Hà's real flagship catalog first, followed by supplementary hardware items
+// Put Tân Hồng Hà's flagship catalog first, followed by expanded office equipment & hardware items
 const existingSkus = new Set(TANHONGHA_PRODUCTS.map((p) => p.sku));
+const officeNonDup = OFFICE_CATALOG_PRODUCTS.filter((p) => {
+  if (existingSkus.has(p.sku)) return false;
+  existingSkus.add(p.sku);
+  return true;
+});
 export const PRODUCTS: Product[] = [
   ...TANHONGHA_PRODUCTS,
+  ...officeNonDup,
   ...BASE_PRODUCTS.filter((p) => !existingSkus.has(p.sku)),
 ];
 
@@ -1556,32 +1563,27 @@ export function formatVND(amount: number): string {
   return amount.toLocaleString('vi-VN') + ' đ';
 }
 
+const OFFICE_CATEGORY_IDS = new Set([
+  'may-photocopy',
+  'may-in',
+  'may-scan',
+  'may-huy',
+  'vat-tu-may-photo',
+  'bo-luu-dien',
+  'may-cham-cong',
+  'thiet-bi-vien-thong',
+  'may-dem-tien',
+  'cho-thue',
+  'dich-vu',
+]);
+
 export function getProductsForBlock(categoryId: string, subLink?: string): Product[] {
   let list = PRODUCTS.filter((p) => {
     if (categoryId === 'laptop-van-phong') {
       return p.categoryId === 'laptop-van-phong' || p.categoryId === 'laptop-gaming';
     }
-    if (categoryId === 'thiet-bi-van-phong-khac') {
-      return (
-        p.categoryId === 'may-huy' ||
-        p.categoryId === 'may-scan' ||
-        p.categoryId === 'may-dem-tien' ||
-        p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu'
-      );
-    }
     if (categoryId === 'thiet-bi-van-phong') {
-      return (
-        p.categoryId === 'may-photocopy' ||
-        p.categoryId === 'may-in' ||
-        p.categoryId === 'may-huy' ||
-        p.categoryId === 'may-scan' ||
-        p.categoryId === 'may-dem-tien' ||
-        p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu'
-      );
+      return OFFICE_CATEGORY_IDS.has(p.categoryId);
     }
     return p.categoryId === categoryId;
   });
@@ -1593,7 +1595,6 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
       if (q === 'máy in') return p.categoryId === 'may-in';
       if (q === 'máy scan') return p.categoryId === 'may-scan';
       if (q === 'máy hủy') return p.categoryId === 'may-huy';
-      if (q === 'máy đếm tiền & ups') return p.categoryId === 'may-dem-tien';
       if (q === 'vật tư') return p.categoryId === 'vat-tu-may-photo';
       if (q === 'cho thuê') return p.categoryId === 'cho-thue';
       if (q === 'bảo trì') return p.categoryId === 'dich-vu';
@@ -1601,7 +1602,8 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
       return (
         p.brand.toLowerCase().includes(q) ||
         (p.subCategory && p.subCategory.toLowerCase().includes(q)) ||
-        p.name.toLowerCase().includes(q)
+        p.name.toLowerCase().includes(q) ||
+        (p.specSummary && p.specSummary.toLowerCase().includes(q))
       );
     });
     if (filtered.length > 0) list = filtered;
@@ -1611,28 +1613,12 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
 }
 
 export function getProductsBySidebarCategory(categoryId: string): Product[] {
-  if (categoryId === 'thiet-bi-van-phong-khac') {
-    return PRODUCTS.filter(
-      (p) =>
-        p.categoryId === 'may-huy' ||
-        p.categoryId === 'may-scan' ||
-        p.categoryId === 'may-dem-tien' ||
-        p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu',
-    );
-  }
   if (categoryId === 'thiet-bi-van-phong') {
+    return PRODUCTS.filter((p) => OFFICE_CATEGORY_IDS.has(p.categoryId));
+  }
+  if (categoryId === 'cho-thue') {
     return PRODUCTS.filter(
-      (p) =>
-        p.categoryId === 'may-photocopy' ||
-        p.categoryId === 'may-in' ||
-        p.categoryId === 'may-huy' ||
-        p.categoryId === 'may-scan' ||
-        p.categoryId === 'may-dem-tien' ||
-        p.categoryId === 'vat-tu-may-photo' ||
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu',
+      (p) => p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu' || p.categoryId === 'may-dem-tien',
     );
   }
 

@@ -117,6 +117,10 @@ export function getDetailedProductContent(product: Product): ProductDetailConten
     isShredder ||
     isDehumidifier ||
     isBarcode ||
+    product.categoryId === 'bo-luu-dien' ||
+    product.categoryId === 'may-cham-cong' ||
+    product.categoryId === 'thiet-bi-vien-thong' ||
+    product.categoryId === 'may-dem-tien' ||
     product.categoryId === 'vat-tu-may-in' ||
     product.categoryId === 'vat-tu-may-photo' ||
     product.categoryId === 'thiet-bi-van-phong';

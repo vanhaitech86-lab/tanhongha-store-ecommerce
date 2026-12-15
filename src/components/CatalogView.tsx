@@ -9,24 +9,28 @@ const OFFICE_SUBCATEGORIES = [
   { id: 'thiet-bi-van-phong', label: 'Tất cả Thiết bị VP' },
   { id: 'may-photocopy', label: 'Máy Photocopy' },
   { id: 'may-in', label: 'Máy In Văn Phòng' },
+  { id: 'may-scan', label: 'Máy Quét - Scan' },
   { id: 'may-huy', label: 'Máy Hủy Tài Liệu' },
-  { id: 'may-scan', label: 'Máy Scan Tài Liệu' },
-  { id: 'may-dem-tien', label: 'Máy Đếm Tiền & UPS' },
-  { id: 'vat-tu-may-photo', label: 'Vật Tư & Khay Giấy' },
-  { id: 'cho-thue', label: 'Cho Thuê Máy Photo' },
-  { id: 'dich-vu', label: 'Bảo Trì & Sửa Chữa' },
+  { id: 'vat-tu-may-photo', label: 'Mực In & Phụ Kiện' },
+  { id: 'bo-luu-dien', label: 'Bộ Lưu Điện UPS' },
+  { id: 'may-cham-cong', label: 'Máy Chấm Công' },
+  { id: 'thiet-bi-vien-thong', label: 'Thiết Bị Viễn Thông' },
+  { id: 'may-dem-tien', label: 'Máy Đếm Tiền' },
+  { id: 'cho-thue', label: 'Cho Thuê & Bảo Trì' },
 ];
 
 const EXTRA_CATEGORY_NAMES: Record<string, string> = {
-  'thiet-bi-van-phong': 'Tổng hợp Thiết bị Văn phòng',
-  'thiet-bi-van-phong-khac': 'Máy Hủy · Máy Scan · Đếm Tiền · Vật Tư & Dịch Vụ',
-  'may-photocopy': 'Máy Photocopy Chính Hãng',
+  'thiet-bi-van-phong': 'Thiết Bị Văn Phòng (Tổng Hợp)',
+  'may-photocopy': 'Máy Photocopy & Phụ Kiện',
   'may-in': 'Máy In Văn Phòng',
-  'may-scan': 'Máy Scan Tài Liệu',
+  'may-scan': 'Máy Quét - Máy Scan',
   'may-huy': 'Máy Hủy Tài Liệu',
-  'may-dem-tien': 'Máy Đếm Tiền - UPS - Thiết Bị Ngân Hàng',
-  'vat-tu-may-photo': 'Vật Tư, Mực In & Khay Giấy',
-  'cho-thue': 'Cho Thuê Máy Photocopy',
+  'vat-tu-may-photo': 'Mực In & Phụ Kiện Chính Hãng',
+  'bo-luu-dien': 'Bộ Lưu Điện UPS',
+  'may-cham-cong': 'Máy Chấm Công',
+  'thiet-bi-vien-thong': 'Thiết Bị Viễn Thông',
+  'may-dem-tien': 'Máy Đếm Tiền - Thiết Bị Ngân Hàng',
+  'cho-thue': 'Cho Thuê & Bảo Trì Máy Văn Phòng',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
 };
 
@@ -65,7 +69,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   const isOfficeContext =
     activeCategoryId !== null &&
-    (activeCategoryId === 'thiet-bi-van-phong-khac' ||
+    (activeCategoryId === 'dich-vu' ||
       OFFICE_SUBCATEGORIES.some((s) => s.id === activeCategoryId));
 
   const baseProducts = useMemo(() => {
@@ -80,7 +84,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           p.name.toLowerCase().includes(q) ||
           p.sku.toLowerCase().includes(q) ||
           p.brand.toLowerCase().includes(q) ||
-          (p.subCategory && p.subCategory.toLowerCase().includes(q)),
+          (p.subCategory && p.subCategory.toLowerCase().includes(q)) ||
+          (p.specSummary && p.specSummary.toLowerCase().includes(q)),
       );
     }
 
@@ -91,14 +96,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         if (sq === 'máy in') return p.categoryId === 'may-in';
         if (sq === 'máy scan') return p.categoryId === 'may-scan';
         if (sq === 'máy hủy') return p.categoryId === 'may-huy';
-        if (sq === 'máy đếm tiền & ups') return p.categoryId === 'may-dem-tien';
         if (sq === 'vật tư') return p.categoryId === 'vat-tu-may-photo';
         if (sq === 'cho thuê') return p.categoryId === 'cho-thue';
         if (sq === 'bảo trì') return p.categoryId === 'dich-vu';
         return (
           p.name.toLowerCase().includes(sq) ||
           p.brand.toLowerCase().includes(sq) ||
-          (p.subCategory && p.subCategory.toLowerCase().includes(sq))
+          (p.subCategory && p.subCategory.toLowerCase().includes(sq)) ||
+          (p.specSummary && p.specSummary.toLowerCase().includes(sq))
         );
       });
       if (subMatched.length > 0) list = subMatched;
@@ -117,9 +122,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     if (selectedBrand !== 'Tất cả') {
       list = list.filter((p) => p.brand === selectedBrand);
     }
-    if (priceRange === 'under15') list = list.filter((p) => p.price < 15000000);
+    if (priceRange === 'under5') list = list.filter((p) => p.price > 0 && p.price < 5000000);
+    if (priceRange === '5to15')
+      list = list.filter((p) => p.price >= 5000000 && p.price <= 15000000);
     if (priceRange === '15to30')
-      list = list.filter((p) => p.price >= 15000000 && p.price <= 30000000);
+      list = list.filter((p) => p.price > 15000000 && p.price <= 30000000);
     if (priceRange === 'over30') list = list.filter((p) => p.price > 30000000);
 
     if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
@@ -185,7 +192,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             }}
           >
             <option value="all">Tất cả mức giá</option>
-            <option value="under15">Dưới 15 triệu</option>
+            <option value="under5">Dưới 5 triệu</option>
+            <option value="5to15">5 triệu – 15 triệu</option>
             <option value="15to30">15 triệu – 30 triệu</option>
             <option value="over30">Trên 30 triệu</option>
           </select>
