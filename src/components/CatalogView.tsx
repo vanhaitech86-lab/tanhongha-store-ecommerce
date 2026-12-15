@@ -9,13 +9,13 @@ const OFFICE_SUBCATEGORIES = [
   { id: 'thiet-bi-van-phong', label: 'Thiết Bị Văn Phòng' },
   { id: 'may-photocopy', label: 'Máy Photocopy' },
   { id: 'may-in', label: 'Máy In Văn Phòng' },
+  { id: 'may-dem-tien', label: 'Máy In Olivetti' },
   { id: 'may-scan', label: 'Máy Quét - Scan' },
   { id: 'may-huy', label: 'Máy Hủy Tài Liệu' },
   { id: 'vat-tu-may-photo', label: 'Mực In & Phụ Kiện' },
   { id: 'bo-luu-dien', label: 'Bộ Lưu Điện UPS' },
   { id: 'may-cham-cong', label: 'Máy Chấm Công' },
   { id: 'thiet-bi-vien-thong', label: 'Thiết Bị Viễn Thông' },
-  { id: 'may-dem-tien', label: 'Máy Đếm Tiền' },
   { id: 'cho-thue', label: 'Cho Thuê & Bảo Trì' },
 ];
 
@@ -29,9 +29,13 @@ const EXTRA_CATEGORY_NAMES: Record<string, string> = {
   'bo-luu-dien': 'Bộ Lưu Điện UPS',
   'may-cham-cong': 'Máy Chấm Công',
   'thiet-bi-vien-thong': 'Thiết Bị Viễn Thông',
-  'may-dem-tien': 'Máy Đếm Tiền - Thiết Bị Ngân Hàng',
+  'may-dem-tien': 'Máy In Olivetti',
   'cho-thue': 'Cho Thuê & Bảo Trì Máy Văn Phòng',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
+  'dien-thoai-tablet': 'Điện thoại, Tablet & Phụ kiện',
+  'trinh-chieu': 'Thiết bị trình chiếu, Phụ kiện',
+  'camera-smarthome': 'Camera & SmartHome',
+  'ma-vach': 'Thiết bị siêu thị, mã vạch',
 };
 
 interface CatalogViewProps {

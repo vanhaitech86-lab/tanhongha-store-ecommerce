@@ -31,6 +31,10 @@ import {
   BatteryCharging,
   Fingerprint,
   PhoneCall,
+  Smartphone,
+  Projector,
+  Camera,
+  Barcode,
 } from 'lucide-react';
 
 interface CategoryIconProps {
@@ -41,6 +45,14 @@ interface CategoryIconProps {
 export const CategoryIcon: React.FC<CategoryIconProps> = ({ iconKey, size = 15 }) => {
   const props = { size, strokeWidth: 1.9 };
   switch (iconKey) {
+    case 'smartphone':
+      return <Smartphone {...props} />;
+    case 'projector':
+      return <Projector {...props} />;
+    case 'camera':
+      return <Camera {...props} />;
+    case 'barcode':
+      return <Barcode {...props} />;
     case 'battery':
       return <BatteryCharging {...props} />;
     case 'fingerprint':

@@ -1,16 +1,28 @@
 import { Product } from '../types';
 import { TANHONGHA_PRODUCTS } from './tanhonghaProducts';
 import { OFFICE_CATALOG_PRODUCTS } from './officeCatalogProducts';
+import { EXTRA_CATALOG_PRODUCTS } from './extraCatalogProducts';
 
-// 100% sản phẩm chính hãng & ảnh nội bộ Tân Hồng Hà Group (không dùng nguồn An Phát)
+// 100% sản phẩm chính hãng & ảnh nội bộ Tân Hồng Hà Group (giữ nguyên toàn bộ SP đã có + bổ sung đầy đủ danh mục mới)
 const existingSkus = new Set(TANHONGHA_PRODUCTS.map((p) => p.sku));
+
 const officeNonDup = OFFICE_CATALOG_PRODUCTS.filter((p) => {
   if (existingSkus.has(p.sku)) return false;
   existingSkus.add(p.sku);
   return true;
 });
 
-export const PRODUCTS: Product[] = [...TANHONGHA_PRODUCTS, ...officeNonDup];
+const extraNonDup = EXTRA_CATALOG_PRODUCTS.filter((p) => {
+  if (existingSkus.has(p.sku)) return false;
+  existingSkus.add(p.sku);
+  return true;
+});
+
+export const PRODUCTS: Product[] = [
+  ...TANHONGHA_PRODUCTS,
+  ...officeNonDup,
+  ...extraNonDup,
+];
 
 export function formatVND(amount: number): string {
   if (amount <= 0) return 'Liên hệ báo giá';
@@ -36,13 +48,11 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
     if (categoryId === 'thiet-bi-van-phong') {
       return OFFICE_CATEGORY_IDS.has(p.categoryId);
     }
+    if (categoryId === 'may-dem-tien') {
+      return p.categoryId === 'may-dem-tien' || p.brand.toLowerCase() === 'olivetti';
+    }
     if (categoryId === 'cho-thue') {
-      return (
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu' ||
-        p.categoryId === 'may-dem-tien' ||
-        p.categoryId === 'pc-dong-bo'
-      );
+      return p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu';
     }
     return p.categoryId === categoryId;
   });
@@ -74,21 +84,13 @@ export function getProductsBySidebarCategory(categoryId: string): Product[] {
   if (categoryId === 'thiet-bi-van-phong') {
     return PRODUCTS.filter((p) => OFFICE_CATEGORY_IDS.has(p.categoryId));
   }
-  if (categoryId === 'pc-dong-bo') {
+  if (categoryId === 'may-dem-tien') {
     return PRODUCTS.filter(
-      (p) =>
-        p.categoryId === 'pc-dong-bo' ||
-        p.categoryId === 'cho-thue' ||
-        p.categoryId === 'dich-vu',
+      (p) => p.brand.toLowerCase() === 'olivetti' || p.categoryId === 'may-dem-tien',
     );
   }
   if (categoryId === 'cho-thue') {
     return PRODUCTS.filter((p) => p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu');
-  }
-  if (categoryId === 'may-dem-tien') {
-    return PRODUCTS.filter(
-      (p) => p.categoryId === 'may-dem-tien' || p.brand.toLowerCase() === 'olivetti',
-    );
   }
 
   const exact = PRODUCTS.filter((p) => p.categoryId === categoryId);

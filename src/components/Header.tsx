@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Search,
   Phone,
@@ -7,16 +8,17 @@ import {
   ShoppingCart,
   Menu,
   MapPin,
-  PlayCircle,
   Tag,
   ShieldCheck,
-  Sparkles,
-  Zap,
-  Globe,
   Building2,
-  FileText,
-  Newspaper,
   X,
+  CheckCircle2,
+  BadgeDollarSign,
+  Truck,
+  Award,
+  CreditCard,
+  Flame,
+  ChevronRight,
 } from 'lucide-react';
 import { COMPANY } from '../data/company';
 import { CATEGORIES } from '../data/categories';
@@ -55,6 +57,8 @@ export const Header: React.FC<HeaderProps> = ({
   onScrollToSection,
 }) => {
   const [isSticky, setIsSticky] = useState(false);
+  const [showNavMenu, setShowNavMenu] = useState(false);
+  const [hoveredCatId, setHoveredCatId] = useState<string | null>(null);
   const [showStickyCategories, setShowStickyCategories] = useState(false);
   const [showMobileCategories, setShowMobileCategories] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -96,6 +100,8 @@ export const Header: React.FC<HeaderProps> = ({
       .slice(0, 8);
   }, [searchQuery, selectedSearchCategory]);
 
+  const hoveredCat = CATEGORIES.find((c) => c.id === hoveredCatId) || null;
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setShowSuggestions(false);
@@ -124,6 +130,10 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
             <div className="topbar-links">
+              <button type="button" className="topbar-link" onClick={onOpenAbout}>
+                <Building2 size={13} />
+                Giới thiệu Tân Hồng Hà
+              </button>
               <button
                 type="button"
                 className="topbar-link"
@@ -131,14 +141,6 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <MapPin size={13} />
                 Hệ thống Showroom
-              </button>
-              <button
-                type="button"
-                className="topbar-link"
-                onClick={() => window.open(COMPANY.socials.youtube, '_blank', 'noopener,noreferrer')}
-              >
-                <PlayCircle size={13} />
-                Video
               </button>
               <button
                 type="button"
@@ -197,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="text"
                   maxLength={120}
                   className="header-search-input"
-                  placeholder="Tìm kiếm sản phẩm (VD: Dell Latitude 7450, HP ProBook, máy photocopy FujiFilm, HP LaserJet...)"
+                  placeholder="Tìm kiếm sản phẩm (VD: Máy Photocopy HP, HP Laser 108w, Máy hủy HP, Máy in Olivetti...)"
                   value={searchQuery}
                   onFocus={() => setShowSuggestions(true)}
                   onChange={(e) => {
@@ -293,126 +295,156 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Bottom Quick Nav Strip */}
-        <div className="header-bottom-strip">
-          <div className="container-1240 header-bottom-inner">
-            <button
-              type="button"
-              className="cat-sidebar-trigger"
-              onClick={() => {
-                if (window.innerWidth <= 960) {
-                  setShowMobileCategories((v) => !v);
-                } else {
-                  onGoHome();
-                }
+        {/* Bottom Trust & Category Bar (Image 4 Style) */}
+        <div
+          className="header-bottom-strip header-trust-strip"
+          onMouseLeave={() => {
+            setShowNavMenu(false);
+            setHoveredCatId(null);
+          }}
+        >
+          <div className="container-1240 header-trust-inner">
+            <div
+              className="cat-dropdown-anchor"
+              onMouseEnter={() => {
+                if (window.innerWidth > 960) setShowNavMenu(true);
               }}
             >
-              <Menu size={16} />
-              DANH MỤC SẢN PHẨM
-            </button>
+              <button
+                type="button"
+                className="cat-sidebar-trigger cat-trigger-modern"
+                onClick={() => {
+                  if (window.innerWidth <= 960) {
+                    setShowMobileCategories((v) => !v);
+                  } else {
+                    setShowNavMenu((v) => !v);
+                  }
+                }}
+              >
+                <Menu size={17} />
+                <span>DANH MỤC SẢN PHẨM</span>
+              </button>
 
-            <div className="quick-nav-list">
-              <button
-                type="button"
-                className="quick-nav-item"
-                onClick={onOpenAbout}
-              >
-                <span className="quick-nav-ico">
-                  <Building2 size={13} />
-                </span>
-                Giới thiệu Công ty Tân Hồng Hà
+              {/* Floating Desktop Category Dropdown + Glassmorphic Mega Menu */}
+              <AnimatePresence>
+                {showNavMenu && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.16 }}
+                    className="header-floating-cat-wrap"
+                    onMouseLeave={() => {
+                      setShowNavMenu(false);
+                      setHoveredCatId(null);
+                    }}
+                  >
+                    <aside className="category-sidebar header-dropdown-sidebar" aria-label="Danh mục sản phẩm">
+                      {CATEGORIES.map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          className={`category-sidebar-item header-dd-item ${hoveredCatId === cat.id ? 'active' : ''}`}
+                          onMouseEnter={() => setHoveredCatId(cat.id)}
+                          onClick={() => {
+                            setShowNavMenu(false);
+                            setHoveredCatId(null);
+                            onSelectCategory(cat.id);
+                          }}
+                        >
+                          <span className="cat-ico">
+                            <CategoryIcon iconKey={cat.iconKey} size={14} />
+                          </span>
+                          <span className="cat-name">{cat.name}</span>
+                          <ChevronRight size={12} className="cat-chevron" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </aside>
+
+                    {hoveredCat && (
+                      <div className="mega-menu-panel mega-menu-glass header-dd-megamenu">
+                        {hoveredCat.megaMenu.map((col) => (
+                          <div key={col.title}>
+                            <h4 className="mega-col-title">
+                              {col.title}
+                              {col.isNew && <span className="badge-new-pill">HOT</span>}
+                            </h4>
+                            <ul className="mega-col-list">
+                              {col.links.map((lk) => (
+                                <li key={lk.label}>
+                                  <button
+                                    type="button"
+                                    className="mega-col-link"
+                                    onClick={() => {
+                                      setShowNavMenu(false);
+                                      setHoveredCatId(null);
+                                      onSelectCategory(lk.catId || hoveredCat.id, lk.query);
+                                    }}
+                                  >
+                                    {lk.label}
+                                    {lk.isNew && <span className="badge-new-pill">NEW</span>}
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Center 5 Trust Commitments */}
+            <div className="header-trust-badges">
+              <button type="button" className="trust-badge-item" onClick={onOpenAbout}>
+                <CheckCircle2 size={16} color="#FFEF00" />
+                <span>100% chính hãng</span>
               </button>
               <button
                 type="button"
-                className="quick-nav-item"
-                onClick={() => onSelectCategory('may-photocopy')}
-              >
-                <span className="quick-nav-ico">
-                  <Sparkles size={13} />
-                </span>
-                Máy Photocopy
-              </button>
-              <button
-                type="button"
-                className="quick-nav-item"
-                onClick={() => onSelectCategory('may-in')}
-              >
-                <span className="quick-nav-ico">
-                  <Zap size={13} />
-                </span>
-                Máy In &amp; Scan
-              </button>
-              <button
-                type="button"
-                className="quick-nav-item"
-                onClick={() => onSelectCategory('may-huy')}
-              >
-                <span className="quick-nav-ico">
-                  <ShieldCheck size={13} />
-                </span>
-                Máy Hủy &amp; UPS
-              </button>
-              <button
-                type="button"
-                className="quick-nav-item"
-                onClick={() => onScrollToSection('flash-sale-block')}
-              >
-                <span className="quick-nav-ico">
-                  <Zap size={13} />
-                </span>
-                Flash sale
-              </button>
-              <button
-                type="button"
-                className="quick-nav-item"
-                onClick={() => onOpenModal({ type: 'showrooms' })}
-              >
-                <span className="quick-nav-ico">
-                  <Globe size={13} />
-                </span>
-                Mua hàng Toàn Quốc
-              </button>
-              <button
-                type="button"
-                className="quick-nav-item"
+                className="trust-badge-item"
                 onClick={() => onOpenModal({ type: 'quick-quote' })}
               >
-                <span className="quick-nav-ico">
-                  <Building2 size={13} />
-                </span>
-                Ưu Đãi Doanh Nghiệp
+                <BadgeDollarSign size={16} color="#FFEF00" />
+                <span>Giá ưu đãi</span>
               </button>
               <button
                 type="button"
-                className="quick-nav-item"
-                onClick={() =>
-                  onOpenModal({
-                    type: 'policy',
-                    title: 'Chính sách bán hàng Tân Hồng Hà',
-                    body: [
-                      'Cam kết 100% sản phẩm chính hãng từ Fujifilm, Fuji Xerox, HP, Dell, Canon, Panasonic, Olivetti với đầy đủ CO/CQ và hóa đơn VAT.',
-                      'Hệ thống phân phối & bảo hành ủy quyền tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và hỗ trợ tận nơi 64 tỉnh thành.',
-                      'Hotline / Zalo tư vấn 24/7: 0913 383 837 · Email: contact@vpsgroup.vn · Chiết khấu ưu đãi riêng cho doanh nghiệp & dự án.',
-                    ],
-                  })
-                }
+                className="trust-badge-item"
+                onClick={() => onOpenModal({ type: 'showrooms' })}
               >
-                <span className="quick-nav-ico">
-                  <FileText size={13} />
-                </span>
-                Chính sách bán hàng
+                <Truck size={16} color="#FFEF00" />
+                <span>Miễn phí vận chuyển</span>
               </button>
               <button
                 type="button"
-                className="quick-nav-item"
-                onClick={() => onScrollToSection('news-block')}
+                className="trust-badge-item"
+                onClick={() => onOpenModal({ type: 'warranty' })}
               >
-                <span className="quick-nav-ico">
-                  <Newspaper size={13} />
-                </span>
-                Tin tức
+                <Award size={16} color="#FFEF00" />
+                <span>Bảo hành nơi sử dụng</span>
+              </button>
+              <button
+                type="button"
+                className="trust-badge-item"
+                onClick={() => onOpenModal({ type: 'showrooms' })}
+              >
+                <CreditCard size={16} color="#FFEF00" />
+                <span>Thanh toán linh hoạt</span>
               </button>
             </div>
+
+            {/* Right Angled Deal CTA */}
+            <button
+              type="button"
+              className="header-deal-cta"
+              onClick={() => onScrollToSection('flash-sale-block')}
+            >
+              <Flame size={15} fill="#FFEF00" color="#FFEF00" />
+              <span>DEAL GIỜ VÀNG ({PRODUCTS.length})</span>
+            </button>
           </div>
         </div>
       </header>
@@ -437,6 +469,20 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
             <div className="mobile-cat-drawer-list">
+              <button
+                type="button"
+                className="category-sidebar-item"
+                style={{ height: 38, fontSize: 13, fontWeight: 800, color: 'var(--ql-red)' }}
+                onClick={() => {
+                  setShowMobileCategories(false);
+                  onOpenAbout();
+                }}
+              >
+                <span className="cat-ico">
+                  <Building2 size={15} />
+                </span>
+                <span className="cat-name">Giới thiệu Công ty Tân Hồng Hà</span>
+              </button>
               {CATEGORIES.map((cat) => (
                 <button
                   key={`mob-${cat.id}`}
@@ -463,11 +509,7 @@ export const Header: React.FC<HeaderProps> = ({
       {isSticky && (
         <div className="sticky-header">
           <div className="container-1240 sticky-header-inner">
-            <button
-              type="button"
-              className="brand-logo-btn"
-              onClick={onGoHome}
-            >
+            <button type="button" className="brand-logo-btn" onClick={onGoHome}>
               <div className="brand-logo-badge" style={{ width: 36, height: 36, padding: 4 }}>
                 <img src={COMPANY.logo} alt="Tân Hồng Hà" />
               </div>
@@ -510,7 +552,9 @@ export const Header: React.FC<HeaderProps> = ({
                     top: '44px',
                     left: 0,
                     zIndex: 210,
-                    width: 225,
+                    width: 248,
+                    maxHeight: '75vh',
+                    overflowY: 'auto',
                   }}
                 >
                   {CATEGORIES.map((cat) => (
@@ -540,6 +584,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <input
                 type="text"
+                maxLength={120}
                 className="header-search-input"
                 placeholder="Tìm kiếm sản phẩm..."
                 value={searchQuery}

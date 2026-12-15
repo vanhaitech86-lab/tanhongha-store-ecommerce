@@ -52,10 +52,14 @@ const CATEGORY_LABELS: Record<string, string> = {
   'bo-luu-dien': 'Bộ Lưu Điện UPS',
   'may-cham-cong': 'Máy Chấm Công',
   'thiet-bi-vien-thong': 'Thiết Bị Viễn Thông',
-  'may-dem-tien': 'Máy Đếm Tiền - Ngân Hàng',
-  'cho-thue': 'Cho Thuê Máy Photocopy',
+  'may-dem-tien': 'Máy In Olivetti',
+  'cho-thue': 'Cho Thuê & Bảo Trì Máy VP',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
   'phan-mem': 'Phần Mềm Bản Quyền',
+  'dien-thoai-tablet': 'Điện thoại, Tablet & Phụ kiện',
+  'trinh-chieu': 'Thiết bị trình chiếu, Phụ kiện',
+  'camera-smarthome': 'Camera & SmartHome',
+  'ma-vach': 'Thiết bị siêu thị, mã vạch',
 };
 
 export const ProductDetailView: React.FC<ProductDetailViewProps> = ({

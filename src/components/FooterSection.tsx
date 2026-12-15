@@ -100,10 +100,19 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 rel="noopener noreferrer"
                 className="social-circle-link"
                 style={{ background: '#B60000' }}
-                title="Bản đồ Trụ sở Tân Hồng Hà"
+                title="Mở bản đồ Trụ sở Tân Hồng Hà trên Google Maps"
               >
                 <MapPin size={17} />
               </a>
+            </div>
+            <div className="footer-map-embed-wrap">
+              <iframe
+                title="Bản đồ Trụ sở chính Công ty Cổ phần Tập đoàn Đầu tư Tân Hồng Hà - Số 10 Hồ Xuân Hương, Hai Bà Trưng, Hà Nội"
+                src="https://maps.google.com/maps?q=S%E1%BB%91+10+H%E1%BB%93+Xu%C3%A2n+H%C6%B0%C6%A1ng,+Nguy%E1%BB%85n+Du,+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
 

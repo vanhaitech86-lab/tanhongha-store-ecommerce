@@ -186,6 +186,8 @@ export function App() {
             <>
               <HeroSection
                 onSelectCategory={handleSelectCategory}
+                onOpenAbout={handleOpenAbout}
+                onOpenModal={setModal}
               />
 
               <FlashSaleSection

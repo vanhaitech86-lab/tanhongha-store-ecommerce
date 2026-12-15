@@ -3,17 +3,15 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
-  Printer,
-  Laptop,
-  Truck,
   Sparkles,
   CheckCircle2,
   ShieldCheck,
   Box,
+  Building2,
+  PhoneCall,
 } from 'lucide-react';
-import { CATEGORIES } from '../data/categories';
 import { COMPANY } from '../data/company';
-import { CategoryIcon } from './CategoryIcon';
+import { ActiveModal } from '../types';
 import { Tilt3DCard } from './Tilt3DCard';
 
 const Hero3DCanvas = lazy(() =>
@@ -22,6 +20,8 @@ const Hero3DCanvas = lazy(() =>
 
 interface HeroSectionProps {
   onSelectCategory: (catId: string, subQuery?: string) => void;
+  onOpenAbout: () => void;
+  onOpenModal: (modal: ActiveModal) => void;
 }
 
 interface HeroSlideItem {
@@ -117,8 +117,9 @@ const HERO_SLIDES: HeroSlideItem[] = [
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectCategory,
+  onOpenAbout,
+  onOpenModal,
 }) => {
-  const [hoveredCatId, setHoveredCatId] = useState<string | null>(null);
   const [slideIdx, setSlideIdx] = useState(0);
 
   useEffect(() => {
@@ -128,443 +129,245 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => window.clearInterval(t);
   }, []);
 
-  const hoveredCat = CATEGORIES.find((c) => c.id === hoveredCatId) || null;
   const slide = HERO_SLIDES[slideIdx];
 
   return (
-    <>
-      <section
-        className="hero-grid"
-        onMouseLeave={() => setHoveredCatId(null)}
-      >
-        {/* Left Luxurious 12-Item Category Sidebar */}
-        <aside className="category-sidebar category-sidebar-lux" aria-label="Danh mục sản phẩm">
-          {CATEGORIES.map((cat) => (
+    <section className="hero-wide-section">
+      {/* Image 4 Style: Clean Full-Width 2-Column Hero Banner */}
+      <div className="hero-wide-2col">
+        {/* LEFT (~62%): Panoramic 3D WebGL + Motion HP Product Carousel */}
+        <div className="hero-wide-left">
+          <div className="hero-slider-box hero-slider-3d hero-slider-wide">
+            <div className="hero-slide hero-slide-visual" style={{ background: slide.bg }}>
+              <Suspense fallback={null}>
+                <Hero3DCanvas accentHex={slide.accentHex} />
+              </Suspense>
+
+              <div className="hero-slide-topbar" style={{ position: 'relative', zIndex: 2 }}>
+                <div className="hero-slide-kicker">
+                  <Sparkles size={13} />
+                  <span>{slide.badge}</span>
+                </div>
+                <div className="hero-slide-brand-pill">
+                  <Box size={13} color="#B60000" />
+                  <span>3D SHOWCASE · {COMPANY.groupName}</span>
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={slide.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="hero-visual-grid"
+                  style={{ position: 'relative', zIndex: 2 }}
+                >
+                  <div className="hero-visual-copy">
+                    <div className="hero-slide-title hero-visual-title">
+                      {slide.titleLine1}
+                      <br />
+                      <span style={{ color: '#FFEF00' }}>{slide.titleLine2}</span>
+                    </div>
+                    <p className="hero-visual-sub">{slide.subtitle}</p>
+
+                    <ul className="hero-visual-specs">
+                      {slide.specs.map((sp) => (
+                        <li key={sp}>
+                          <CheckCircle2 size={13} color="#FFEF00" style={{ flexShrink: 0 }} />
+                          <span>{sp}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="hero-visual-cta-row">
+                      <div className="hero-price-pill">
+                        <strong>{slide.priceTag}</strong>
+                        <span>{slide.priceNote}</span>
+                      </div>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.04 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="hero-cta-btn"
+                        onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
+                      >
+                        {slide.ctaLabel} →
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  <div className="hero-visual-stage">
+                    <Tilt3DCard
+                      maxTilt={11}
+                      className="hero-3d-frame-wrap"
+                      onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
+                    >
+                      <div className="hero-main-img-frame">
+                        <img src={slide.mainImg} alt={slide.mainImgAlt} />
+                      </div>
+                      {slide.secondaryImg && (
+                        <div className="hero-secondary-img-chip">
+                          <img src={slide.secondaryImg} alt={slide.secondaryLabel || 'HP'} />
+                          {slide.secondaryLabel && <span>{slide.secondaryLabel}</span>}
+                        </div>
+                      )}
+                    </Tilt3DCard>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
             <button
-              key={cat.id}
               type="button"
-              className={`category-sidebar-item category-sidebar-lux-item ${hoveredCatId === cat.id ? 'active' : ''}`}
-              onMouseEnter={() => setHoveredCatId(cat.id)}
-              onMouseMove={() => {
-                if (hoveredCatId !== cat.id) setHoveredCatId(cat.id);
-              }}
-              onClick={() => onSelectCategory(cat.id)}
+              className="hero-arrow-btn"
+              style={{ left: 10 }}
+              aria-label="Slide trước"
+              onClick={() =>
+                setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+              }
             >
-              <span className="cat-ico">
-                <CategoryIcon iconKey={cat.iconKey} size={15} />
-              </span>
-              <span className="cat-name">{cat.name}</span>
-              <ChevronRight size={13} className="cat-chevron" aria-hidden="true" />
+              <ChevronLeft size={18} />
             </button>
-          ))}
-        </aside>
-
-        {/* Glassmorphic Mega Menu Panel on Hover */}
-        <AnimatePresence>
-          {hoveredCat && (
-            <motion.div
-              key={hoveredCat.id}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -4 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="mega-menu-panel mega-menu-glass"
-              onMouseEnter={() => setHoveredCatId(hoveredCat.id)}
-              onMouseLeave={() => setHoveredCatId(null)}
+            <button
+              type="button"
+              className="hero-arrow-btn"
+              style={{ right: 10 }}
+              aria-label="Slide tiếp theo"
+              onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
             >
-              {hoveredCat.megaMenu.map((col) => (
-                <div key={col.title}>
-                  <h4 className="mega-col-title">
-                    {col.title}
-                    {col.isNew && <span className="badge-new-pill">HOT</span>}
-                  </h4>
-                  <ul className="mega-col-list">
-                    {col.links.map((lk) => (
-                      <li key={lk.label}>
-                        <button
-                          type="button"
-                          className="mega-col-link"
-                          onClick={() => {
-                            setHoveredCatId(null);
-                            onSelectCategory(lk.catId || hoveredCat.id, lk.query);
-                          }}
-                        >
-                          {lk.label}
-                          {lk.isNew && <span className="badge-new-pill">NEW</span>}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Right Hero 3D Showcase Banners Container */}
-        <div className="hero-banners-area">
-          <div className="hero-top-row">
-            {/* Center Main Interactive 3D WebGL + Motion HP Carousel */}
-            <div>
-              <div className="hero-slider-box hero-slider-3d">
-                <div className="hero-slide hero-slide-visual" style={{ background: slide.bg }}>
-                  {/* Real-time Three.js WebGL 3D Canvas (lazy-loaded for fast initial paint) */}
-                  <Suspense fallback={null}>
-                    <Hero3DCanvas accentHex={slide.accentHex} />
-                  </Suspense>
-
-                  {/* Top Badge Strip */}
-                  <div className="hero-slide-topbar" style={{ position: 'relative', zIndex: 2 }}>
-                    <div className="hero-slide-kicker">
-                      <Sparkles size={13} />
-                      <span>{slide.badge}</span>
-                    </div>
-                    <div className="hero-slide-brand-pill">
-                      <Box size={13} color="#B60000" />
-                      <span>3D SHOWCASE · {COMPANY.groupName}</span>
-                    </div>
-                  </div>
-
-                  {/* Animated 2-Column Showcase Body */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={slide.id}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="hero-visual-grid"
-                      style={{ position: 'relative', zIndex: 2 }}
-                    >
-                      <div className="hero-visual-copy">
-                        <div className="hero-slide-title hero-visual-title">
-                          {slide.titleLine1}
-                          <br />
-                          <span style={{ color: '#FFEF00' }}>{slide.titleLine2}</span>
-                        </div>
-                        <p className="hero-visual-sub">{slide.subtitle}</p>
-
-                        <ul className="hero-visual-specs">
-                          {slide.specs.map((sp) => (
-                            <li key={sp}>
-                              <CheckCircle2 size={13} color="#FFEF00" style={{ flexShrink: 0 }} />
-                              <span>{sp}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="hero-visual-cta-row">
-                          <div className="hero-price-pill">
-                            <strong>{slide.priceTag}</strong>
-                            <span>{slide.priceNote}</span>
-                          </div>
-                          <motion.button
-                            type="button"
-                            whileHover={{ scale: 1.04 }}
-                            whileTap={{ scale: 0.97 }}
-                            className="hero-cta-btn"
-                            onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
-                          >
-                            {slide.ctaLabel} →
-                          </motion.button>
-                        </div>
-                      </div>
-
-                      <div className="hero-visual-stage">
-                        <Tilt3DCard
-                          maxTilt={11}
-                          className="hero-3d-frame-wrap"
-                          onClick={() => onSelectCategory(slide.actionCat, slide.actionQuery)}
-                        >
-                          <div className="hero-main-img-frame">
-                            <img src={slide.mainImg} alt={slide.mainImgAlt} />
-                          </div>
-                          {slide.secondaryImg && (
-                            <div className="hero-secondary-img-chip">
-                              <img src={slide.secondaryImg} alt={slide.secondaryLabel || 'HP'} />
-                              {slide.secondaryLabel && <span>{slide.secondaryLabel}</span>}
-                            </div>
-                          )}
-                        </Tilt3DCard>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <button
-                  type="button"
-                  className="hero-arrow-btn"
-                  style={{ left: 10 }}
-                  aria-label="Slide trước"
-                  onClick={() =>
-                    setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-                  }
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="hero-arrow-btn"
-                  style={{ right: 10 }}
-                  aria-label="Slide tiếp theo"
-                  onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-
-              <div className="hero-dots-bar">
-                {HERO_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-label={`Chuyển slide ${idx + 1}`}
-                    className={`hero-dot ${slideIdx === idx ? 'active' : ''}`}
-                    onClick={() => setSlideIdx(idx)}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Right 2 Stacked 3D Tilt HP Product Promo Cards */}
-            <div className="hero-right-stack">
-              <Tilt3DCard maxTilt={8} className="hero-side-tilt">
-                <button
-                  type="button"
-                  className="hero-side-promo"
-                  style={{
-                    background: 'linear-gradient(135deg, #7C0A0A 0%, #B60000 55%, #0C2F6C 100%)',
-                    width: '100%',
-                    height: '100%',
-                  }}
-                  onClick={() => onSelectCategory('may-in', '108w')}
-                >
-                  <div>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        background: '#FFEF00',
-                        color: '#820000',
-                        fontSize: 10,
-                        fontWeight: 900,
-                        padding: '2px 7px',
-                        borderRadius: 4,
-                        marginBottom: 6,
-                      }}
-                    >
-                      WIFI + USB · CHÍNH HÃNG
-                    </span>
-                    <div style={{ fontSize: 18, fontWeight: 900, color: '#FFEF00', lineHeight: 1.08 }}>
-                      MÁY IN HP 108W
-                    </div>
-                    <div style={{ fontSize: 11.5, color: '#fff', marginTop: 4 }}>20 trang/phút · A4</div>
-                    <div
-                      style={{
-                        marginTop: 5,
-                        background: '#fff',
-                        color: '#B60000',
-                        fontWeight: 900,
-                        fontSize: 14,
-                        padding: '3px 10px',
-                        borderRadius: 999,
-                        display: 'inline-block',
-                      }}
-                    >
-                      3.050.000 đ
-                    </div>
-                  </div>
-                  <img
-                    src="./images/tanhongha/hp-108w.jpg"
-                    alt="Máy in HP Laser 108w"
-                    style={{
-                      width: 112,
-                      height: 112,
-                      objectFit: 'cover',
-                      borderRadius: 10,
-                      background: '#fff',
-                      border: '2px solid rgba(255,255,255,0.85)',
-                      flexShrink: 0,
-                      boxShadow: '0 8px 18px rgba(0,0,0,0.28)',
-                    }}
-                  />
-                </button>
-              </Tilt3DCard>
-
-              <Tilt3DCard maxTilt={8} className="hero-side-tilt">
-                <button
-                  type="button"
-                  className="hero-side-promo"
-                  style={{
-                    background: 'linear-gradient(135deg, #091B3F 0%, #820000 60%, #B60000 100%)',
-                    width: '100%',
-                    height: '100%',
-                  }}
-                  onClick={() => onSelectCategory('may-huy', 'HP')}
-                >
-                  <div>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        background: '#FFEF00',
-                        color: '#0C2F6C',
-                        fontSize: 10,
-                        fontWeight: 900,
-                        padding: '2px 7px',
-                        borderRadius: 4,
-                        marginBottom: 6,
-                      }}
-                    >
-                      BẢO MẬT P-4 · 110 TỜ
-                    </span>
-                    <div style={{ fontSize: 18, fontWeight: 900, color: '#fff', lineHeight: 1.08 }}>
-                      MÁY HỦY HP
-                    </div>
-                    <div style={{ fontSize: 11.5, color: '#FFEF00', marginTop: 4 }}>HP W23120CC Tự động</div>
-                    <div
-                      style={{
-                        marginTop: 5,
-                        background: '#FFEF00',
-                        color: '#820000',
-                        fontWeight: 900,
-                        fontSize: 13.5,
-                        padding: '3px 10px',
-                        borderRadius: 999,
-                        display: 'inline-block',
-                      }}
-                    >
-                      10.000.000 đ
-                    </div>
-                  </div>
-                  <img
-                    src="./images/tanhongha/hp-w23120cc-shredder.jpg"
-                    alt="Máy hủy tài liệu HP W23120CC"
-                    style={{
-                      width: 112,
-                      height: 112,
-                      objectFit: 'contain',
-                      borderRadius: 10,
-                      background: '#fff',
-                      padding: 4,
-                      flexShrink: 0,
-                      boxShadow: '0 8px 18px rgba(0,0,0,0.28)',
-                    }}
-                  />
-                </button>
-              </Tilt3DCard>
-            </div>
+              <ChevronRight size={18} />
+            </button>
           </div>
 
-          {/* Bottom 3 Elevated Promo Cards */}
-          <div className="hero-bottom-3">
-            <motion.button
-              type="button"
-              whileHover={{ y: -3, scale: 1.01 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="hero-bottom-card"
-              style={{
-                background: 'linear-gradient(135deg, #820000 0%, #B60000 70%, #0C2F6C 100%)',
-              }}
-              onClick={() => onSelectCategory('may-photocopy')}
-            >
-              <div>
-                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15 }}>
-                  MÁY PHOTOCOPY A3
-                  <br />
-                  HP · CANON · FUJIFILM
-                </div>
-                <div
-                  style={{
-                    marginTop: 6,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    background: '#fff',
-                    color: '#B60000',
-                    fontWeight: 900,
-                    fontSize: 12.5,
-                    padding: '3px 10px',
-                    borderRadius: 6,
-                  }}
-                >
-                  <ShieldCheck size={14} />
-                  GIÁ ĐẠI LÝ B2B
-                </div>
-              </div>
-              <Printer size={40} color="#FFEF00" />
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileHover={{ y: -3, scale: 1.01 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="hero-bottom-card"
-              style={{
-                background: 'linear-gradient(135deg, #0C2F6C 0%, #820000 65%, #B60000 100%)',
-              }}
-              onClick={() => onSelectCategory('laptop-van-phong')}
-            >
-              <div>
-                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15, color: '#FFEF00' }}>
-                  LAPTOP DOANH NGHIỆP
-                </div>
-                <div style={{ fontSize: 11.5, color: '#fff', marginTop: 2 }}>
-                  Dell Latitude · HP EliteBook · ProBook
-                </div>
-                <div
-                  style={{
-                    marginTop: 6,
-                    background: '#fff',
-                    color: '#820000',
-                    fontWeight: 900,
-                    fontSize: 13.5,
-                    padding: '3px 10px',
-                    borderRadius: 6,
-                    display: 'inline-block',
-                  }}
-                >
-                  CHỈ TỪ 19.500K
-                </div>
-              </div>
-              <Laptop size={40} color="#FFEF00" />
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileHover={{ y: -3, scale: 1.01 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="hero-bottom-card"
-              style={{
-                background: 'linear-gradient(135deg, #B60000 0%, #820000 55%, #0C2F6C 100%)',
-              }}
-              onClick={() => onSelectCategory('cho-thue')}
-            >
-              <div>
-                <div style={{ fontSize: 15.5, fontWeight: 900, lineHeight: 1.15 }}>
-                  CHO THUÊ &amp; BẢO TRÌ
-                </div>
-                <div style={{ fontSize: 11.5, color: '#FFEF00', marginTop: 2 }}>
-                  50+ kỹ sư chứng nhận · 64 tỉnh thành
-                </div>
-                <div
-                  style={{
-                    marginTop: 6,
-                    background: '#FFEF00',
-                    color: '#820000',
-                    fontWeight: 900,
-                    fontSize: 13.5,
-                    padding: '3px 10px',
-                    borderRadius: 6,
-                    display: 'inline-block',
-                  }}
-                >
-                  HOTLINE 0913 383 837
-                </div>
-              </div>
-              <Truck size={40} color="#fff" />
-            </motion.button>
+          <div className="hero-dots-bar">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                aria-label={`Chuyển slide ${idx + 1}`}
+                className={`hero-dot ${slideIdx === idx ? 'active' : ''}`}
+                onClick={() => setSlideIdx(idx)}
+              />
+            ))}
           </div>
         </div>
-      </section>
-    </>
+
+        {/* RIGHT (~38%): Corporate B2B Enterprise Policy Banner (Image 4 Right Card) */}
+        <Tilt3DCard maxTilt={6} className="hero-b2b-tilt">
+          <div className="hero-b2b-card">
+            <div className="hero-b2b-top">
+              <div className="hero-b2b-brand">
+                <img src={COMPANY.logo} alt="Tân Hồng Hà Group" />
+                <div>
+                  <strong>{COMPANY.groupName}</strong>
+                  <span>Uy tín 30+ năm · Từ 1996</span>
+                </div>
+              </div>
+              <span className="hero-b2b-pill">45% THỊ PHẦN</span>
+            </div>
+
+            <div className="hero-b2b-headline">
+              <div className="hero-b2b-eyebrow">CHÍNH SÁCH KHÁCH HÀNG</div>
+              <div className="hero-b2b-ribbon">DOANH NGHIỆP</div>
+              <div className="hero-b2b-sub">ƯU ĐÃI DỰ ÁN &amp; CHIẾT KHẤU HẤP DẪN</div>
+            </div>
+
+            <div className="hero-b2b-visual">
+              <img
+                src="./images/tanhongha/about-business.png"
+                alt="Đội ngũ Tập đoàn Đầu tư Tân Hồng Hà phục vụ khách hàng doanh nghiệp"
+              />
+              <div className="hero-b2b-badges">
+                <span><ShieldCheck size={13} /> Đầy đủ CO/CQ &amp; VAT</span>
+                <span><PhoneCall size={13} /> Hotline: {COMPANY.primaryHotline}</span>
+              </div>
+            </div>
+
+            <div className="hero-b2b-actions">
+              <button
+                type="button"
+                className="hero-b2b-btn-primary"
+                onClick={() => onOpenModal({ type: 'quick-quote' })}
+              >
+                Nhận báo giá B2B
+              </button>
+              <button
+                type="button"
+                className="hero-b2b-btn-secondary"
+                onClick={onOpenAbout}
+              >
+                <Building2 size={14} />
+                Giới thiệu Công ty
+              </button>
+            </div>
+          </div>
+        </Tilt3DCard>
+      </div>
+
+      {/* Quick 4-Card Featured HP & Olivetti Showcase Strip */}
+      <div className="hero-quick-4-grid">
+        <motion.button
+          type="button"
+          whileHover={{ y: -3 }}
+          className="hero-mini-banner"
+          style={{ background: 'linear-gradient(135deg, #091B3F 0%, #820000 100%)' }}
+          onClick={() => onSelectCategory('may-photocopy', 'HP')}
+        >
+          <div className="hero-mini-text">
+            <span className="hero-mini-tag">PHOTOCOPY A3</span>
+            <strong>MÁY PHOTO HP</strong>
+            <small>E731dn · E826dn · Giá dự án</small>
+          </div>
+          <img src="./images/tanhongha/hp-mfp-e826dn.png" alt="Máy Photocopy HP" />
+        </motion.button>
+
+        <motion.button
+          type="button"
+          whileHover={{ y: -3 }}
+          className="hero-mini-banner"
+          style={{ background: 'linear-gradient(135deg, #820000 0%, #B60000 60%, #0C2F6C 100%)' }}
+          onClick={() => onSelectCategory('may-in', '108w')}
+        >
+          <div className="hero-mini-text">
+            <span className="hero-mini-tag">WIFI + USB</span>
+            <strong>MÁY IN HP 108W</strong>
+            <small>Chỉ từ 3.050.000 đ · Giảm 10%</small>
+          </div>
+          <img src="./images/tanhongha/hp-108w.jpg" alt="Máy in HP Laser 108w" />
+        </motion.button>
+
+        <motion.button
+          type="button"
+          whileHover={{ y: -3 }}
+          className="hero-mini-banner"
+          style={{ background: 'linear-gradient(135deg, #0C2F6C 0%, #9E0000 100%)' }}
+          onClick={() => onSelectCategory('may-huy', 'HP')}
+        >
+          <div className="hero-mini-text">
+            <span className="hero-mini-tag">BẢO MẬT P-4</span>
+            <strong>MÁY HỦY HP</strong>
+            <small>W23120CC · Tự động 110 tờ</small>
+          </div>
+          <img src="./images/tanhongha/hp-w23120cc-shredder.jpg" alt="Máy hủy HP W23120CC" />
+        </motion.button>
+
+        <motion.button
+          type="button"
+          whileHover={{ y: -3 }}
+          className="hero-mini-banner"
+          style={{ background: 'linear-gradient(135deg, #7C0A0A 0%, #091B3F 100%)' }}
+          onClick={() => onSelectCategory('may-dem-tien')}
+        >
+          <div className="hero-mini-text">
+            <span className="hero-mini-tag">NGÂN HÀNG · B2B</span>
+            <strong>MÁY IN OLIVETTI</strong>
+            <small>PR2 Plus &amp; Cho thuê 64 tỉnh</small>
+          </div>
+          <img src="./images/tanhongha/news-vietoffice-2025.jpg" alt="Máy in Olivetti PR2 Plus" />
+        </motion.button>
+      </div>
+    </section>
   );
 };
