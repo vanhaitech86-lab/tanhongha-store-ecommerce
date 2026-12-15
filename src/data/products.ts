@@ -86,11 +86,39 @@ export function getProductsBySidebarCategory(categoryId: string): Product[] {
   }
   if (categoryId === 'may-dem-tien') {
     return PRODUCTS.filter(
-      (p) => p.brand.toLowerCase() === 'olivetti' || p.categoryId === 'may-dem-tien',
+      (p) =>
+        p.brand.toLowerCase() === 'olivetti' ||
+        p.categoryId === 'may-dem-tien' ||
+        p.categoryId === 'bo-luu-dien' ||
+        p.categoryId === 'may-cham-cong' ||
+        p.categoryId === 'thiet-bi-vien-thong',
     );
   }
   if (categoryId === 'cho-thue') {
     return PRODUCTS.filter((p) => p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu');
+  }
+  if (categoryId === 'dich-vu') {
+    return PRODUCTS.filter((p) => p.categoryId === 'dich-vu' || p.categoryId === 'cho-thue');
+  }
+  if (categoryId === 'laptop-gaming') {
+    const gamingLaptops = PRODUCTS.filter(
+      (p) =>
+        p.categoryId === 'laptop-van-phong' &&
+        /gaming|rtx|tuf|rog|msi|legion|nitro|victus|đồ họa|ultra 7/i.test(
+          `${p.name} ${p.specSummary || ''}`,
+        ),
+    );
+    return gamingLaptops.length > 0
+      ? gamingLaptops
+      : PRODUCTS.filter((p) => p.categoryId === 'laptop-van-phong');
+  }
+  if (categoryId === 'pc-van-phong') {
+    return PRODUCTS.filter((p) => p.categoryId === 'pc-dong-bo' || p.categoryId === 'pc-ai');
+  }
+  if (categoryId === 'mang-camera') {
+    return PRODUCTS.filter(
+      (p) => p.categoryId === 'mang-camera' || p.categoryId === 'camera-smarthome',
+    );
   }
 
   const exact = PRODUCTS.filter((p) => p.categoryId === categoryId);

@@ -1,55 +1,76 @@
 import { CategoryBlockConfig, CategoryItem } from '../types';
 
 export const CATEGORIES: CategoryItem[] = [
-  // 1. Thiết bị văn phòng (Full 8-column Mega Menu)
+  // 1. Máy Photocopy Chính Hãng
   {
-    id: 'thiet-bi-van-phong',
-    name: 'Thiết Bị Văn Phòng',
+    id: 'may-photocopy',
+    name: 'Máy Photocopy Chính Hãng',
+    iconKey: 'copy',
+    megaMenu: [
+      {
+        title: 'Máy Photocopy Theo Hãng',
+        isNew: true,
+        links: [
+          { label: 'Máy Photocopy HP Managed MFP E731dn / E826dn', catId: 'may-photocopy', query: 'HP', isNew: true },
+          { label: 'Máy Photocopy Canon iR2224N / iR2425 / iR2925i / C3226i', catId: 'may-photocopy', query: 'Canon', isNew: true },
+          { label: 'Máy Photocopy FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: 'Fujifilm' },
+          { label: 'Máy Photocopy Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'Fuji Xerox' },
+        ],
+      },
+      {
+        title: 'Theo Nhu Cầu & Tốc Độ',
+        links: [
+          { label: 'Máy Photocopy Văn Phòng (20 – 35 trang/phút)', catId: 'may-photocopy' },
+          { label: 'Máy Photocopy Công Suất Lớn (45 – 65 trang/phút)', catId: 'may-photocopy', query: '5570' },
+          { label: 'Máy Photocopy Màu Doanh Nghiệp', catId: 'may-photocopy', query: 'C3226i' },
+          { label: 'Tất cả Thiết Bị Văn Phòng', catId: 'thiet-bi-van-phong' },
+        ],
+      },
+      {
+        title: 'Vật Tư & Dịch Vụ Đi Kèm',
+        links: [
+          { label: 'Mực & Khay Giấy Chính Hãng', catId: 'vat-tu-may-photo' },
+          { label: 'Cho Thuê Máy Photocopy 64 Tỉnh Thành', catId: 'cho-thue', isNew: true },
+          { label: 'Bảo Trì Toàn Phần & Bảo Hành Ủy Quyền', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+  // 2. Máy In Văn Phòng
+  {
+    id: 'may-in',
+    name: 'Máy In Văn Phòng',
     iconKey: 'printer',
     megaMenu: [
       {
-        title: 'Máy in theo nhu cầu',
+        title: 'Máy In Theo Nhu Cầu',
         links: [
           { label: 'Máy in laser đen trắng', catId: 'may-in', query: 'laser' },
           { label: 'Máy in đa năng (In · Scan · Copy)', catId: 'may-in', query: 'đa năng' },
           { label: 'Máy in đảo mặt tự động (Duplex)', catId: 'may-in', query: 'đảo mặt' },
-          { label: 'Máy in WiFi không dây', catId: 'may-in', query: 'WiFi' },
-          { label: 'Máy in kim / Máy in Olivetti', catId: 'may-dem-tien', isNew: true },
+          { label: 'Máy in WiFi không dây (HP 108w)', catId: 'may-in', query: 'WiFi', isNew: true },
           { label: 'Máy in doanh nghiệp, văn phòng', catId: 'may-in' },
         ],
       },
       {
-        title: 'Máy in theo hãng',
+        title: 'Máy In Theo Hãng',
         links: [
-          { label: 'Máy in HP Chính Hãng', catId: 'may-in', query: 'HP' },
+          { label: 'Máy in HP Chính Hãng', catId: 'may-in', query: 'HP', isNew: true },
           { label: 'Máy in Canon Chính Hãng', catId: 'may-in', query: 'Canon' },
           { label: 'Máy in Brother Chính Hãng', catId: 'may-in', query: 'Brother' },
-          { label: 'Máy in Olivetti Italia', catId: 'may-dem-tien' },
+          { label: 'Máy in kim Olivetti Italia', catId: 'may-dem-tien', query: 'Olivetti' },
         ],
       },
+    ],
+  },
+  // 3. Máy Hủy Tài Liệu
+  {
+    id: 'may-huy',
+    name: 'Máy Hủy Tài Liệu',
+    iconKey: 'scissors',
+    megaMenu: [
       {
-        title: 'Máy quét - Máy scan',
-        isNew: true,
-        links: [
-          { label: 'Máy Scan 2 mặt tự động', catId: 'may-scan', query: '2 mặt', isNew: true },
-          { label: 'Máy Scan Canon Lide / DR', catId: 'may-scan', query: 'Canon' },
-          { label: 'Máy Scan Epson Chính Hãng', catId: 'may-scan', query: 'Epson' },
-          { label: 'Máy Scan Brother ADS WiFi', catId: 'may-scan', query: 'Brother' },
-        ],
-      },
-      {
-        title: 'Mực in & Phụ kiện chính hãng',
-        links: [
-          { label: 'Mực máy in HP Chính Hãng', catId: 'vat-tu-may-photo', query: 'HP' },
-          { label: 'Mực máy photo Canon NPG', catId: 'vat-tu-may-photo', query: 'Canon' },
-          { label: 'Mực máy in Brother TNB027', catId: 'vat-tu-may-photo', query: 'Brother' },
-          { label: 'Mực máy in Epson Chính Hãng', catId: 'vat-tu-may-photo', query: 'Epson' },
-          { label: 'Mực & Khay giấy Fuji Xerox', catId: 'vat-tu-may-photo', query: 'Fuji Xerox' },
-          { label: 'Giấy in A4 Double A & Mực đổ', catId: 'vat-tu-may-photo', query: 'Giấy' },
-        ],
-      },
-      {
-        title: 'Máy hủy tài liệu',
+        title: 'Máy Hủy Tài Liệu Chính Hãng',
         isNew: true,
         links: [
           { label: 'Máy hủy tài liệu HP W23120CC / W2010MC', catId: 'may-huy', query: 'HP', isNew: true },
@@ -58,85 +79,107 @@ export const CATEGORIES: CategoryItem[] = [
           { label: 'Máy hủy tài liệu Silicon / Magitech / EBA', catId: 'may-huy' },
         ],
       },
-      {
-        title: 'Máy Photocopy & Phụ kiện',
-        isNew: true,
-        links: [
-          { label: 'Máy Photocopy HP Managed MFP', catId: 'may-photocopy', query: 'HP', isNew: true },
-          { label: 'Máy Photocopy Canon iR Series', catId: 'may-photocopy', query: 'Canon', isNew: true },
-          { label: 'Máy Photocopy FujiFilm Apeos', catId: 'may-photocopy', query: 'Fujifilm' },
-          { label: 'Máy Photocopy Fuji Xerox', catId: 'may-photocopy', query: 'Fuji Xerox' },
-          { label: 'Cho thuê & Bảo trì Máy Photocopy', catId: 'cho-thue' },
-        ],
-      },
-      {
-        title: 'Bộ lưu điện UPS',
-        isNew: true,
-        links: [
-          { label: 'Bộ lưu điện Online (Santak C3K)', catId: 'bo-luu-dien', query: 'Online', isNew: true },
-          { label: 'Bộ lưu điện Offline (Santak TG)', catId: 'bo-luu-dien', query: 'Offline' },
-          { label: 'Bộ lưu điện Line Interactive (APC / Prolink)', catId: 'bo-luu-dien', query: 'Line Interactive' },
-        ],
-      },
-      {
-        title: 'Máy chấm công & Viễn thông',
-        isNew: true,
-        links: [
-          { label: 'Máy chấm công Vân tay & Thẻ từ', catId: 'may-cham-cong', query: 'Vân tay', isNew: true },
-          { label: 'Máy chấm công Nhận diện khuôn mặt', catId: 'may-cham-cong', query: 'Khuôn mặt', isNew: true },
-          { label: 'Điện thoại cố định Panasonic', catId: 'thiet-bi-vien-thong' },
-          { label: 'Máy In Olivetti & Thiết bị Ngân hàng', catId: 'may-dem-tien' },
-        ],
-      },
     ],
   },
-  // 2. Máy Photocopy Chính Hãng
+  // 4. Máy Scan Tài Liệu
   {
-    id: 'may-photocopy',
-    name: 'Máy Photocopy & Phụ Kiện',
-    iconKey: 'copy',
+    id: 'may-scan',
+    name: 'Máy Scan Tài Liệu',
+    iconKey: 'scan',
     megaMenu: [
       {
-        title: 'Máy Photocopy Chính Hãng',
+        title: 'Máy Quét - Máy Scan Văn Phòng',
         isNew: true,
         links: [
-          { label: 'HP Managed MFP E731dn / E826dn', catId: 'may-photocopy', query: 'HP', isNew: true },
-          { label: 'Canon IR2224N / IR2425 / IR2925i / C3226i', catId: 'may-photocopy', query: 'Canon', isNew: true },
-          { label: 'FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: '5570' },
-          { label: 'Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'S2520' },
-        ],
-      },
-      {
-        title: 'Vật Tư & Cho Thuê Trọn Gói',
-        links: [
-          { label: 'Mực & Khay giấy Máy Photocopy', catId: 'vat-tu-may-photo' },
-          { label: 'Cho thuê Máy Photocopy 64 tỉnh thành', catId: 'cho-thue', isNew: true },
-          { label: 'Bảo trì toàn phần & Bảo hành ủy quyền', catId: 'dich-vu' },
+          { label: 'Máy Scan 2 mặt tự động (Duplex)', catId: 'may-scan', query: '2 mặt', isNew: true },
+          { label: 'Máy Scan Canon Lide / DR Series', catId: 'may-scan', query: 'Canon' },
+          { label: 'Máy Scan Epson Chính Hãng', catId: 'may-scan', query: 'Epson' },
+          { label: 'Máy Scan Brother ADS WiFi', catId: 'may-scan', query: 'Brother' },
         ],
       },
     ],
   },
-  // 3. Máy In Olivetti (Renamed per Image 3)
+  // 5. Máy In Olivetti - UPS - Ngân Hàng
   {
     id: 'may-dem-tien',
-    name: 'Máy In Olivetti',
-    iconKey: 'printer',
+    name: 'Máy In Olivetti - UPS - Ngân Hàng',
+    iconKey: 'banknote',
     megaMenu: [
       {
-        title: 'Máy In Sổ & Thiết Bị Ngân Hàng Olivetti',
+        title: 'Máy In Olivetti & Thiết Bị Ngân Hàng',
         isNew: true,
         links: [
           { label: 'Máy in kim chuyên dụng Olivetti PR2 Plus', catId: 'may-dem-tien', query: 'Olivetti', isNew: true },
-          { label: 'Máy đếm tiền & kiểm giả Ngân hàng (G&D / Uchida)', catId: 'may-dem-tien', query: 'đếm tiền' },
-          { label: 'Tất cả Máy In Văn Phòng HP · Canon · Brother', catId: 'may-in' },
+          { label: 'Thiết bị viễn thông & Điện thoại Panasonic', catId: 'thiet-bi-vien-thong' },
+        ],
+      },
+      {
+        title: 'Bộ Lưu Điện UPS & Máy Chấm Công',
+        links: [
+          { label: 'Bộ lưu điện Online (Santak C3K)', catId: 'bo-luu-dien', query: 'Online', isNew: true },
+          { label: 'Bộ lưu điện Offline & Line Interactive (APC / Santak)', catId: 'bo-luu-dien' },
+          { label: 'Máy chấm công Vân tay & Nhận diện khuôn mặt', catId: 'may-cham-cong' },
         ],
       },
     ],
   },
-  // 4. Laptop - Máy tính xách tay
+  // 6. Vật Tư, Mực In & Khay Giấy
+  {
+    id: 'vat-tu-may-photo',
+    name: 'Vật Tư, Mực In & Khay Giấy',
+    iconKey: 'package',
+    megaMenu: [
+      {
+        title: 'Mực In & Phụ Kiện Chính Hãng',
+        isNew: true,
+        links: [
+          { label: 'Mực máy in & máy photo HP Chính Hãng', catId: 'vat-tu-may-photo', query: 'HP' },
+          { label: 'Mực máy photo Canon NPG', catId: 'vat-tu-may-photo', query: 'Canon' },
+          { label: 'Mực máy in Brother TNB027', catId: 'vat-tu-may-photo', query: 'Brother' },
+          { label: 'Mực & Khay giấy Fuji Xerox / Epson', catId: 'vat-tu-may-photo', query: 'Fuji Xerox' },
+          { label: 'Giấy in A4 Double A & Mực đổ', catId: 'vat-tu-may-photo', query: 'Giấy' },
+        ],
+      },
+    ],
+  },
+  // 7. Cho Thuê Máy Photocopy
+  {
+    id: 'cho-thue',
+    name: 'Cho Thuê Máy Photocopy',
+    iconKey: 'refresh',
+    megaMenu: [
+      {
+        title: 'Dịch Vụ Cho Thuê Máy Photocopy 64 Tỉnh Thành',
+        isNew: true,
+        links: [
+          { label: 'Cho thuê Máy Photocopy màu & đen trắng trọn gói', catId: 'cho-thue', isNew: true },
+          { label: 'Miễn phí 100% mực in & vật tư thay thế', catId: 'cho-thue' },
+          { label: 'Tư vấn gói thuê doanh nghiệp (0913 383 837)', catId: 'cho-thue' },
+        ],
+      },
+    ],
+  },
+  // 8. Bảo Trì & Sửa Chữa Ủy Quyền
+  {
+    id: 'dich-vu',
+    name: 'Bảo Trì & Sửa Chữa Ủy Quyền',
+    iconKey: 'wrench',
+    megaMenu: [
+      {
+        title: 'Trung Tâm Dịch Vụ Kỹ Thuật Tân Hồng Hà',
+        isNew: true,
+        links: [
+          { label: 'Bảo trì toàn phần định kỳ (50+ kỹ sư hãng)', catId: 'dich-vu', isNew: true },
+          { label: 'Bảo hành ủy quyền Canon · HP · Fujifilm · Olivetti', catId: 'dich-vu' },
+          { label: 'Cung cấp máy thay thế dự phòng tận nơi', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+  // 9. Laptop Doanh Nghiệp - Văn Phòng
   {
     id: 'laptop-van-phong',
-    name: 'Laptop - Máy tính xách tay',
+    name: 'Laptop Doanh Nghiệp - Văn Phòng',
     iconKey: 'laptop',
     megaMenu: [
       {
@@ -146,124 +189,48 @@ export const CATEGORIES: CategoryItem[] = [
           { label: 'Dell Latitude 7450 (Ultra 7 · 32GB · BH 3 Năm)', catId: 'laptop-van-phong', query: 'Latitude', isNew: true },
           { label: 'HP EliteBook Ultra 14 G1q AI / 640 G11', catId: 'laptop-van-phong', query: 'EliteBook', isNew: true },
           { label: 'HP ProBook 440 G11 / OmniBook 5 Flip / 240 G10', catId: 'laptop-van-phong', query: 'HP' },
-        ],
-      },
-      {
-        title: 'Laptop Theo Hãng',
-        links: [
-          { label: 'Laptop Dell Chính Hãng', catId: 'laptop-van-phong', query: 'Dell' },
-          { label: 'Laptop HP Chính Hãng', catId: 'laptop-van-phong', query: 'HP' },
-          { label: 'Laptop ASUS / Lenovo / Acer / MSI', catId: 'laptop-van-phong' },
+          { label: 'Laptop ASUS / Lenovo / Acer Chính Hãng', catId: 'laptop-van-phong' },
         ],
       },
     ],
   },
-  // 5. Điện thoại, Tablet & Phụ kiện
+  // 10. Laptop Gaming - Đồ Họa
   {
-    id: 'dien-thoai-tablet',
-    name: 'Điện thoại, Tablet & Phụ kiện',
-    iconKey: 'smartphone',
+    id: 'laptop-gaming',
+    name: 'Laptop Gaming - Đồ Họa',
+    iconKey: 'gamepad',
     megaMenu: [
       {
-        title: 'Điện Thoại & Máy Tính Bảng Chính Hãng',
+        title: 'Laptop Hiệu Năng Cao · Đồ Họa · Gaming',
+        isNew: true,
         links: [
-          { label: 'Tất cả Điện thoại & Tablet', catId: 'dien-thoai-tablet' },
-          { label: 'Samsung / Xiaomi / Lenovo Tablet', catId: 'dien-thoai-tablet' },
+          { label: 'Tất cả Laptop Gaming & Đồ họa', catId: 'laptop-gaming', isNew: true },
+          { label: 'Laptop Core Ultra / RTX chuyên thiết kế', catId: 'laptop-van-phong' },
         ],
       },
     ],
   },
-  // 6. Sản phẩm Apple
+  // 11. Apple (MacBook · iPhone)
   {
     id: 'apple',
-    name: 'Sản phẩm Apple',
+    name: 'Apple (MacBook · iPhone)',
     iconKey: 'apple',
     megaMenu: [
       {
         title: 'Hệ Sinh Thái Apple Chính Hãng VN/A',
         isNew: true,
         links: [
-          { label: 'MacBook Air · MacBook Pro', catId: 'apple', query: 'MacBook', isNew: true },
+          { label: 'MacBook Air · MacBook Pro Chính Hãng', catId: 'apple', query: 'MacBook', isNew: true },
           { label: 'iPhone · iPad · Phụ kiện Apple', catId: 'apple' },
+          { label: 'Điện thoại, Tablet & Phụ kiện khác', catId: 'dien-thoai-tablet' },
         ],
       },
     ],
   },
-  // 7. PC AI - Trí tuệ nhân tạo
-  {
-    id: 'pc-ai',
-    name: 'PC AI - Trí tuệ nhân tạo',
-    iconKey: 'cpu',
-    megaMenu: [
-      {
-        title: 'Máy Tính & Workstation AI Chuyên Dụng',
-        isNew: true,
-        links: [
-          { label: 'Tất cả PC AI - Trí tuệ nhân tạo', catId: 'pc-ai', isNew: true },
-        ],
-      },
-    ],
-  },
-  // 8. PC Gaming, Đồ họa, Học tập
-  {
-    id: 'pc-gaming',
-    name: 'PC Gaming, Đồ họa, Học tập',
-    iconKey: 'monitor-play',
-    megaMenu: [
-      {
-        title: 'PC Gaming · Đồ Họa · Học Tập',
-        links: [
-          { label: 'Tất cả PC Gaming & Đồ họa', catId: 'pc-gaming' },
-        ],
-      },
-    ],
-  },
-  // 9. Linh kiện máy tính
-  {
-    id: 'linh-kien',
-    name: 'Linh kiện máy tính',
-    iconKey: 'circuit',
-    megaMenu: [
-      {
-        title: 'CPU · Mainboard · RAM · SSD · VGA',
-        links: [
-          { label: 'Tất cả Linh kiện máy tính', catId: 'linh-kien' },
-        ],
-      },
-    ],
-  },
-  // 10. Màn hình máy tính, giá treo
-  {
-    id: 'man-hinh',
-    name: 'Màn hình máy tính, giá treo',
-    iconKey: 'monitor',
-    megaMenu: [
-      {
-        title: 'Màn Hình Văn Phòng · Đồ Họa · Gaming',
-        links: [
-          { label: 'Tất cả Màn hình máy tính', catId: 'man-hinh' },
-        ],
-      },
-    ],
-  },
-  // 11. Gaming Gear, Bàn phím, Chuột
-  {
-    id: 'gaming-gear',
-    name: 'Gaming Gear, Bàn phím, Chuột',
-    iconKey: 'keyboard',
-    megaMenu: [
-      {
-        title: 'Bàn Phím · Chuột · Tai Nghe Chính Hãng',
-        links: [
-          { label: 'Tất cả Bàn phím, Chuột & Gear', catId: 'gaming-gear' },
-        ],
-      },
-    ],
-  },
-  // 12. PC đồng bộ, Workstation, Server
+  // 12. PC Đồng Bộ - Máy Chủ (Server)
   {
     id: 'pc-dong-bo',
-    name: 'PC đồng bộ, Workstation, Server',
+    name: 'PC Đồng Bộ - Máy Chủ (Server)',
     iconKey: 'server',
     megaMenu: [
       {
@@ -276,116 +243,134 @@ export const CATEGORIES: CategoryItem[] = [
       },
     ],
   },
-  // 13. Phần mềm bản quyền
+  // 13. PC Văn Phòng - Làm Việc
   {
-    id: 'phan-mem',
-    name: 'Phần mềm bản quyền',
-    iconKey: 'grid',
+    id: 'pc-van-phong',
+    name: 'PC Văn Phòng - Làm Việc',
+    iconKey: 'briefcase',
     megaMenu: [
       {
-        title: 'Windows · Office · Bảo Mật Bản Quyền',
+        title: 'Máy Tính Để Bàn Văn Phòng & Doanh Nghiệp',
         links: [
-          { label: 'Tất cả Phần mềm bản quyền', catId: 'phan-mem' },
+          { label: 'Tất cả PC Văn Phòng - Làm Việc', catId: 'pc-van-phong' },
+          { label: 'PC Đồng Bộ HP / Dell / Lenovo', catId: 'pc-dong-bo' },
         ],
       },
     ],
   },
-  // 14. Phụ kiện Laptop, PC, nghe nhìn
+  // 14. PC AI Local - Trí Tuệ Nhân Tạo
   {
-    id: 'phu-kien',
-    name: 'Phụ kiện Laptop, PC, nghe nhìn',
-    iconKey: 'cable',
+    id: 'pc-ai',
+    name: 'PC AI Local - Trí Tuệ Nhân Tạo',
+    iconKey: 'cpu',
     megaMenu: [
       {
-        title: 'Balo · Cáp · Hub · Phụ Kiện Văn Phòng',
+        title: 'Máy Tính & Workstation AI Chuyên Dụng',
+        isNew: true,
         links: [
-          { label: 'Tất cả Phụ kiện Laptop & PC', catId: 'phu-kien' },
+          { label: 'Tất cả PC AI Local - Trí Tuệ Nhân Tạo', catId: 'pc-ai', isNew: true },
         ],
       },
     ],
   },
-  // 15. Thiết bị trình chiếu, Phụ kiện
+  // 15. PC Gaming - Đồ Họa & Render
   {
-    id: 'trinh-chieu',
-    name: 'Thiết bị trình chiếu, Phụ kiện',
-    iconKey: 'projector',
+    id: 'pc-gaming',
+    name: 'PC Gaming - Đồ Họa & Render',
+    iconKey: 'monitor-play',
     megaMenu: [
       {
-        title: 'Máy Chiếu · Màn Chiếu · Bút Trình Chiếu',
+        title: 'PC Gaming · Đồ Họa · Render Chuyên Nghiệp',
         links: [
-          { label: 'Tất cả Thiết bị trình chiếu', catId: 'trinh-chieu' },
+          { label: 'Tất cả PC Gaming - Đồ Họa & Render', catId: 'pc-gaming' },
         ],
       },
     ],
   },
-  // 16. Thiết bị lưu trữ & Kỹ thuật số
+  // 16. Màn Hình Máy Tính
+  {
+    id: 'man-hinh',
+    name: 'Màn Hình Máy Tính',
+    iconKey: 'monitor',
+    megaMenu: [
+      {
+        title: 'Màn Hình Văn Phòng · Đồ Họa · Gaming',
+        links: [
+          { label: 'Tất cả Màn Hình Máy Tính', catId: 'man-hinh' },
+          { label: 'Thiết Bị Trình Chiếu & Máy Chiếu', catId: 'trinh-chieu' },
+        ],
+      },
+    ],
+  },
+  // 17. Linh Kiện Máy Tính (CPU, VGA, RAM)
+  {
+    id: 'linh-kien',
+    name: 'Linh Kiện Máy Tính (CPU, VGA, RAM)',
+    iconKey: 'circuit',
+    megaMenu: [
+      {
+        title: 'CPU · Mainboard · RAM · SSD · VGA',
+        links: [
+          { label: 'Tất cả Linh Kiện Máy Tính', catId: 'linh-kien' },
+        ],
+      },
+    ],
+  },
+  // 18. Bàn Phím, Chuột - Gaming Gear
+  {
+    id: 'gaming-gear',
+    name: 'Bàn Phím, Chuột - Gaming Gear',
+    iconKey: 'keyboard',
+    megaMenu: [
+      {
+        title: 'Bàn Phím · Chuột · Phụ Kiện Chính Hãng',
+        links: [
+          { label: 'Tất cả Bàn Phím, Chuột - Gaming Gear', catId: 'gaming-gear' },
+          { label: 'Phụ kiện Laptop, PC, nghe nhìn', catId: 'phu-kien' },
+          { label: 'Thiết bị siêu thị, mã vạch', catId: 'ma-vach' },
+        ],
+      },
+    ],
+  },
+  // 19. Thiết Bị Lưu Trữ, NAS, USB
   {
     id: 'luu-tru',
-    name: 'Thiết bị lưu trữ & Kỹ thuật số',
+    name: 'Thiết Bị Lưu Trữ, NAS, USB',
     iconKey: 'hard-drive',
     megaMenu: [
       {
         title: 'Ổ Cứng Di Động · NAS · USB · Thẻ Nhớ',
         links: [
-          { label: 'Tất cả Thiết bị lưu trữ', catId: 'luu-tru' },
+          { label: 'Tất cả Thiết Bị Lưu Trữ, NAS, USB', catId: 'luu-tru' },
         ],
       },
     ],
   },
-  // 17. Thiết bị mạng
+  // 20. Thiết Bị Mạng, WiFi & Camera
   {
     id: 'mang-camera',
-    name: 'Thiết bị mạng',
+    name: 'Thiết Bị Mạng, WiFi & Camera',
     iconKey: 'wifi',
     megaMenu: [
       {
-        title: 'Router WiFi · Switch · Access Point',
+        title: 'Router WiFi · Switch · Camera Giám Sát',
         links: [
-          { label: 'Tất cả Thiết bị mạng', catId: 'mang-camera' },
+          { label: 'Thiết Bị Mạng & WiFi Doanh Nghiệp', catId: 'mang-camera' },
+          { label: 'Camera Giám Sát & SmartHome', catId: 'camera-smarthome' },
         ],
       },
     ],
   },
-  // 18. Camera & SmartHome
+  // 21. Phần Mềm Bản Quyền
   {
-    id: 'camera-smarthome',
-    name: 'Camera & SmartHome',
-    iconKey: 'camera',
+    id: 'phan-mem',
+    name: 'Phần Mềm Bản Quyền',
+    iconKey: 'grid',
     megaMenu: [
       {
-        title: 'Camera Giám Sát & Nhà Thông Minh',
+        title: 'Windows · Office · Bảo Mật Bản Quyền',
         links: [
-          { label: 'Tất cả Camera & SmartHome', catId: 'camera-smarthome' },
-        ],
-      },
-    ],
-  },
-  // 19. Thiết bị siêu thị, mã vạch
-  {
-    id: 'ma-vach',
-    name: 'Thiết bị siêu thị, mã vạch',
-    iconKey: 'barcode',
-    megaMenu: [
-      {
-        title: 'Máy Quét Mã Vạch · Máy In Hóa Đơn · Két Thu Ngân',
-        links: [
-          { label: 'Tất cả Thiết bị siêu thị & mã vạch', catId: 'ma-vach' },
-        ],
-      },
-    ],
-  },
-  // 20. Cho thuê & Bảo trì Máy Photocopy
-  {
-    id: 'cho-thue',
-    name: 'Cho thuê & Bảo trì Máy VP',
-    iconKey: 'wrench',
-    megaMenu: [
-      {
-        title: 'Dịch Vụ Tận Tâm Tân Hồng Hà (64 Tỉnh Thành)',
-        isNew: true,
-        links: [
-          { label: 'Cho thuê Máy Photocopy màu & đen trắng', catId: 'cho-thue', isNew: true },
-          { label: 'Bảo trì toàn phần & Bảo hành ủy quyền (50+ kỹ sư)', catId: 'dich-vu', isNew: true },
+          { label: 'Tất cả Phần Mềm Bản Quyền', catId: 'phan-mem' },
         ],
       },
     ],

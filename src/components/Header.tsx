@@ -21,7 +21,6 @@ import {
   Award,
   CreditCard,
   Flame,
-  ChevronRight,
 } from 'lucide-react';
 import { COMPANY } from '../data/company';
 import { CATEGORIES } from '../data/categories';
@@ -114,7 +113,28 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="site-header">
-        {/* Image 1 Style: Royal Utility Top Navigation Bar */}
+        {/* Continuous Marquee Announcement Ticker (TOP) */}
+        <div className="header-topbar">
+          <div className="container-1240 header-topbar-inner">
+            <div className="topbar-marquee-wrap" style={{ width: '100%' }}>
+              <span className="pulse-dot" />
+              <div className="topbar-marquee">
+                <div className="topbar-marquee-track">
+                  <span className="topbar-marquee-item">
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
+                  </span>
+                  <span className="topbar-marquee-item" aria-hidden="true">
+                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
+                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Image 1 Style: Royal Utility Navigation Bar (BELOW Marquee Ticker) */}
         <div className="header-utility-bar">
           <div className="container-1240 header-utility-inner">
             <nav className="header-utility-links" aria-label="Tiện ích nhanh">
@@ -199,27 +219,6 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 ĐĂNG NHẬP
               </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Continuous Marquee Announcement Ticker */}
-        <div className="header-topbar">
-          <div className="container-1240 header-topbar-inner">
-            <div className="topbar-marquee-wrap" style={{ width: '100%' }}>
-              <span className="pulse-dot" />
-              <div className="topbar-marquee">
-                <div className="topbar-marquee-track">
-                  <span className="topbar-marquee-item">
-                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
-                  </span>
-                  <span className="topbar-marquee-item" aria-hidden="true">
-                    <strong>Tân Hồng Hà Group</strong> · {COMPANY.address} · Hotline/Zalo:{' '}
-                    <strong>{COMPANY.primaryHotline}</strong> · Email: <strong>{COMPANY.email}</strong> · Hà Nội · Đà Nẵng · TP.HCM · Hơn 30 năm uy tín từ 1996
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -387,26 +386,28 @@ export const Header: React.FC<HeaderProps> = ({
                       setHoveredCatId(null);
                     }}
                   >
-                    <aside className="category-sidebar header-dropdown-sidebar" aria-label="Danh mục sản phẩm">
-                      {CATEGORIES.map((cat) => (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          className={`category-sidebar-item header-dd-item ${hoveredCatId === cat.id ? 'active' : ''}`}
-                          onMouseEnter={() => setHoveredCatId(cat.id)}
-                          onClick={() => {
-                            setShowNavMenu(false);
-                            setHoveredCatId(null);
-                            onSelectCategory(cat.id);
-                          }}
-                        >
-                          <span className="cat-ico">
-                            <CategoryIcon iconKey={cat.iconKey} size={14} />
-                          </span>
-                          <span className="cat-name">{cat.name}</span>
-                          <ChevronRight size={12} className="cat-chevron" aria-hidden="true" />
-                        </button>
-                      ))}
+                    <aside className="category-sidebar header-dropdown-sidebar img2-category-list" aria-label="Danh mục sản phẩm">
+                      {CATEGORIES.map((cat, idx) => {
+                        const isActiveRow = hoveredCatId ? hoveredCatId === cat.id : idx === 0;
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            className={`category-sidebar-item header-dd-item img2-cat-item ${isActiveRow ? 'active' : ''}`}
+                            onMouseEnter={() => setHoveredCatId(cat.id)}
+                            onClick={() => {
+                              setShowNavMenu(false);
+                              setHoveredCatId(null);
+                              onSelectCategory(cat.id);
+                            }}
+                          >
+                            <span className="cat-ico">
+                              <CategoryIcon iconKey={cat.iconKey} size={16} />
+                            </span>
+                            <span className="cat-name">{cat.name}</span>
+                          </button>
+                        );
+                      })}
                     </aside>
 
                     {hoveredCat && (

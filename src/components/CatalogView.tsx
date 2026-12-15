@@ -1,84 +1,101 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import {
-  ArrowLeft,
-  SlidersHorizontal,
-  MapPin,
-  ArrowUpNarrowWide,
-  ArrowDownWideNarrow,
-  Percent,
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-} from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS, getProductsBySidebarCategory } from '../data/products';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
+import {
+  SmartFilterPanel,
+  FilterCriteria,
+  DEFAULT_FILTER_CRITERIA,
+  parseVndInput,
+} from './SmartFilterPanel';
 
 const OFFICE_SUBCATEGORIES = [
-  { id: 'thiet-bi-van-phong', label: 'Thiết Bị Văn Phòng' },
+  { id: 'thiet-bi-van-phong', label: 'Tất cả Thiết Bị VP' },
   { id: 'may-photocopy', label: 'Máy Photocopy' },
   { id: 'may-in', label: 'Máy In Văn Phòng' },
-  { id: 'may-dem-tien', label: 'Máy In Olivetti' },
-  { id: 'may-scan', label: 'Máy Quét - Scan' },
   { id: 'may-huy', label: 'Máy Hủy Tài Liệu' },
-  { id: 'vat-tu-may-photo', label: 'Mực In & Phụ Kiện' },
+  { id: 'may-scan', label: 'Máy Scan Tài Liệu' },
+  { id: 'may-dem-tien', label: 'Máy In Olivetti - UPS' },
+  { id: 'vat-tu-may-photo', label: 'Mực In & Khay Giấy' },
   { id: 'bo-luu-dien', label: 'Bộ Lưu Điện UPS' },
   { id: 'may-cham-cong', label: 'Máy Chấm Công' },
-  { id: 'thiet-bi-vien-thong', label: 'Thiết Bị Viễn Thông' },
-  { id: 'cho-thue', label: 'Cho Thuê & Bảo Trì' },
+  { id: 'thiet-bi-vien-thong', label: 'Viễn Thông' },
+  { id: 'cho-thue', label: 'Cho Thuê Máy Photo' },
 ];
 
 const EXTRA_CATEGORY_NAMES: Record<string, string> = {
   'thiet-bi-van-phong': 'Thiết Bị Văn Phòng',
-  'may-photocopy': 'Máy Photocopy & Phụ Kiện',
+  'may-photocopy': 'Máy Photocopy Chính Hãng',
   'may-in': 'Máy In Văn Phòng',
-  'may-scan': 'Máy Quét - Máy Scan',
+  'may-scan': 'Máy Scan Tài Liệu',
   'may-huy': 'Máy Hủy Tài Liệu',
-  'vat-tu-may-photo': 'Mực In & Phụ Kiện Chính Hãng',
+  'vat-tu-may-photo': 'Vật Tư, Mực In & Khay Giấy',
   'bo-luu-dien': 'Bộ Lưu Điện UPS',
   'may-cham-cong': 'Máy Chấm Công',
   'thiet-bi-vien-thong': 'Thiết Bị Viễn Thông',
-  'may-dem-tien': 'Máy In Olivetti',
-  'cho-thue': 'Cho Thuê & Bảo Trì Máy Văn Phòng',
+  'may-dem-tien': 'Máy In Olivetti - UPS - Ngân Hàng',
+  'cho-thue': 'Cho Thuê Máy Photocopy',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
+  'laptop-gaming': 'Laptop Gaming - Đồ Họa',
+  'pc-van-phong': 'PC Văn Phòng - Làm Việc',
   'dien-thoai-tablet': 'Điện thoại, Tablet & Phụ kiện',
   'trinh-chieu': 'Thiết bị trình chiếu, Phụ kiện',
   'camera-smarthome': 'Camera & SmartHome',
   'ma-vach': 'Thiết bị siêu thị, mã vạch',
 };
 
-const BRANCH_OPTIONS = [
-  'Tất cả chi nhánh Tân Hồng Hà',
-  'Trụ sở Hà Nội · Số 10 Hồ Xuân Hương',
-  'Chi nhánh Đà Nẵng · 89 Trần Cao Vân',
-  'Chi nhánh TP.HCM · 198 Nguyễn Văn Kỉnh',
-];
-
-const PRICE_BUCKETS = [
-  { id: 'all', label: 'Tất cả mức giá' },
-  { id: 'under2', label: 'Dưới 2 triệu' },
-  { id: '2to5', label: '2 triệu – 5 triệu' },
-  { id: '5to15', label: '5 triệu – 15 triệu' },
-  { id: '15to30', label: '15 triệu – 30 triệu' },
-  { id: 'over30', label: 'Trên 30 triệu' },
-];
+function matchesSpec(p: Product, key: keyof FilterCriteria, val: string): boolean {
+  if (!val) return true;
+  const hay = `${p.name} ${p.specSummary || ''} ${p.brand} ${(p.specs || []).join(' ')}`.toLowerCase();
+  if (key === 'cpu') {
+    if (val === 'ultra') return /ultra|i7|i9|xeon/i.test(hay);
+    if (val === 'i5') return /i5|i3|celeron|pentium/i.test(hay);
+    if (val === 'ryzen') return /ryzen|amd/i.test(hay);
+    if (val === 'apple-m') return /m1|m2|m3|m4|apple|macbook/i.test(hay);
+    if (val === 'highspeed') return /trang\/phút|ppm|tốc độ|photocopy|laser/i.test(hay);
+  }
+  if (key === 'vga') {
+    if (val === 'rtx') return /rtx|geforce|nvidia|quadro|gtx/i.test(hay);
+    if (val === 'radeon') return /radeon|rx\s?\d/i.test(hay);
+    if (val === 'integrated') return /iris|uhd|arc|tích hợp|apple|graphics/i.test(hay);
+  }
+  if (key === 'ram') {
+    if (val === '8gb') return /\b8\s?gb/i.test(hay);
+    if (val === '16gb') return /\b16\s?gb/i.test(hay);
+    if (val === '32gb') return /\b(32|64)\s?gb/i.test(hay);
+  }
+  if (key === 'ssd') {
+    if (val === '256gb') return /256\s?gb/i.test(hay);
+    if (val === '512gb') return /512\s?gb/i.test(hay);
+    if (val === '1tb') return /(1|2|4)\s?tb/i.test(hay);
+  }
+  if (key === 'hdd') {
+    if (val === '1tb') return /1\s?tb|hdd|ổ cứng/i.test(hay);
+    if (val === '2tb') return /(2|4|8)\s?tb|nas/i.test(hay);
+    if (val === 'tray') return /khay|a3|a4|duplex|2 mặt/i.test(hay);
+  }
+  if (key === 'os') {
+    if (val === 'win11') return /win\s?11|windows/i.test(hay);
+    if (val === 'macos') return /macos|macbook|imac|apple/i.test(hay);
+    if (val === 'wifi') return /wifi|wi-fi|lan|mạng|không dây/i.test(hay);
+  }
+  return true;
+}
 
 interface CatalogViewProps {
   activeCategoryId: string | null;
   searchQuery: string;
   subQuery: string;
   compareIds: string[];
+  initialCriteria?: FilterCriteria;
   onGoHome: () => void;
   onSelectCategory: (catId: string, sub?: string) => void;
   onOpenDetail: (p: Product) => void;
   onRequestQuote: (p: Product) => void;
   onAddToCart: (p: Product) => void;
   onToggleCompare: (p: Product) => void;
-  initialSort?: string;
-  initialInStock?: boolean;
-  initialBranch?: string;
 }
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
@@ -86,48 +103,27 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   searchQuery,
   subQuery,
   compareIds,
+  initialCriteria,
   onGoHome,
   onSelectCategory,
   onOpenDetail,
   onRequestQuote,
   onAddToCart,
   onToggleCompare,
-  initialSort = 'featured',
-  initialInStock = false,
-  initialBranch = BRANCH_OPTIONS[0],
 }) => {
-  const [selectedBrand, setSelectedBrand] = useState<string>('Tất cả');
-  const [priceRange, setPriceRange] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<string>(initialSort);
-  const [onlyInStock, setOnlyInStock] = useState<boolean>(initialInStock);
-  const [onlyDiscount, setOnlyDiscount] = useState<boolean>(false);
-  const [selectedBranch, setSelectedBranch] = useState<string>(initialBranch);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    category: true,
-    brand: true,
-    price: true,
-    status: true,
-  });
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [criteria, setCriteria] = useState<FilterCriteria>(
+    initialCriteria || DEFAULT_FILTER_CRITERIA,
+  );
 
   useEffect(() => {
-    setSelectedBrand('Tất cả');
+    if (initialCriteria) {
+      setCriteria(initialCriteria);
+    }
+  }, [initialCriteria]);
+
+  useEffect(() => {
+    setCriteria((prev) => ({ ...prev, brand: '' }));
   }, [activeCategoryId, subQuery]);
-
-  useEffect(() => {
-    setSortBy(initialSort);
-  }, [initialSort]);
-
-  useEffect(() => {
-    setOnlyInStock(initialInStock);
-  }, [initialInStock]);
-
-  useEffect(() => {
-    setSelectedBranch(initialBranch);
-  }, [initialBranch]);
-
-  const toggleGroup = (key: string) =>
-    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const isOfficeContext =
     activeCategoryId !== null &&
@@ -144,9 +140,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       list = list.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
           p.brand.toLowerCase().includes(q) ||
-          (p.subCategory && p.subCategory.toLowerCase().includes(q)) ||
+          p.sku.toLowerCase().includes(q) ||
           (p.specSummary && p.specSummary.toLowerCase().includes(q)),
       );
     }
@@ -184,336 +179,140 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   const filtered = useMemo(() => {
     let list = [...baseProducts];
-    if (selectedBrand !== 'Tất cả') {
-      list = list.filter((p) => p.brand === selectedBrand);
+
+    if (criteria.brand) {
+      list = list.filter((p) => p.brand === criteria.brand);
     }
-    if (onlyInStock) {
+    if (criteria.inStock) {
       list = list.filter((p) => p.stock === 'Còn hàng');
     }
-    if (onlyDiscount) {
-      list = list.filter((p) => (p.discount || 0) > 0);
-    }
-    if (priceRange === 'under2') list = list.filter((p) => p.price > 0 && p.price < 2000000);
-    if (priceRange === '2to5')
+
+    // Price bucket filter
+    if (criteria.priceBucket === 'under2')
+      list = list.filter((p) => p.price > 0 && p.price < 2000000);
+    if (criteria.priceBucket === '2to5')
       list = list.filter((p) => p.price >= 2000000 && p.price <= 5000000);
-    if (priceRange === '5to15')
+    if (criteria.priceBucket === '5to15')
       list = list.filter((p) => p.price > 5000000 && p.price <= 15000000);
-    if (priceRange === '15to30')
+    if (criteria.priceBucket === '15to30')
       list = list.filter((p) => p.price > 15000000 && p.price <= 30000000);
-    if (priceRange === 'over30') list = list.filter((p) => p.price > 30000000);
+    if (criteria.priceBucket === 'over30')
+      list = list.filter((p) => p.price > 30000000);
 
-    if (sortBy === 'price-asc') {
-      list.sort((a, b) => (a.price || Number.MAX_SAFE_INTEGER) - (b.price || Number.MAX_SAFE_INTEGER));
+    // Custom Min / Max price filter (Image 3 right-side inputs)
+    const minVal = parseVndInput(criteria.minPrice);
+    const maxVal = parseVndInput(criteria.maxPrice);
+    if (minVal !== null) {
+      list = list.filter((p) => p.price >= minVal);
     }
-    if (sortBy === 'price-desc') {
+    if (maxVal !== null) {
+      list = list.filter((p) => p.price > 0 && p.price <= maxVal);
+    }
+
+    // Technical spec dropdowns (CPU, VGA, RAM, SSD, HDD, OS)
+    list = list.filter(
+      (p) =>
+        matchesSpec(p, 'cpu', criteria.cpu) &&
+        matchesSpec(p, 'vga', criteria.vga) &&
+        matchesSpec(p, 'ram', criteria.ram) &&
+        matchesSpec(p, 'ssd', criteria.ssd) &&
+        matchesSpec(p, 'hdd', criteria.hdd) &&
+        matchesSpec(p, 'os', criteria.os),
+    );
+
+    if (criteria.sortBy === 'price-asc') {
+      list.sort((a, b) => (a.price || 9e12) - (b.price || 9e12));
+    } else if (criteria.sortBy === 'price-desc') {
       list.sort((a, b) => b.price - a.price);
-    }
-    if (sortBy === 'discount') {
+    } else if (criteria.sortBy === 'discount') {
       list.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+    } else if (criteria.sortBy === 'newest') {
+      list.reverse();
     }
-
     return list;
-  }, [baseProducts, selectedBrand, onlyInStock, onlyDiscount, priceRange, sortBy]);
+  }, [baseProducts, criteria]);
 
   const activeCategoryName = activeCategoryId
-    ? EXTRA_CATEGORY_NAMES[activeCategoryId] ||
-      CATEGORIES.find((c) => c.id === activeCategoryId)?.name ||
+    ? CATEGORIES.find((c) => c.id === activeCategoryId)?.name ||
+      EXTRA_CATEGORY_NAMES[activeCategoryId] ||
       'Danh mục sản phẩm'
-    : 'Tất cả sản phẩm & Kết quả tìm kiếm';
-
-  const hasActiveFilters =
-    selectedBrand !== 'Tất cả' ||
-    priceRange !== 'all' ||
-    onlyInStock ||
-    onlyDiscount ||
-    sortBy !== 'featured';
-
-  const resetFilters = () => {
-    setSelectedBrand('Tất cả');
-    setPriceRange('all');
-    setOnlyInStock(false);
-    setOnlyDiscount(false);
-    setSortBy('featured');
-    setSelectedBranch(BRANCH_OPTIONS[0]);
-  };
+    : searchQuery
+      ? `Kết quả cho "${searchQuery}"`
+      : 'Sản phẩm Tân Hồng Hà';
 
   return (
     <section className="catalog-filter-layout">
-      {/* Breadcrumb + Heading */}
       <div className="catalog-top-header">
-        <button type="button" className="pd-back-btn" onClick={onGoHome}>
-          <ArrowLeft size={14} />
-          Quay lại Trang chủ
-        </button>
         <div className="catalog-title-row">
-          <h1>
-            {activeCategoryName}
-            {subQuery ? ` · ${subQuery}` : ''}
-            {searchQuery ? ` · Từ khóa: "${searchQuery}"` : ''}
-          </h1>
           <button
             type="button"
-            className="mobile-filter-toggle-btn"
-            onClick={() => setMobileFilterOpen((v) => !v)}
+            onClick={onGoHome}
+            className="pd-back-btn"
+            style={{ cursor: 'pointer' }}
           >
-            <SlidersHorizontal size={15} />
-            Bộ lọc tìm kiếm
+            <ArrowLeft size={15} />
+            Trang chủ
           </button>
+          <span className="catalog-breadcrumb-trail">
+            Trang chủ / <strong>{activeCategoryName}</strong>
+            {subQuery ? ` / ${subQuery}` : ''}
+          </span>
         </div>
       </div>
 
-      {/* Image 3 Style: 2-Column Sidebar Filter + Main Sort Toolbar & Grid */}
-      <div className="filter-2col-grid">
-        {/* LEFT SIDEBAR: Bộ lọc tìm kiếm */}
-        <aside className={`filter-sidebar-card ${mobileFilterOpen ? 'open' : ''}`}>
-          <div className="filter-sidebar-head">
-            <div className="filter-sidebar-title">
-              <SlidersHorizontal size={16} color="#B60000" />
-              <span>Bộ lọc tìm kiếm</span>
-            </div>
-            {hasActiveFilters && (
-              <button type="button" className="filter-reset-btn" onClick={resetFilters}>
-                <RotateCcw size={12} />
-                Đặt lại
-              </button>
-            )}
-          </div>
+      {/* Image 3 Style Full-Width Horizontal BỘ LỌC + Sort & Min/Max Price Bar */}
+      <SmartFilterPanel
+        title={activeCategoryName}
+        resultCount={filtered.length}
+        brands={brands}
+        criteria={criteria}
+        onChange={setCriteria}
+        onReset={() => setCriteria(DEFAULT_FILTER_CRITERIA)}
+      />
 
-          {/* Group 1: Danh mục */}
-          <div className="filter-acc-group">
+      {isOfficeContext && (
+        <div className="catalog-filter-chips" style={{ marginBottom: 14 }}>
+          {OFFICE_SUBCATEGORIES.map((sub) => (
             <button
+              key={sub.id}
               type="button"
-              className="filter-acc-trigger"
-              onClick={() => toggleGroup('category')}
+              className={`filter-chip ${activeCategoryId === sub.id ? 'active' : ''}`}
+              onClick={() => onSelectCategory(sub.id)}
             >
-              <span>Danh mục</span>
-              {openGroups.category ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              {sub.label}
             </button>
-            {openGroups.category && (
-              <div className="filter-acc-body filter-cat-scroll">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    className={`filter-cat-option ${activeCategoryId === cat.id ? 'active' : ''}`}
-                    onClick={() => onSelectCategory(cat.id)}
-                  >
-                    <span>{cat.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Group 2: Khoảng giá */}
-          <div className="filter-acc-group">
-            <button
-              type="button"
-              className="filter-acc-trigger"
-              onClick={() => toggleGroup('price')}
-            >
-              <span>Khoảng giá</span>
-              {openGroups.price ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-            </button>
-            {openGroups.price && (
-              <div className="filter-acc-body">
-                {PRICE_BUCKETS.map((b) => (
-                  <label key={b.id} className="filter-check-row">
-                    <input
-                      type="radio"
-                      name="priceBucket"
-                      checked={priceRange === b.id}
-                      onChange={() => setPriceRange(b.id)}
-                    />
-                    <span>{b.label}</span>
-                  </label>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Group 3: Hãng sản xuất */}
-          <div className="filter-acc-group">
-            <button
-              type="button"
-              className="filter-acc-trigger"
-              onClick={() => toggleGroup('brand')}
-            >
-              <span>Thương hiệu ({brands.length})</span>
-              {openGroups.brand ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-            </button>
-            {openGroups.brand && (
-              <div className="filter-acc-body filter-brand-pills">
-                <button
-                  type="button"
-                  className={`filter-mini-chip ${selectedBrand === 'Tất cả' ? 'active' : ''}`}
-                  onClick={() => setSelectedBrand('Tất cả')}
-                >
-                  Tất cả
-                </button>
-                {brands.map(([brand, count]) => (
-                  <button
-                    key={brand}
-                    type="button"
-                    className={`filter-mini-chip ${selectedBrand === brand ? 'active' : ''}`}
-                    onClick={() => setSelectedBrand(brand)}
-                  >
-                    {brand} <small>({count})</small>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Group 4: Tình trạng & Ưu đãi */}
-          <div className="filter-acc-group">
-            <button
-              type="button"
-              className="filter-acc-trigger"
-              onClick={() => toggleGroup('status')}
-            >
-              <span>Tình trạng &amp; Ưu đãi</span>
-              {openGroups.status ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-            </button>
-            {openGroups.status && (
-              <div className="filter-acc-body">
-                <label className="filter-check-row">
-                  <input
-                    type="checkbox"
-                    checked={onlyInStock}
-                    onChange={(e) => setOnlyInStock(e.target.checked)}
-                  />
-                  <span>Chỉ hiện sản phẩm Sẵn hàng</span>
-                </label>
-                <label className="filter-check-row">
-                  <input
-                    type="checkbox"
-                    checked={onlyDiscount}
-                    onChange={(e) => setOnlyDiscount(e.target.checked)}
-                  />
-                  <span>Đang khuyến mãi / Giảm giá</span>
-                </label>
-              </div>
-            )}
-          </div>
-        </aside>
-
-        {/* RIGHT MAIN AREA: Image 3 Filter Toolbar + Subcategory Chips + Product Grid */}
-        <div className="filter-main-col">
-          {/* Image 3 Style Rounded White Filter Bar */}
-          <div className="smart-filter-bar">
-            <div className="smart-filter-left">
-              <span className="smart-filter-count">
-                Tìm thấy <strong>{filtered.length}</strong> kết quả
-              </span>
-
-              <span className="smart-filter-sep" aria-hidden="true" />
-
-              <label className="smart-toggle-wrap">
-                <input
-                  type="checkbox"
-                  checked={onlyInStock}
-                  onChange={(e) => setOnlyInStock(e.target.checked)}
-                />
-                <span className="smart-toggle-track" aria-hidden="true">
-                  <span className="smart-toggle-thumb" />
-                </span>
-                <span>Sẵn hàng</span>
-              </label>
-
-              <div className="smart-branch-select-wrap">
-                <MapPin size={14} color="#DC2626" />
-                <select
-                  aria-label="Chọn chi nhánh Tân Hồng Hà"
-                  value={selectedBranch}
-                  onChange={(e) => setSelectedBranch(e.target.value)}
-                >
-                  {BRANCH_OPTIONS.map((br) => (
-                    <option key={br} value={br}>
-                      {br}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="smart-filter-sort">
-              <button
-                type="button"
-                className={`smart-sort-btn ${sortBy === 'price-asc' ? 'active' : ''}`}
-                onClick={() => setSortBy(sortBy === 'price-asc' ? 'featured' : 'price-asc')}
-              >
-                <ArrowUpNarrowWide size={14} />
-                Giá thấp - cao
-              </button>
-              <button
-                type="button"
-                className={`smart-sort-btn ${sortBy === 'price-desc' ? 'active' : ''}`}
-                onClick={() => setSortBy(sortBy === 'price-desc' ? 'featured' : 'price-desc')}
-              >
-                <ArrowDownWideNarrow size={14} />
-                Giá cao - thấp
-              </button>
-              <button
-                type="button"
-                className={`smart-sort-btn ${sortBy === 'discount' ? 'active' : ''}`}
-                onClick={() => setSortBy(sortBy === 'discount' ? 'featured' : 'discount')}
-              >
-                <Percent size={13} />
-                Giảm sâu
-              </button>
-              <button
-                type="button"
-                className={`smart-sort-btn ${sortBy === 'featured' ? 'active' : ''}`}
-                onClick={() => setSortBy('featured')}
-              >
-                <Sparkles size={13} />
-                Nổi bật
-              </button>
-            </div>
-          </div>
-
-          {isOfficeContext && (
-            <div className="catalog-filter-chips" style={{ marginBottom: 12 }}>
-              {OFFICE_SUBCATEGORIES.map((sub) => (
-                <button
-                  key={sub.id}
-                  type="button"
-                  className={`filter-chip ${activeCategoryId === sub.id ? 'active' : ''}`}
-                  onClick={() => onSelectCategory(sub.id)}
-                >
-                  {sub.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {filtered.length === 0 ? (
-            <div className="filter-empty-box">
-              Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại. Vui lòng bấm{' '}
-              <button type="button" className="filter-inline-reset" onClick={resetFilters}>
-                Đặt lại bộ lọc
-              </button>{' '}
-              hoặc liên hệ Hotline / Zalo{' '}
-              <strong style={{ color: 'var(--ql-red)' }}>0913 383 837</strong>.
-            </div>
-          ) : (
-            <div className="products-catalog-grid filter-products-grid">
-              {filtered.map((p) => (
-                <ProductCard
-                  key={`cat-${p.id}`}
-                  product={p}
-                  isCompared={compareIds.includes(p.id)}
-                  onOpenDetail={onOpenDetail}
-                  onRequestQuote={onRequestQuote}
-                  onAddToCart={onAddToCart}
-                  onToggleCompare={onToggleCompare}
-                />
-              ))}
-            </div>
-          )}
+          ))}
         </div>
-      </div>
+      )}
+
+      {filtered.length === 0 ? (
+        <div className="filter-empty-box">
+          Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại. Vui lòng bấm{' '}
+          <button
+            type="button"
+            className="filter-inline-reset"
+            onClick={() => setCriteria(DEFAULT_FILTER_CRITERIA)}
+          >
+            Xóa bộ lọc
+          </button>{' '}
+          hoặc liên hệ Hotline / Zalo{' '}
+          <strong style={{ color: 'var(--ql-red)' }}>0913 383 837</strong>.
+        </div>
+      ) : (
+        <div className="products-catalog-grid">
+          {filtered.map((p) => (
+            <ProductCard
+              key={`cat-${p.id}`}
+              product={p}
+              isCompared={compareIds.includes(p.id)}
+              onOpenDetail={onOpenDetail}
+              onRequestQuote={onRequestQuote}
+              onAddToCart={onAddToCart}
+              onToggleCompare={onToggleCompare}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };
