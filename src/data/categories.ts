@@ -1,7 +1,7 @@
 import { CategoryBlockConfig, CategoryItem } from '../types';
 
 export const CATEGORIES: CategoryItem[] = [
-  // 1. Máy Photocopy Chính Hãng
+  // 1. Máy Photocopy Chính Hãng (Chia rõ 8 hãng theo yêu cầu)
   {
     id: 'may-photocopy',
     name: 'Máy Photocopy Chính Hãng',
@@ -11,10 +11,14 @@ export const CATEGORIES: CategoryItem[] = [
         title: 'Máy Photocopy Theo Hãng',
         isNew: true,
         links: [
-          { label: 'Máy Photocopy HP Managed MFP E731dn / E826dn', catId: 'may-photocopy', query: 'HP', isNew: true },
-          { label: 'Máy Photocopy Canon iR2224N / iR2425 / iR2925i / C3226i', catId: 'may-photocopy', query: 'Canon', isNew: true },
-          { label: 'Máy Photocopy FujiFilm Apeos 5570 (55 trang/phút)', catId: 'may-photocopy', query: 'Fujifilm' },
-          { label: 'Máy Photocopy Fuji Xerox DocuCentre S2520 CPS', catId: 'may-photocopy', query: 'Fuji Xerox' },
+          { label: 'Máy Photocopy HP', catId: 'may-photocopy', query: 'HP', isNew: true },
+          { label: 'Máy Photocopy Fujifilm', catId: 'may-photocopy', query: 'Fujifilm', isNew: true },
+          { label: 'Máy Photocopy Ricoh', catId: 'may-photocopy', query: 'Ricoh', isNew: true },
+          { label: 'Máy Photocopy Konica Minolta', catId: 'may-photocopy', query: 'Konica Minolta' },
+          { label: 'Máy Photocopy Sharp', catId: 'may-photocopy', query: 'Sharp' },
+          { label: 'Máy Photocopy Toshiba', catId: 'may-photocopy', query: 'Toshiba' },
+          { label: 'Máy Photocopy Canon', catId: 'may-photocopy', query: 'Canon', isNew: true },
+          { label: 'Máy Photocopy Xerox', catId: 'may-photocopy', query: 'Xerox' },
         ],
       },
       {
@@ -27,11 +31,12 @@ export const CATEGORIES: CategoryItem[] = [
         ],
       },
       {
-        title: 'Vật Tư & Dịch Vụ Đi Kèm',
+        title: 'Vật Tư, Dịch Vụ & Giải Pháp',
         links: [
           { label: 'Mực & Khay Giấy Chính Hãng', catId: 'vat-tu-may-photo' },
           { label: 'Cho Thuê Máy Photocopy 64 Tỉnh Thành', catId: 'cho-thue', isNew: true },
           { label: 'Bảo Trì Toàn Phần & Bảo Hành Ủy Quyền', catId: 'dich-vu' },
+          { label: 'Giải Pháp Văn Phòng (HP Advance · PaperCut)', catId: 'giai-phap-van-phong', isNew: true },
         ],
       },
     ],
@@ -172,6 +177,30 @@ export const CATEGORIES: CategoryItem[] = [
           { label: 'Bảo trì toàn phần định kỳ (50+ kỹ sư hãng)', catId: 'dich-vu', isNew: true },
           { label: 'Bảo hành ủy quyền Canon · HP · Fujifilm · Olivetti', catId: 'dich-vu' },
           { label: 'Cung cấp máy thay thế dự phòng tận nơi', catId: 'dich-vu' },
+        ],
+      },
+    ],
+  },
+  // 9. Giải Pháp Văn Phòng (HP Advance & PaperCut)
+  {
+    id: 'giai-phap-van-phong',
+    name: 'Giải Pháp Văn Phòng',
+    iconKey: 'layers',
+    megaMenu: [
+      {
+        title: 'Phần Mềm Quản Lý In Ấn Doanh Nghiệp',
+        isNew: true,
+        links: [
+          { label: 'Phần mềm HP Advance', catId: 'giai-phap-van-phong', query: 'HP Advance', isNew: true },
+          { label: 'Phần mềm PaperCut (PaperCut MF / Hive)', catId: 'giai-phap-van-phong', query: 'PaperCut', isNew: true },
+        ],
+      },
+      {
+        title: 'Giải Pháp Số Hóa & Quản Trị Tài Liệu',
+        links: [
+          { label: 'Quản lý in ấn bảo mật Pull Print & Quẹt thẻ từ', catId: 'giai-phap-van-phong', query: 'HP Advance' },
+          { label: 'Kiểm soát định mức & phân bổ chi phí phòng ban', catId: 'giai-phap-van-phong', query: 'PaperCut' },
+          { label: 'Giải pháp MPS & Số hóa tài liệu OCR toàn diện', catId: 'giai-phap-van-phong', query: 'MPS' },
         ],
       },
     ],
@@ -380,9 +409,15 @@ export const CATEGORIES: CategoryItem[] = [
 export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
   {
     id: 'may-photocopy',
-    title: 'MÁY PHOTOCOPY & PHỤ KIỆN',
+    title: 'MÁY PHOTOCOPY CHÍNH HÃNG',
     categoryId: 'may-photocopy',
-    subLinks: ['HP', 'Canon', 'Fujifilm', 'Fuji Xerox'],
+    subLinks: ['HP', 'Fujifilm', 'Ricoh', 'Konica Minolta', 'Sharp', 'Toshiba', 'Canon', 'Xerox'],
+  },
+  {
+    id: 'giai-phap-van-phong',
+    title: 'GIẢI PHÁP VĂN PHÒNG (HP ADVANCE · PAPERCUT)',
+    categoryId: 'giai-phap-van-phong',
+    subLinks: ['HP Advance', 'PaperCut', 'MPS'],
   },
   {
     id: 'may-in',
@@ -466,21 +501,21 @@ export const CATEGORY_BLOCKS: CategoryBlockConfig[] = [
 
 export const POPULAR_SEARCH_TAGS = [
   'Máy Photocopy HP',
+  'Máy Photocopy Fujifilm',
+  'Máy Photocopy Ricoh',
+  'Máy Photocopy Konica Minolta',
+  'Máy Photocopy Sharp',
+  'Máy Photocopy Toshiba',
   'Máy Photocopy Canon',
+  'Máy Photocopy Xerox',
+  'Phần mềm HP Advance',
+  'Phần mềm PaperCut',
   'Máy In Olivetti PR2 Plus',
   'HP Laser 108w',
-  'Brother HL-L2321D',
   'Máy hủy HP W23120CC',
-  'Máy Scan Canon Lide 300',
   'Bộ lưu điện Santak',
   'Máy chấm công ZKTeco',
-  'Điện thoại Panasonic',
   'Dell Latitude 7450',
-  'HP EliteBook 640 G11',
-  'MacBook',
-  'Máy chiếu',
-  'Camera Wifi',
-  'Phần mềm bản quyền',
   'Cho thuê máy photocopy',
 ];
 

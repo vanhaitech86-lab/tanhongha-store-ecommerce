@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bgHp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0055A5"/>
+      <stop offset="55%" stop-color="#0076CE"/>
+      <stop offset="100%" stop-color="#003875"/>
+    </linearGradient>
+    <linearGradient id="cardHp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#bgHp)"/>
+  <circle cx="515" cy="75" r="110" fill="#38BDF8" fill-opacity="0.16"/>
+  <circle cx="85" cy="395" r="120" fill="#60A5FA" fill-opacity="0.14"/>
+  <rect x="34" y="34" width="532" height="382" rx="16" fill="url(#cardHp)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <circle cx="96" cy="96" r="34" fill="#FFFFFF"/>
+  <text x="96" y="109" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="900" font-style="italic" fill="#0076CE">hp</text>
+  <text x="148" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#BAE6FD" letter-spacing="1.6">GIẢI PHÁP VĂN PHÒNG CHÍNH HÃNG</text>
+  <text x="148" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">HP ADVANCE</text>
+  <text x="64" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#E0F2FE">Quản lý In ấn Thông minh &amp; Bảo mật Doanh nghiệp</text>
+  <rect x="64" y="200" width="224" height="72" rx="10" fill="#0F172A" fill-opacity="0.34" stroke="#7DD3FC" stroke-opacity="0.35"/>
+  <text x="82" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFEF00">Pull Print &amp; Xác thực thẻ</text>
+  <text x="82" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#E2E8F0">Quẹt thẻ · Mã PIN · Chống lộ tài liệu</text>
+  <rect x="308" y="200" width="228" height="72" rx="10" fill="#0F172A" fill-opacity="0.34" stroke="#7DD3FC" stroke-opacity="0.35"/>
+  <text x="326" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFEF00">Kiểm soát chi phí tập trung</text>
+  <text x="326" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#E2E8F0">Định mức phòng ban · Báo cáo tức thì</text>
+  <rect x="64" y="290" width="472" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="82" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">Tương thích hoàn hảo HP Managed MFP · Scan-to-Cloud · Mobile Print</text>
+  <text x="82" y="337" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#BAE6FD">Triển khai &amp; hỗ trợ kỹ thuật chính hãng bởi Tân Hồng Hà Group · 0913 383 837</text>
+  <rect x="64" y="366" width="166" height="28" rx="14" fill="#B60000"/>
+  <text x="147" y="385" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">TÂN HỒNG HÀ GROUP</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bgMps" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C2F6C"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#820000"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#bgMps)"/>
+  <rect x="34" y="34" width="532" height="382" rx="16" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/>
+  <text x="64" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFEF00" letter-spacing="1.6">TÂN HỒNG HÀ GROUP · ENTERPRISE MPS</text>
+  <text x="64" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">GIẢI PHÁP VĂN PHÒNG</text>
+  <text x="64" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#BAE6FD">QUẢN LÝ IN ẤN &amp; SỐ HÓA TÀI LIỆU</text>
+  <rect x="64" y="204" width="472" height="128" rx="12" fill="#0F172A" fill-opacity="0.38" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="86" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#FFEF00">• HP Advance · PaperCut MF / Hive Bản quyền</text>
+  <text x="86" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#FFFFFF">• Số hóa hồ sơ OCR · Phân luồng Scan-to-Folder / SharePoint / Cloud</text>
+  <text x="86" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#FFFFFF">• Khảo sát &amp; Demo miễn phí tại Hà Nội · Đà Nẵng · TP.HCM</text>
+  <text x="64" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">Hotline tư vấn giải pháp: 0913 383 837 · contact@vpsgroup.vn</text>
+</svg>

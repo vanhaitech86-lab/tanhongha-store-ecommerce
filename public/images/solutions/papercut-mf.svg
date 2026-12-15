@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bgPc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B6E3B"/>
+      <stop offset="55%" stop-color="#138E4B"/>
+      <stop offset="100%" stop-color="#064E2B"/>
+    </linearGradient>
+    <linearGradient id="cardPc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="20" fill="url(#bgPc)"/>
+  <circle cx="510" cy="85" r="115" fill="#4ADE80" fill-opacity="0.16"/>
+  <circle cx="95" cy="390" r="115" fill="#86EFAC" fill-opacity="0.14"/>
+  <rect x="34" y="34" width="532" height="382" rx="16" fill="url(#cardPc)" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="62" y="64" width="68" height="68" rx="16" fill="#FFFFFF"/>
+  <path d="M82 114 L82 82 L100 82 C110 82 115 87 115 94 C115 101 110 106 100 106 L91 106 L91 114 Z M91 98 L99 98 C103 98 106 96.5 106 94 C106 91.5 103 90 99 90 L91 90 Z" fill="#138E4B"/>
+  <text x="148" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#BBF7D0" letter-spacing="1.6">ENTERPRISE PRINT MANAGEMENT</text>
+  <text x="148" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">PaperCut MF / Hive</text>
+  <text x="64" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#DCFCE7">Phần mềm Quản lý In ấn Số 1 Thế Giới · Đa Hãng Máy Photo</text>
+  <rect x="64" y="200" width="224" height="72" rx="10" fill="#052E16" fill-opacity="0.4" stroke="#86EFAC" stroke-opacity="0.35"/>
+  <text x="82" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFEF00">Find-Me Printing &amp; OCR</text>
+  <text x="82" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#E2E8F0">Nhận bản in mọi máy · Scan PDF tìm kiếm</text>
+  <rect x="308" y="200" width="228" height="72" rx="10" fill="#052E16" fill-opacity="0.4" stroke="#86EFAC" stroke-opacity="0.35"/>
+  <text x="326" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFEF00">Tiết kiệm đến 30% chi phí</text>
+  <text x="326" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#E2E8F0">Phân quyền màu · Hạn mức · In xanh</text>
+  <rect x="64" y="290" width="472" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="82" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">Hỗ trợ HP · Fujifilm · Ricoh · Konica Minolta · Sharp · Toshiba · Canon · Xerox</text>
+  <text x="82" y="337" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#BBF7D0">Tư vấn bản quyền &amp; triển khai chuyên sâu bởi Tân Hồng Hà Group · 0913 383 837</text>
+  <rect x="64" y="366" width="166" height="28" rx="14" fill="#B60000"/>
+  <text x="147" y="385" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">TÂN HỒNG HÀ GROUP</text>
+</svg>

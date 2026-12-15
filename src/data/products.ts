@@ -41,6 +41,7 @@ const OFFICE_CATEGORY_IDS = new Set([
   'may-dem-tien',
   'cho-thue',
   'dich-vu',
+  'giai-phap-van-phong',
 ]);
 
 export function getProductsForBlock(categoryId: string, subLink?: string): Product[] {

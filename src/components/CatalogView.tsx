@@ -23,6 +23,7 @@ const OFFICE_SUBCATEGORIES = [
   { id: 'may-cham-cong', label: 'Máy Chấm Công' },
   { id: 'thiet-bi-vien-thong', label: 'Viễn Thông' },
   { id: 'cho-thue', label: 'Cho Thuê Máy Photo' },
+  { id: 'giai-phap-van-phong', label: 'Giải Pháp Văn Phòng' },
 ];
 
 const EXTRA_CATEGORY_NAMES: Record<string, string> = {
@@ -38,6 +39,7 @@ const EXTRA_CATEGORY_NAMES: Record<string, string> = {
   'may-dem-tien': 'Máy In Olivetti - UPS - Ngân Hàng',
   'cho-thue': 'Cho Thuê Máy Photocopy',
   'dich-vu': 'Bảo Trì & Sửa Chữa Ủy Quyền',
+  'giai-phap-van-phong': 'Giải Pháp Văn Phòng (HP Advance · PaperCut)',
   'laptop-gaming': 'Laptop Gaming - Đồ Họa',
   'pc-van-phong': 'PC Văn Phòng - Làm Việc',
   'dien-thoai-tablet': 'Điện thoại, Tablet & Phụ kiện',

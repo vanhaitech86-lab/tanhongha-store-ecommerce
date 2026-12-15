@@ -5792,6 +5792,8 @@ img {
 
 .header-dd-megamenu {
   min-height: 560px !important;
+  background: rgba(255, 255, 255, 0.99) !important;
+  backdrop-filter: blur(18px) !important;
 }
 
 /* ==================== IMAGE 3: HORIZONTAL BỘ LỌC + SORT & PRICE RANGE SYSTEM ==================== */
