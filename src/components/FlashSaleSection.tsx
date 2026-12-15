@@ -8,6 +8,7 @@ import { useHoverPreview } from '../hooks/useHoverPreview';
 import { useResponsiveCols } from '../hooks/useResponsiveCols';
 
 interface FlashSaleSectionProps {
+  products?: Product[];
   onOpenDetail: (p: Product) => void;
   onRequestQuote: (p: Product) => void;
   onAddToCart: (p: Product) => void;
@@ -15,12 +16,13 @@ interface FlashSaleSectionProps {
 }
 
 export const FlashSaleSection: React.FC<FlashSaleSectionProps> = ({
+  products = PRODUCTS,
   onOpenDetail,
   onRequestQuote,
   onAddToCart,
   onViewAllFlashSale,
 }) => {
-  const deals = PRODUCTS.filter((p) => p.isFlashSale);
+  const deals = products.filter((p) => p.isFlashSale);
   const [offset, setOffset] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(6 * 86400 + 7 * 3600 + 22 * 60 + 25);
   const { hoverAnchor, onImageEnter, onImageLeave } = useHoverPreview();

@@ -28,6 +28,22 @@ interface ModalsProps {
   onToggleCompare: (p: Product) => void;
   onNotify: (msg: string) => void;
   onSwitchModal: (m: ActiveModal) => void;
+  onPlaceOrder?: (payload: {
+    customerName: string;
+    customerPhone: string;
+    customerAddress: string;
+    payMethod: 'cod' | 'bank';
+    needVat: boolean;
+    items: CartItem[];
+    totalAmount: number;
+  }) => void;
+  onSubmitQuoteLead?: (payload: {
+    companyOrName: string;
+    phone: string;
+    productInterest: string;
+    estimatedValue: number;
+    note: string;
+  }) => void;
 }
 
 const BUILD_SLOTS = [
@@ -51,6 +67,8 @@ export const Modals: React.FC<ModalsProps> = ({
   onToggleCompare,
   onNotify,
   onSwitchModal,
+  onPlaceOrder,
+  onSubmitQuoteLead,
 }) => {
   const [detailQty, setDetailQty] = useState(1);
   const [customerName, setCustomerName] = useState('');
@@ -374,8 +392,17 @@ export const Modals: React.FC<ModalsProps> = ({
                         onNotify('Vui lòng nhập Họ tên (tối thiểu 2 ký tự) và Số điện thoại hợp lệ.');
                         return;
                       }
+                      onPlaceOrder?.({
+                        customerName: cleanName,
+                        customerPhone: cleanPhone,
+                        customerAddress: customerAddress.trim() || 'Giao hàng tận nơi',
+                        payMethod,
+                        needVat,
+                        items: cart,
+                        totalAmount: cartTotal,
+                      });
                       onNotify(
-                        `Đặt hàng thành công! Tân Hồng Hà Group sẽ liên hệ số ${cleanPhone} trong 15 phút.`,
+                        `Đặt hàng thành công! Đơn hàng đã đồng bộ vào Quản trị & CRM. Tân Hồng Hà sẽ liên hệ ${cleanPhone} trong 15 phút.`,
                       );
                       onClearCart();
                       onClose();
@@ -846,7 +873,21 @@ export const Modals: React.FC<ModalsProps> = ({
               key={modal.product?.id || 'generic-quote'}
               onSubmit={(e) => {
                 e.preventDefault();
-                onNotify('Đã gửi yêu cầu báo giá tới Phòng Kinh Doanh Tân Hồng Hà! Sẽ phản hồi trong 15 phút.');
+                const fd = new FormData(e.currentTarget);
+                const org = String(fd.get('quoteOrg') || '').trim();
+                const phone = String(fd.get('quotePhone') || '').trim();
+                const details = String(fd.get('quoteDetails') || '').trim();
+                onSubmitQuoteLead?.({
+                  companyOrName: org || 'Khách hàng Website',
+                  phone: phone || '0913 383 837',
+                  productInterest:
+                    modal.product?.name || details.slice(0, 90) || 'Yêu cầu báo giá dự án',
+                  estimatedValue: modal.product?.price || 25000000,
+                  note: details,
+                });
+                onNotify(
+                  'Đã gửi yêu cầu báo giá tới CRM Phòng Kinh Doanh Tân Hồng Hà! Sẽ phản hồi trong 15 phút.',
+                );
                 onClose();
               }}
               style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
@@ -887,6 +928,7 @@ export const Modals: React.FC<ModalsProps> = ({
                 <strong>{COMPANY.salesHotline}</strong>.
               </p>
               <input
+                name="quoteOrg"
                 type="text"
                 required
                 maxLength={100}
@@ -895,6 +937,7 @@ export const Modals: React.FC<ModalsProps> = ({
                 style={{ padding: 9, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <input
+                name="quotePhone"
                 type="tel"
                 required
                 maxLength={18}
@@ -904,6 +947,7 @@ export const Modals: React.FC<ModalsProps> = ({
                 style={{ padding: 9, borderRadius: 6, border: '1px solid var(--ql-line)' }}
               />
               <textarea
+                name="quoteDetails"
                 rows={4}
                 required
                 maxLength={1000}

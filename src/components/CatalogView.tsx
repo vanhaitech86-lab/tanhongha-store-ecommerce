@@ -87,6 +87,7 @@ function matchesSpec(p: Product, key: keyof FilterCriteria, val: string): boolea
 }
 
 interface CatalogViewProps {
+  products?: Product[];
   activeCategoryId: string | null;
   searchQuery: string;
   subQuery: string;
@@ -101,6 +102,7 @@ interface CatalogViewProps {
 }
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
+  products = PRODUCTS,
   activeCategoryId,
   searchQuery,
   subQuery,
@@ -134,8 +136,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   const baseProducts = useMemo(() => {
     let list = activeCategoryId
-      ? getProductsBySidebarCategory(activeCategoryId)
-      : [...PRODUCTS];
+      ? getProductsBySidebarCategory(activeCategoryId, products)
+      : [...products];
 
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
@@ -169,7 +171,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     }
 
     return list;
-  }, [activeCategoryId, searchQuery, subQuery]);
+  }, [activeCategoryId, searchQuery, subQuery, products]);
 
   const brands = useMemo(() => {
     const counts = new Map<string, number>();

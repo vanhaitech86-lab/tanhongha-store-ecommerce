@@ -44,8 +44,12 @@ const OFFICE_CATEGORY_IDS = new Set([
   'giai-phap-van-phong',
 ]);
 
-export function getProductsForBlock(categoryId: string, subLink?: string): Product[] {
-  let list = PRODUCTS.filter((p) => {
+export function getProductsForBlock(
+  categoryId: string,
+  subLink?: string,
+  sourceProducts: Product[] = PRODUCTS,
+): Product[] {
+  let list = sourceProducts.filter((p) => {
     if (categoryId === 'thiet-bi-van-phong') {
       return OFFICE_CATEGORY_IDS.has(p.categoryId);
     }
@@ -81,12 +85,15 @@ export function getProductsForBlock(categoryId: string, subLink?: string): Produ
   return list;
 }
 
-export function getProductsBySidebarCategory(categoryId: string): Product[] {
+export function getProductsBySidebarCategory(
+  categoryId: string,
+  sourceProducts: Product[] = PRODUCTS,
+): Product[] {
   if (categoryId === 'thiet-bi-van-phong') {
-    return PRODUCTS.filter((p) => OFFICE_CATEGORY_IDS.has(p.categoryId));
+    return sourceProducts.filter((p) => OFFICE_CATEGORY_IDS.has(p.categoryId));
   }
   if (categoryId === 'may-dem-tien') {
-    return PRODUCTS.filter(
+    return sourceProducts.filter(
       (p) =>
         p.brand.toLowerCase() === 'olivetti' ||
         p.categoryId === 'may-dem-tien' ||
@@ -96,13 +103,13 @@ export function getProductsBySidebarCategory(categoryId: string): Product[] {
     );
   }
   if (categoryId === 'cho-thue') {
-    return PRODUCTS.filter((p) => p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu');
+    return sourceProducts.filter((p) => p.categoryId === 'cho-thue' || p.categoryId === 'dich-vu');
   }
   if (categoryId === 'dich-vu') {
-    return PRODUCTS.filter((p) => p.categoryId === 'dich-vu' || p.categoryId === 'cho-thue');
+    return sourceProducts.filter((p) => p.categoryId === 'dich-vu' || p.categoryId === 'cho-thue');
   }
   if (categoryId === 'laptop-gaming') {
-    const gamingLaptops = PRODUCTS.filter(
+    const gamingLaptops = sourceProducts.filter(
       (p) =>
         p.categoryId === 'laptop-van-phong' &&
         /gaming|rtx|tuf|rog|msi|legion|nitro|victus|đồ họa|ultra 7/i.test(
@@ -111,17 +118,17 @@ export function getProductsBySidebarCategory(categoryId: string): Product[] {
     );
     return gamingLaptops.length > 0
       ? gamingLaptops
-      : PRODUCTS.filter((p) => p.categoryId === 'laptop-van-phong');
+      : sourceProducts.filter((p) => p.categoryId === 'laptop-van-phong');
   }
   if (categoryId === 'pc-van-phong') {
-    return PRODUCTS.filter((p) => p.categoryId === 'pc-dong-bo' || p.categoryId === 'pc-ai');
+    return sourceProducts.filter((p) => p.categoryId === 'pc-dong-bo' || p.categoryId === 'pc-ai');
   }
   if (categoryId === 'mang-camera') {
-    return PRODUCTS.filter(
+    return sourceProducts.filter(
       (p) => p.categoryId === 'mang-camera' || p.categoryId === 'camera-smarthome',
     );
   }
 
-  const exact = PRODUCTS.filter((p) => p.categoryId === categoryId);
-  return exact.length > 0 ? exact : PRODUCTS;
+  const exact = sourceProducts.filter((p) => p.categoryId === categoryId);
+  return exact.length > 0 ? exact : sourceProducts;
 }

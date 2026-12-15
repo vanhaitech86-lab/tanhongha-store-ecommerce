@@ -21,6 +21,7 @@ import {
   Award,
   CreditCard,
   Flame,
+  ShieldCheck,
 } from 'lucide-react';
 import { COMPANY } from '../data/company';
 import { CATEGORIES } from '../data/categories';
@@ -30,6 +31,7 @@ import { ProductImage } from './ProductImage';
 import { CategoryIcon } from './CategoryIcon';
 
 interface HeaderProps {
+  products?: Product[];
   cartCount: number;
   searchQuery: string;
   selectedSearchCategory: string;
@@ -38,6 +40,7 @@ interface HeaderProps {
   onSearchSubmit: (q?: string, catId?: string) => void;
   onGoHome: () => void;
   onOpenAbout: () => void;
+  onOpenAdmin: () => void;
   onSelectCategory: (catId: string, subQuery?: string) => void;
   onSelectProduct: (p: Product) => void;
   onOpenModal: (modal: ActiveModal) => void;
@@ -45,6 +48,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  products = PRODUCTS,
   cartCount,
   searchQuery,
   selectedSearchCategory,
@@ -53,6 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchSubmit,
   onGoHome,
   onOpenAbout,
+  onOpenAdmin,
   onSelectCategory,
   onSelectProduct,
   onOpenModal,
@@ -90,8 +95,8 @@ export const Header: React.FC<HeaderProps> = ({
     if (!q) return [];
     const pool =
       selectedSearchCategory === 'all'
-        ? PRODUCTS
-        : getProductsBySidebarCategory(selectedSearchCategory);
+        ? products
+        : getProductsBySidebarCategory(selectedSearchCategory, products);
     return pool
       .filter(
         (p) =>
@@ -100,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
           p.brand.toLowerCase().includes(q),
       )
       .slice(0, 8);
-  }, [searchQuery, selectedSearchCategory]);
+  }, [searchQuery, selectedSearchCategory, products]);
 
   const hoveredCat = CATEGORIES.find((c) => c.id === hoveredCatId) || null;
 
@@ -203,6 +208,16 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
 
             <div className="header-utility-auth">
+              <button
+                type="button"
+                className="utility-admin-pill"
+                onClick={onOpenAdmin}
+                title="Mở Cổng Quản trị Website & CRM Tân Hồng Hà"
+              >
+                <ShieldCheck size={13} />
+                <span>QUẢN TRỊ &amp; CRM</span>
+              </button>
+              <span className="utility-bar-sep" aria-hidden="true">|</span>
               <UserCircle2 size={15} />
               <button
                 type="button"
@@ -518,6 +533,20 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
             <div className="mobile-cat-drawer-list">
+              <button
+                type="button"
+                className="category-sidebar-item"
+                style={{ height: 38, fontSize: 13, fontWeight: 800, color: '#1D4ED8' }}
+                onClick={() => {
+                  setShowMobileCategories(false);
+                  onOpenAdmin();
+                }}
+              >
+                <span className="cat-ico">
+                  <ShieldCheck size={15} />
+                </span>
+                <span className="cat-name">Cổng Quản trị &amp; CRM Tân Hồng Hà</span>
+              </button>
               <button
                 type="button"
                 className="category-sidebar-item"

@@ -8,6 +8,7 @@ import { ProductCard } from './ProductCard';
 import { useResponsiveCols } from '../hooks/useResponsiveCols';
 
 interface CategoryBlocksProps {
+  products?: Product[];
   compareIds: string[];
   onOpenDetail: (p: Product) => void;
   onRequestQuote: (p: Product) => void;
@@ -17,6 +18,7 @@ interface CategoryBlocksProps {
 }
 
 export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
+  products = PRODUCTS,
   compareIds,
   onOpenDetail,
   onRequestQuote,
@@ -32,24 +34,24 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
   const bestsellerProducts = React.useMemo(() => {
     let matched: Product[] = [];
     if (activeBestsellerTab === 'may-in-canon') {
-      matched = PRODUCTS.filter(
+      matched = products.filter(
         (p) => p.categoryId === 'may-photocopy' || p.categoryId === 'may-in',
       );
     } else if (activeBestsellerTab === 'laptop-gaming') {
-      matched = PRODUCTS.filter((p) => p.categoryId === 'laptop-van-phong');
+      matched = products.filter((p) => p.categoryId === 'laptop-van-phong');
     } else if (activeBestsellerTab === 'may-huy') {
-      matched = PRODUCTS.filter(
+      matched = products.filter(
         (p) => p.categoryId === 'may-huy' || p.categoryId === 'may-scan',
       );
     } else if (activeBestsellerTab === 'ups') {
-      matched = PRODUCTS.filter(
+      matched = products.filter(
         (p) => p.categoryId === 'bo-luu-dien' || p.categoryId === 'may-cham-cong',
       );
     }
     if (matched.length >= bestsellerCount) return matched.slice(0, bestsellerCount);
-    const others = PRODUCTS.filter((p) => !matched.includes(p));
+    const others = products.filter((p) => !matched.includes(p));
     return [...matched, ...others].slice(0, bestsellerCount);
-  }, [activeBestsellerTab, bestsellerCount]);
+  }, [activeBestsellerTab, bestsellerCount, products]);
 
   return (
     <>
@@ -99,7 +101,7 @@ export const CategoryBlocks: React.FC<CategoryBlocksProps> = ({
       {/* ALL CATEGORY SHOWCASE BLOCKS */}
       {CATEGORY_BLOCKS.map((block) => {
         const activeSub = subFilterMap[block.id] || 'Tất cả';
-        const items = getProductsForBlock(block.categoryId, activeSub);
+        const items = getProductsForBlock(block.categoryId, activeSub, products);
         const offset = carouselOffsetMap[block.id] || 0;
         const visibleCount = Math.min(categoryVisibleCount, items.length);
         const displayItems =
